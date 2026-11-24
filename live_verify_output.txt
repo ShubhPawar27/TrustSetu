@@ -1,0 +1,185 @@
+2026-11-24 19:25:44,315 INFO httpx HTTP Request: GET http://localhost:8000/health "HTTP/1.1 200 OK"
+2026-11-24 19:25:44,413 INFO httpx HTTP Request: GET http://localhost:8000/api/v1/openapi.json "HTTP/1.1 200 OK"
+============================================================
+TrustSetu360 x JANVISHWAS - Live Verification Suite
+============================================================
+[PASS] 1. GET /health -> 200 OK
+[PASS] 2. GET /api/v1/openapi.json -> 200 OK (5 paths documented)
+2026-11-24 19:25:44,534 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-11-24 19:25:44,534 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-11-24 19:25:44,534 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-11-24 19:25:44,534 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-11-24 19:25:44,541 INFO sqlalchemy.engine.Engine select current_schema()
+2026-11-24 19:25:44,541 INFO sqlalchemy.engine.Engine select current_schema()
+2026-11-24 19:25:44,542 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-11-24 19:25:44,542 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-11-24 19:25:44,547 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-11-24 19:25:44,547 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-11-24 19:25:44,548 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-11-24 19:25:44,548 INFO sqlalchemy.engine.Engine [raw sql] {}
+2026-11-24 19:25:44,565 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:44,565 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:44,629 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.display_name, users.password_hash, users.status, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR
+2026-11-24 19:25:44,629 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.display_name, users.password_hash, users.status, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR
+2026-11-24 19:25:44,629 INFO sqlalchemy.engine.Engine [generated in 0.00084s] {'email_1': 'admin@communitywater.org'}
+2026-11-24 19:25:44,629 INFO sqlalchemy.engine.Engine [generated in 0.00084s] {'email_1': 'admin@communitywater.org'}
+2026-11-24 19:25:45,674 INFO sqlalchemy.engine.Engine SELECT platform_roles.id, platform_roles.user_id, platform_roles.role, platform_roles.assigned_by, platform_roles.assigned_at, platform_roles.revoked_at 
+FROM platform_roles 
+WHERE platform_roles.user_id = %(user_id_1)s::UUID AND platform_roles.revoked_at IS NULL
+2026-11-24 19:25:45,674 INFO sqlalchemy.engine.Engine SELECT platform_roles.id, platform_roles.user_id, platform_roles.role, platform_roles.assigned_by, platform_roles.assigned_at, platform_roles.revoked_at 
+FROM platform_roles 
+WHERE platform_roles.user_id = %(user_id_1)s::UUID AND platform_roles.revoked_at IS NULL
+2026-11-24 19:25:45,674 INFO sqlalchemy.engine.Engine [generated in 0.00072s] {'user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,674 INFO sqlalchemy.engine.Engine [generated in 0.00072s] {'user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,686 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.organization_id, organization_memberships.user_id, organization_memberships.role, organization_memberships.assigned_by, organization_memberships.created_at, organization_memberships.revoked_at, organizations.id AS id_1, organizations.name, organizations.organization_type, organizations.registration_reference, organizations.state, organizations.district, organizations.sector, organizations.description, organizations.contact_email, organizations.profile_status, organizations.created_by, organizations.created_at AS created_at_1, organizations.updated_at 
+FROM organization_memberships JOIN organizations ON organizations.id = organization_memberships.organization_id 
+WHERE organization_memberships.user_id = %(user_id_1)s::UUID AND organization_memberships.revoked_at IS NULL
+2026-11-24 19:25:45,686 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.organization_id, organization_memberships.user_id, organization_memberships.role, organization_memberships.assigned_by, organization_memberships.created_at, organization_memberships.revoked_at, organizations.id AS id_1, organizations.name, organizations.organization_type, organizations.registration_reference, organizations.state, organizations.district, organizations.sector, organizations.description, organizations.contact_email, organizations.profile_status, organizations.created_by, organizations.created_at AS created_at_1, organizations.updated_at 
+FROM organization_memberships JOIN organizations ON organizations.id = organization_memberships.organization_id 
+WHERE organization_memberships.user_id = %(user_id_1)s::UUID AND organization_memberships.revoked_at IS NULL
+2026-11-24 19:25:45,688 INFO sqlalchemy.engine.Engine [generated in 0.00213s] {'user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,688 INFO sqlalchemy.engine.Engine [generated in 0.00213s] {'user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,700 INFO sqlalchemy.engine.Engine SELECT reviewer_assignments.id, reviewer_assignments.reviewer_user_id, reviewer_assignments.organization_id, reviewer_assignments.scope_type, reviewer_assignments.grant_id, reviewer_assignments.project_id, reviewer_assignments.assigned_by, reviewer_assignments.created_at, reviewer_assignments.revoked_at 
+FROM reviewer_assignments 
+WHERE reviewer_assignments.reviewer_user_id = %(reviewer_user_id_1)s::UUID AND reviewer_assignments.revoked_at IS NULL
+2026-11-24 19:25:45,700 INFO sqlalchemy.engine.Engine SELECT reviewer_assignments.id, reviewer_assignments.reviewer_user_id, reviewer_assignments.organization_id, reviewer_assignments.scope_type, reviewer_assignments.grant_id, reviewer_assignments.project_id, reviewer_assignments.assigned_by, reviewer_assignments.created_at, reviewer_assignments.revoked_at 
+FROM reviewer_assignments 
+WHERE reviewer_assignments.reviewer_user_id = %(reviewer_user_id_1)s::UUID AND reviewer_assignments.revoked_at IS NULL
+2026-11-24 19:25:45,701 INFO sqlalchemy.engine.Engine [generated in 0.00086s] {'reviewer_user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,701 INFO sqlalchemy.engine.Engine [generated in 0.00086s] {'reviewer_user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,705 INFO trustsetu.modules.auth.router User signed in
+2026-11-24 19:25:45,707 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:45,707 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:45,710 INFO httpx HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"
+[PASS] 3. POST /api/v1/auth/login -> 200 OK (session cookie set, CSRF token issued, request_id: ad054279-d728-4038-bd69-517e4e47bdfa)
+2026-11-24 19:25:45,717 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:45,717 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:45,719 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.display_name, users.password_hash, users.status, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = %(id_1)s::UUID
+2026-11-24 19:25:45,719 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.display_name, users.password_hash, users.status, users.created_at, users.updated_at 
+FROM users 
+WHERE users.id = %(id_1)s::UUID
+2026-11-24 19:25:45,719 INFO sqlalchemy.engine.Engine [generated in 0.00040s] {'id_1': '10000000-0000-0000-0000-000000000001'}
+2026-11-24 19:25:45,719 INFO sqlalchemy.engine.Engine [generated in 0.00040s] {'id_1': '10000000-0000-0000-0000-000000000001'}
+2026-11-24 19:25:45,725 INFO sqlalchemy.engine.Engine SELECT platform_roles.id, platform_roles.user_id, platform_roles.role, platform_roles.assigned_by, platform_roles.assigned_at, platform_roles.revoked_at 
+FROM platform_roles 
+WHERE platform_roles.user_id = %(user_id_1)s::UUID AND platform_roles.revoked_at IS NULL
+2026-11-24 19:25:45,725 INFO sqlalchemy.engine.Engine SELECT platform_roles.id, platform_roles.user_id, platform_roles.role, platform_roles.assigned_by, platform_roles.assigned_at, platform_roles.revoked_at 
+FROM platform_roles 
+WHERE platform_roles.user_id = %(user_id_1)s::UUID AND platform_roles.revoked_at IS NULL
+2026-11-24 19:25:45,726 INFO sqlalchemy.engine.Engine [cached since 0.05212s ago] {'user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,726 INFO sqlalchemy.engine.Engine [cached since 0.05212s ago] {'user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,730 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.organization_id, organization_memberships.user_id, organization_memberships.role, organization_memberships.assigned_by, organization_memberships.created_at, organization_memberships.revoked_at, organizations.id AS id_1, organizations.name, organizations.organization_type, organizations.registration_reference, organizations.state, organizations.district, organizations.sector, organizations.description, organizations.contact_email, organizations.profile_status, organizations.created_by, organizations.created_at AS created_at_1, organizations.updated_at 
+FROM organization_memberships JOIN organizations ON organizations.id = organization_memberships.organization_id 
+WHERE organization_memberships.user_id = %(user_id_1)s::UUID AND organization_memberships.revoked_at IS NULL
+2026-11-24 19:25:45,730 INFO sqlalchemy.engine.Engine SELECT organization_memberships.id, organization_memberships.organization_id, organization_memberships.user_id, organization_memberships.role, organization_memberships.assigned_by, organization_memberships.created_at, organization_memberships.revoked_at, organizations.id AS id_1, organizations.name, organizations.organization_type, organizations.registration_reference, organizations.state, organizations.district, organizations.sector, organizations.description, organizations.contact_email, organizations.profile_status, organizations.created_by, organizations.created_at AS created_at_1, organizations.updated_at 
+FROM organization_memberships JOIN organizations ON organizations.id = organization_memberships.organization_id 
+WHERE organization_memberships.user_id = %(user_id_1)s::UUID AND organization_memberships.revoked_at IS NULL
+2026-11-24 19:25:45,731 INFO sqlalchemy.engine.Engine [cached since 0.04515s ago] {'user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,731 INFO sqlalchemy.engine.Engine [cached since 0.04515s ago] {'user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,737 INFO sqlalchemy.engine.Engine SELECT reviewer_assignments.id, reviewer_assignments.reviewer_user_id, reviewer_assignments.organization_id, reviewer_assignments.scope_type, reviewer_assignments.grant_id, reviewer_assignments.project_id, reviewer_assignments.assigned_by, reviewer_assignments.created_at, reviewer_assignments.revoked_at 
+FROM reviewer_assignments 
+WHERE reviewer_assignments.reviewer_user_id = %(reviewer_user_id_1)s::UUID AND reviewer_assignments.revoked_at IS NULL
+2026-11-24 19:25:45,737 INFO sqlalchemy.engine.Engine SELECT reviewer_assignments.id, reviewer_assignments.reviewer_user_id, reviewer_assignments.organization_id, reviewer_assignments.scope_type, reviewer_assignments.grant_id, reviewer_assignments.project_id, reviewer_assignments.assigned_by, reviewer_assignments.created_at, reviewer_assignments.revoked_at 
+FROM reviewer_assignments 
+WHERE reviewer_assignments.reviewer_user_id = %(reviewer_user_id_1)s::UUID AND reviewer_assignments.revoked_at IS NULL
+2026-11-24 19:25:45,738 INFO sqlalchemy.engine.Engine [cached since 0.03811s ago] {'reviewer_user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,738 INFO sqlalchemy.engine.Engine [cached since 0.03811s ago] {'reviewer_user_id_1': UUID('10000000-0000-0000-0000-000000000001')}
+2026-11-24 19:25:45,743 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:45,743 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:45,746 INFO httpx HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"
+[PASS] 4. GET /api/v1/auth/me -> 200 OK (Resolved user: Ananya Sharma (NGO Admin))
+2026-11-24 19:25:45,755 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:45,755 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:45,755 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.display_name, users.password_hash, users.status, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR
+2026-11-24 19:25:45,755 INFO sqlalchemy.engine.Engine SELECT users.id, users.email, users.display_name, users.password_hash, users.status, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = %(email_1)s::VARCHAR
+2026-11-24 19:25:45,756 INFO sqlalchemy.engine.Engine [cached since 1.127s ago] {'email_1': 'admin@communitywater.org'}
+2026-11-24 19:25:45,756 INFO sqlalchemy.engine.Engine [cached since 1.127s ago] {'email_1': 'admin@communitywater.org'}
+2026-11-24 19:25:46,723 WARNING trustsetu.modules.auth.router Failed login attempt
+2026-11-24 19:25:46,724 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:46,724 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:46,729 INFO httpx HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 401 Unauthorized"
+2026-11-24 19:25:46,736 INFO httpx HTTP Request: POST http://localhost:8000/api/v1/auth/logout "HTTP/1.1 204 No Content"
+2026-11-24 19:25:46,741 INFO httpx HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 401 Unauthorized"
+[PASS] 5. POST /api/v1/auth/login (bad password) -> 401 Unauthorized (INVALID_CREDENTIALS)
+[PASS] 6. POST /api/v1/auth/logout -> 204 No Content
+[PASS] 7. GET /api/v1/auth/me (no cookie) -> 401 Unauthorized (AUTH_REQUIRED)
+2026-11-24 19:25:46,754 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:46,754 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:46,760 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT public_snapshots.id AS id, public_snapshots.organization_id AS organization_id, public_snapshots.version_number AS version_number, public_snapshots.status AS status, public_snapshots.public_name AS public_name, public_snapshots.public_state AS public_state, public_snapshots.public_district AS public_district, public_snapshots.public_sector AS public_sector, public_snapshots.public_description AS public_description, public_snapshots.reporting_period_start AS reporting_period_start, public_snapshots.reporting_period_end AS reporting_period_end, public_snapshots.submitted_by AS submitted_by, public_snapshots.submitted_at AS submitted_at, public_snapshots.approved_by AS approved_by, public_snapshots.approved_at AS approved_at, public_snapshots.published_at AS published_at, public_snapshots.retracted_at AS retracted_at, public_snapshots.created_at AS created_at, public_snapshots.updated_at AS updated_at 
+FROM public_snapshots 
+WHERE public_snapshots.status = %(status_1)s::VARCHAR) AS anon_1
+2026-11-24 19:25:46,760 INFO sqlalchemy.engine.Engine SELECT count(*) AS count_1 
+FROM (SELECT public_snapshots.id AS id, public_snapshots.organization_id AS organization_id, public_snapshots.version_number AS version_number, public_snapshots.status AS status, public_snapshots.public_name AS public_name, public_snapshots.public_state AS public_state, public_snapshots.public_district AS public_district, public_snapshots.public_sector AS public_sector, public_snapshots.public_description AS public_description, public_snapshots.reporting_period_start AS reporting_period_start, public_snapshots.reporting_period_end AS reporting_period_end, public_snapshots.submitted_by AS submitted_by, public_snapshots.submitted_at AS submitted_at, public_snapshots.approved_by AS approved_by, public_snapshots.approved_at AS approved_at, public_snapshots.published_at AS published_at, public_snapshots.retracted_at AS retracted_at, public_snapshots.created_at AS created_at, public_snapshots.updated_at AS updated_at 
+FROM public_snapshots 
+WHERE public_snapshots.status = %(status_1)s::VARCHAR) AS anon_1
+2026-11-24 19:25:46,761 INFO sqlalchemy.engine.Engine [generated in 0.00074s] {'status_1': 'published'}
+2026-11-24 19:25:46,761 INFO sqlalchemy.engine.Engine [generated in 0.00074s] {'status_1': 'published'}
+2026-11-24 19:25:46,777 INFO sqlalchemy.engine.Engine SELECT public_snapshots.id, public_snapshots.organization_id, public_snapshots.version_number, public_snapshots.status, public_snapshots.public_name, public_snapshots.public_state, public_snapshots.public_district, public_snapshots.public_sector, public_snapshots.public_description, public_snapshots.reporting_period_start, public_snapshots.reporting_period_end, public_snapshots.submitted_by, public_snapshots.submitted_at, public_snapshots.approved_by, public_snapshots.approved_at, public_snapshots.published_at, public_snapshots.retracted_at, public_snapshots.created_at, public_snapshots.updated_at 
+FROM public_snapshots 
+WHERE public_snapshots.status = %(status_1)s::VARCHAR ORDER BY public_snapshots.published_at DESC 
+ LIMIT %(param_1)s::INTEGER OFFSET %(param_2)s::INTEGER
+2026-11-24 19:25:46,777 INFO sqlalchemy.engine.Engine SELECT public_snapshots.id, public_snapshots.organization_id, public_snapshots.version_number, public_snapshots.status, public_snapshots.public_name, public_snapshots.public_state, public_snapshots.public_district, public_snapshots.public_sector, public_snapshots.public_description, public_snapshots.reporting_period_start, public_snapshots.reporting_period_end, public_snapshots.submitted_by, public_snapshots.submitted_at, public_snapshots.approved_by, public_snapshots.approved_at, public_snapshots.published_at, public_snapshots.retracted_at, public_snapshots.created_at, public_snapshots.updated_at 
+FROM public_snapshots 
+WHERE public_snapshots.status = %(status_1)s::VARCHAR ORDER BY public_snapshots.published_at DESC 
+ LIMIT %(param_1)s::INTEGER OFFSET %(param_2)s::INTEGER
+2026-11-24 19:25:46,777 INFO sqlalchemy.engine.Engine [generated in 0.00046s] {'status_1': 'published', 'param_1': 20, 'param_2': 0}
+2026-11-24 19:25:46,777 INFO sqlalchemy.engine.Engine [generated in 0.00046s] {'status_1': 'published', 'param_1': 20, 'param_2': 0}
+2026-11-24 19:25:46,791 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:46,791 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:46,795 INFO httpx HTTP Request: GET http://localhost:8000/api/v1/public/ngos "HTTP/1.1 200 OK"
+[PASS] 8. GET /api/v1/public/ngos -> 200 OK (1 published NGO found)
+2026-11-24 19:25:46,808 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:46,808 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:46,813 INFO sqlalchemy.engine.Engine SELECT public_snapshots.id, public_snapshots.organization_id, public_snapshots.version_number, public_snapshots.status, public_snapshots.public_name, public_snapshots.public_state, public_snapshots.public_district, public_snapshots.public_sector, public_snapshots.public_description, public_snapshots.reporting_period_start, public_snapshots.reporting_period_end, public_snapshots.submitted_by, public_snapshots.submitted_at, public_snapshots.approved_by, public_snapshots.approved_at, public_snapshots.published_at, public_snapshots.retracted_at, public_snapshots.created_at, public_snapshots.updated_at 
+FROM public_snapshots 
+WHERE public_snapshots.organization_id = %(organization_id_1)s::UUID AND public_snapshots.status = %(status_1)s::VARCHAR ORDER BY public_snapshots.version_number DESC 
+ LIMIT %(param_1)s::INTEGER
+2026-11-24 19:25:46,813 INFO sqlalchemy.engine.Engine SELECT public_snapshots.id, public_snapshots.organization_id, public_snapshots.version_number, public_snapshots.status, public_snapshots.public_name, public_snapshots.public_state, public_snapshots.public_district, public_snapshots.public_sector, public_snapshots.public_description, public_snapshots.reporting_period_start, public_snapshots.reporting_period_end, public_snapshots.submitted_by, public_snapshots.submitted_at, public_snapshots.approved_by, public_snapshots.approved_at, public_snapshots.published_at, public_snapshots.retracted_at, public_snapshots.created_at, public_snapshots.updated_at 
+FROM public_snapshots 
+WHERE public_snapshots.organization_id = %(organization_id_1)s::UUID AND public_snapshots.status = %(status_1)s::VARCHAR ORDER BY public_snapshots.version_number DESC 
+ LIMIT %(param_1)s::INTEGER
+2026-11-24 19:25:46,813 INFO sqlalchemy.engine.Engine [generated in 0.00063s] {'organization_id_1': UUID('11111111-1111-1111-1111-111111111111'), 'status_1': 'published', 'param_1': 1}
+2026-11-24 19:25:46,813 INFO sqlalchemy.engine.Engine [generated in 0.00063s] {'organization_id_1': UUID('11111111-1111-1111-1111-111111111111'), 'status_1': 'published', 'param_1': 1}
+2026-11-24 19:25:46,829 INFO sqlalchemy.engine.Engine SELECT public_snapshot_items.id, public_snapshot_items.organization_id, public_snapshot_items.snapshot_id, public_snapshot_items.item_type, public_snapshot_items.label, public_snapshot_items.amount_value, public_snapshot_items.text_value, public_snapshot_items.currency, public_snapshot_items.source_record_id, public_snapshot_items.public_source_name, public_snapshot_items.public_source_status, public_snapshot_items.public_source_date, public_snapshot_items.public_source_url, public_snapshot_items.created_at 
+FROM public_snapshot_items 
+WHERE public_snapshot_items.snapshot_id = %(snapshot_id_1)s::UUID ORDER BY public_snapshot_items.created_at ASC
+2026-11-24 19:25:46,829 INFO sqlalchemy.engine.Engine SELECT public_snapshot_items.id, public_snapshot_items.organization_id, public_snapshot_items.snapshot_id, public_snapshot_items.item_type, public_snapshot_items.label, public_snapshot_items.amount_value, public_snapshot_items.text_value, public_snapshot_items.currency, public_snapshot_items.source_record_id, public_snapshot_items.public_source_name, public_snapshot_items.public_source_status, public_snapshot_items.public_source_date, public_snapshot_items.public_source_url, public_snapshot_items.created_at 
+FROM public_snapshot_items 
+WHERE public_snapshot_items.snapshot_id = %(snapshot_id_1)s::UUID ORDER BY public_snapshot_items.created_at ASC
+2026-11-24 19:25:46,830 INFO sqlalchemy.engine.Engine [generated in 0.00115s] {'snapshot_id_1': UUID('99999999-9999-9999-9999-999999999999')}
+2026-11-24 19:25:46,830 INFO sqlalchemy.engine.Engine [generated in 0.00115s] {'snapshot_id_1': UUID('99999999-9999-9999-9999-999999999999')}
+2026-11-24 19:25:46,841 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:46,841 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:46,845 INFO httpx HTTP Request: GET http://localhost:8000/api/v1/public/ngos/11111111-1111-1111-1111-111111111111 "HTTP/1.1 200 OK"
+[PASS] 9. GET /api/v1/public/ngos/11111111-1111-1111-1111-111111111111 -> 200 OK (2 funding records, 1 expenditures)
+2026-11-24 19:25:46,856 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:46,856 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-11-24 19:25:46,857 INFO sqlalchemy.engine.Engine SELECT public_snapshots.id, public_snapshots.organization_id, public_snapshots.version_number, public_snapshots.status, public_snapshots.public_name, public_snapshots.public_state, public_snapshots.public_district, public_snapshots.public_sector, public_snapshots.public_description, public_snapshots.reporting_period_start, public_snapshots.reporting_period_end, public_snapshots.submitted_by, public_snapshots.submitted_at, public_snapshots.approved_by, public_snapshots.approved_at, public_snapshots.published_at, public_snapshots.retracted_at, public_snapshots.created_at, public_snapshots.updated_at 
+FROM public_snapshots 
+WHERE public_snapshots.organization_id = %(organization_id_1)s::UUID AND public_snapshots.status = %(status_1)s::VARCHAR ORDER BY public_snapshots.version_number DESC 
+ LIMIT %(param_1)s::INTEGER
+2026-11-24 19:25:46,857 INFO sqlalchemy.engine.Engine SELECT public_snapshots.id, public_snapshots.organization_id, public_snapshots.version_number, public_snapshots.status, public_snapshots.public_name, public_snapshots.public_state, public_snapshots.public_district, public_snapshots.public_sector, public_snapshots.public_description, public_snapshots.reporting_period_start, public_snapshots.reporting_period_end, public_snapshots.submitted_by, public_snapshots.submitted_at, public_snapshots.approved_by, public_snapshots.approved_at, public_snapshots.published_at, public_snapshots.retracted_at, public_snapshots.created_at, public_snapshots.updated_at 
+FROM public_snapshots 
+WHERE public_snapshots.organization_id = %(organization_id_1)s::UUID AND public_snapshots.status = %(status_1)s::VARCHAR ORDER BY public_snapshots.version_number DESC 
+ LIMIT %(param_1)s::INTEGER
+2026-11-24 19:25:46,857 INFO sqlalchemy.engine.Engine [cached since 0.04479s ago] {'organization_id_1': UUID('22222222-2222-2222-2222-222222222222'), 'status_1': 'published', 'param_1': 1}
+2026-11-24 19:25:46,857 INFO sqlalchemy.engine.Engine [cached since 0.04479s ago] {'organization_id_1': UUID('22222222-2222-2222-2222-222222222222'), 'status_1': 'published', 'param_1': 1}
+2026-11-24 19:25:46,863 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:46,863 INFO sqlalchemy.engine.Engine ROLLBACK
+2026-11-24 19:25:46,868 INFO httpx HTTP Request: GET http://localhost:8000/api/v1/public/ngos/22222222-2222-2222-2222-222222222222 "HTTP/1.1 404 Not Found"
+[PASS] 10. GET /api/v1/public/ngos/22222222-2222-2222-2222-222222222222 (draft only) -> 404 Not Found (privacy intact)
+============================================================
+ALL 10 LIVE VERIFICATION CHECKS PASSED PERFECTLY!
+============================================================
+VERIFICATION_DONE 

@@ -1,0 +1,43 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\TrustSetu360\services\api\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\TrustSetu360\services\api
+configfile: pyproject.toml
+plugins: anyio-4.16.0, Faker-40.63.0, asyncio-1.5.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 25 items
+
+services\api\tests\integration\test_db_and_auth_e2e.py::test_database_tables_and_seed_counts PASSED [  4%]
+services\api\tests\integration\test_db_and_auth_e2e.py::test_golden_financial_arithmetic PASSED [  8%]
+services\api\tests\integration\test_db_and_auth_e2e.py::test_auth_login_success PASSED [ 12%]
+services\api\tests\integration\test_db_and_auth_e2e.py::test_auth_login_invalid_password PASSED [ 16%]
+services\api\tests\integration\test_db_and_auth_e2e.py::test_auth_session_lifecycle PASSED [ 20%]
+services\api\tests\integration\test_db_and_auth_e2e.py::test_tenant_isolation_membership PASSED [ 24%]
+services\api\tests\integration\test_db_and_auth_e2e.py::test_public_janvishwas_search PASSED [ 28%]
+services\api\tests\integration\test_db_and_auth_e2e.py::test_public_janvishwas_detail_profile PASSED [ 32%]
+services\api\tests\unit\test_app.py::test_health_check_endpoint PASSED   [ 36%]
+services\api\tests\unit\test_app.py::test_openapi_schema_available PASSED [ 40%]
+services\api\tests\unit\test_app.py::test_request_id_middleware_header PASSED [ 44%]
+services\api\tests\unit\test_app.py::test_cors_headers_present PASSED    [ 48%]
+services\api\tests\unit\test_errors.py::test_error_attributes PASSED     [ 52%]
+services\api\tests\unit\test_errors.py::test_auth_errors PASSED          [ 56%]
+services\api\tests\unit\test_errors.py::test_access_denied PASSED        [ 60%]
+services\api\tests\unit\test_errors.py::test_validation_error PASSED     [ 64%]
+services\api\tests\unit\test_errors.py::test_conflict_errors PASSED      [ 68%]
+services\api\tests\unit\test_errors.py::test_file_upload_errors PASSED   [ 72%]
+services\api\tests\unit\test_models.py::test_all_23_tables_registered PASSED [ 76%]
+services\api\tests\unit\test_models.py::test_table_primary_keys_and_columns PASSED [ 80%]
+services\api\tests\unit\test_security.py::test_password_hashing PASSED   [ 84%]
+services\api\tests\unit\test_security.py::test_session_token_roundtrip PASSED [ 88%]
+services\api\tests\unit\test_security.py::test_session_token_tampered PASSED [ 92%]
+services\api\tests\unit\test_security.py::test_csrf_token_verification PASSED [ 96%]
+services\api\tests\unit\test_security.py::test_generate_secure_token PASSED [100%]
+
+============================== warnings summary ===============================
+tests/integration/test_db_and_auth_e2e.py::test_auth_session_lifecycle
+  D:\Projects\TrustSetu360\services\api\.venv\Lib\site-packages\httpx\_client.py:1768: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+    return await self.request(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 25 passed, 1 warning in 15.98s ========================
+DONE 

@@ -1,0 +1,77 @@
+# .gitignore — TrustSetu360 × JANVISHWAS
+
+# Environment secrets — NEVER commit real values
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+env/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+
+# Node / Frontend
+node_modules/
+apps/web/dist/
+apps/web/.next/
+apps/web/build/
+.pnpm-store/
+.turbo/
+*.tsbuildinfo
+
+# Docker volumes
+pgdata/
+miniodata/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Alembic
+services/api/alembic/versions/__pycache__/
+
+# Uploads (should be in object storage, not committed)
+uploads/
+private-evidence/
+
+# Test artifacts
+.nyc_output/
+junit.xml
+test-results/
+
+# Certificates
+*.pem
+*.key
+*.crt
+*.p12

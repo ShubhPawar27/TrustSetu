@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system CSS variables — from DESIGN.md §2 */
+:root {
+  --color-brand-primary: #16675B;
+  --color-brand-hover: #125548;
+  --color-brand-soft: #EAF3F0;
+  --color-text-primary: #1B2B34;
+  --color-text-secondary: #4D5D64;
+  --color-text-muted: #67767C;
+  --color-surface-page: #F7F8F7;
+  --color-surface-card: #FFFFFF;
+  --color-surface-subtle: #F0F3F2;
+  --color-border-default: #D9E1DF;
+  --color-link: #125A91;
+  --color-focus: #1467A7;
+  --color-success: #19663C;
+  --color-warning: #815500;
+  --color-danger: #AA2C31;
+  --color-info: #145A87;
+}
+
+/* Base typography */
+body {
+  @apply font-sans text-body text-text-primary bg-surface-page;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus ring — visible and consistent */
+*:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Tabular numerals for financial tables — from DESIGN.md §2 */
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
