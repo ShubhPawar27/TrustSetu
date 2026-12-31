@@ -1,6 +1,6 @@
 # DESIGN.md — TrustSetu360 × JANVISHWAS
 
-**Version:** 1.0 · **Status:** Draft design-system specification · **Date:** 23 November 2026
+**Version:** 1.1 · **Status:** Implemented across Phases 4–14 + Phase 15.2 (`ProofExtractPanel`) + Phase 15.3 (`ExplainMyAlertPanel` neutral review-candidate cards) · **Date:** 28 November 2026
 
 ## 1. Product design principles
 
@@ -38,6 +38,8 @@ Use paired pale backgrounds for semantic messaging and always preserve appropria
 ## 3. Navigation and shells
 
 **Public:** Home → Explore NGOs → NGO Profile with Overview, Funding, Expenditure, Projects, Transparency and Sources. Public header and footer must not imply official government endorsement.
+
+The public overview pairs directory search with a green-and-gold illustration of India’s network, financial records and a verification shield. The reader’s guide at `/guide` explains publication, source labels and common questions. The disclosure privacy page at `/privacy` describes public and private fields and retractions. Unavailable publication data has a retry state distinct from an empty directory. Small screens use an expandable navigation menu. Authentication and role-specific pages load on demand.
 
 **NGO:** Dashboard, Profile, Documents, Grants, Projects, Expenditures, Reconciliation, Clarifications, Disclosures, Team. Show actions according to actual backend permissions.
 
@@ -97,11 +99,15 @@ Use bars for award/receipt/expenditure comparisons, category breakdowns for repo
 4. Review valid import summary and confirm explicitly.
 5. Commit once; show persistent batch ID, counts and outcome.
 
-A failed upload or validation must never display fake success. Provide retry without duplicating committed transactions.
+A failed upload or validation must never display fake success. Provide retry without duplicating committed transactions (implemented in `apps/web/src/pages/ngo/ImportsPage.tsx` alongside source provenance display in `ExpenditureDetailPage.tsx`).
+
+### 6A. GrantTrace reconciliation workspace (`ReconciliationPage.tsx`, `FindingDetailPage.tsx`)
+
+The grant reconciliation screen displays live financial summary tiles (`FinancialMetricTile`), an explicit run trigger (hidden on read-only reviewer routes), optional evaluation period and RULE-04 evidence threshold inputs, submitted reported balances (`RULE-05`), a `Stale Evaluation` indicator whenever financial records change after the latest completed run, and filterable findings linked to `FindingDetailPage.tsx`. `FindingDetailPage.tsx` always displays the mandatory neutral notice (*"This finding is a review candidate and does not establish fraud or misconduct."*), exact INR decimal operands (or `N/A`), the full `calculation_details` breakdown, and direct links to supporting expenditures and document versions.
 
 ## 7. Reviewer case experience
 
-The case header shows case status and authorization-scoped context. A calculation panel displays rule ID/version, observed amount, expected amount and difference. Evidence list links to private document versions. Timeline lists actor, action and timestamp. A request for clarification must require a message; a resolved/unsubstantiated/escalated decision requires rationale. NGO responses must not overwrite the reviewer history.
+Implemented across [`ReviewerDashboard.tsx`](apps/web/src/pages/reviewer/ReviewerDashboard.tsx) (`REV-01`), [`CaseQueue.tsx`](apps/web/src/pages/reviewer/CaseQueue.tsx) (`REV-02`), [`CaseDetailPage.tsx`](apps/web/src/pages/reviewer/CaseDetailPage.tsx) (`REV-03`/`04`/`05`), and [`ClarificationsPage.tsx`](apps/web/src/pages/ngo/ClarificationsPage.tsx) / [`ClarificationDetailPage.tsx`](apps/web/src/pages/ngo/ClarificationDetailPage.tsx) (`NGO-10`). The case header shows status (`ReviewCaseStatusBadge`), optimistic `version`, and authorization-scoped context alongside the mandatory neutral finding disclaimer. A calculation panel displays rule ID/version, historical observed/expected/difference amounts, deterministic inputs, live correction chains (`superseded_by`), and CSV batch provenance (no `storage_key`). Linked evidence opens securely in `DocumentViewerModal` and `triggerAuthorizedDownload`. Timeline distinguishes `note` events ("Hidden from NGO") from clarifications, NGO responses (`parent_event_id`), and terminal decisions. Clarification requests, notes, and terminal decisions require nonblank messages inside confirmation dialogs and never expose reviewer decision controls to NGO users.
 
 ## 8. Public disclosure design
 
@@ -114,6 +120,20 @@ A disclosure draft shows only selected public-safe fields and approved source la
 - Errors: field-specific errors, access denied, document unavailable, failed reconciliation, stale publication, safe retry.
 - Missing source: state “Not available” or “Not assessed”; never silently show ₹0.
 - Toasts: limited to actual confirmed results, never optimistic claims for financial commits.
+
+---
+
+## 10. Phase 15.7 UI Extensions (2026-12-02)
+
+- **Admin AI Operations & Governance (`AiOperationsPage.tsx` at `/admin/ai-ops`):** Read-only `Production AI: NO-GO` posture banner, `D-17`–`D-22` blocker register, 10-capability policy table, registered models table, `Verify SHA-256` trigger, staging `Rollback` modal, lifecycle audit log, and bounded latency summary.
+- **P1 Project Milestones & Reporting Exports:** `ProjectDetailPage.tsx` adds Milestones card + `+ Add Milestone` modal (`NGO_SUBMITTED` provenance badge) and `Export Report (CSV)`; `GrantDetailPage.tsx` adds `Export Summary (CSV)`; `CaseDetailPage.tsx` adds `Export Case (CSV)`.
+- **AI Transparency & Fallback Enhancements:** `ProofExtractPanel.tsx` displays per-field `bbox` coordinates cleanly; `AskAssistantPanel.tsx` shows an explicit verified-English fallback notice whenever Hindi (`हिन्दी`) or Marathi (`मराठी`) is toggled.
+
+## 10B. Phase 16 External Integrations & Provenance UI (2026-12-02)
+
+- **Admin External Integrations Workspace (`AdminIntegrationsPage.tsx` at `/admin/integrations`):** Displays official government discovery classifications (`NO_PUBLIC_API`, `ACCESS_PENDING`, `GOVERNMENT_APPROVAL_REQUIRED`, `API_KEY_REQUIRED`, `SYNTHETIC_CONTRACT_ONLY`), `D-16` fail-closed banner, circuit breaker state & health checks, signed webhook log, and `local_capture` Email / disabled SMS outbox controls.
+- **NGO & Reviewer Source Verification Panel (`ExternalIntegrationPanel.tsx` in `SourcesPage.tsx`):** Supports external reference registration with advisory format warnings (`ngo_darpan`, `fcra_online`, `mca21`), explicit consent toggle, policy-checked sync trigger, read-only financial comparison (`Observed` vs `Internal` vs `Variance` + `[SYNTHETIC DATA]` label), and human verification confirmation modal (`acknowledged`, `disputed`, `reconciled`).
+- **Source Provenance Distinctions (`SourceBadge.tsx`, `SourceStatusLabel.tsx`, `SourceReferencePanel.tsx`):** Distinguishes `NGO submitted`, `External source observed`, `API retrieved`, `Reviewed for consistency`, `Not assessed`, and `Not applicable` without government-certification inflation.
 
 ## 10. Accessibility and writing style
 
@@ -131,4 +151,4 @@ Target WCAG 2.2 AA: semantic headings, keyboard access, 4.5:1 normal text contra
 - [ ] Keyboard, mobile and chart/table accessibility are tested.
 - [ ] No NGO fraud/trust score or unsupported official seal appears.
 
-**Status:** Draft. Product behavior remains governed by `PRD.md`; actual UI paths and component library must be reconciled with the repository.
+**Status:** Draft (with Phase 12 screens `NGO-11/12` `DisclosuresPage.tsx` / `DisclosureDetailPage.tsx`, `ADM-01/02` `ModerationQueuePage.tsx` / `ModerationDetailPage.tsx`, `ModeratorShell.tsx`, `PublicSnapshotPreview.tsx`, and `DisclosureStatusBadge.tsx`, Phase 13 JANVISHWAS public routes `PUB-01` `JanvishwasHomePage.tsx` (`/`), `PUB-02` `NgoDirectoryPage.tsx` (`/ngos`), `PUB-03`–`PUB-07` `NgoTransparencyProfilePage.tsx` (`/ngos/:organizationId`), `AccessibleChartTable.tsx`, `PublicShell.tsx` skip link (`#main-content`), and 14 reusable components under `apps/web/src/features/janvishwas/`, plus Phase 15.4 citizen AskJANVISHWAS route `/ask` (`AskJanvishwasPage.tsx`) and `AskAssistantPanel.tsx` embedded on NGO profiles with EN/HI/MR toggle, clarification choices, INR fact cards, and `[CIT-xx]` citations). Product behavior remains governed by `PRD.md`; final MVP design/UI sweep (`T-14.6`–`T-14.7`) runs in Phase 14.

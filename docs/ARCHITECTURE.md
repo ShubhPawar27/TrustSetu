@@ -145,3 +145,19 @@ For MVP, deploy browser frontend, monolithic API, PostgreSQL and private object 
 ## 12. Explicitly pending decisions
 
 Provider and hosting, finalized authentication/session revocation, onboarding, RLS operational role, storage limits, retention/deletion rules, public publication field eligibility, rate-limit enforcement and RPO/RTO are pending. See `DECISIONS.md`; do not interpret proposals as approval.
+
+
+---
+
+## Phase 15.7 Architectural Extensions (2026-12-02)
+
+- **AI Governance Control Plane (`services/api/src/trustsetu/modules/ai_governance/`):** Centralized 10-capability fail-closed policy evaluator, bounded-cardinality operational telemetry, transactional PostgreSQL model registry (`0013`), and restricted `PLATFORM_ADMIN` operations UI (`/admin/ai-ops`).
+- **P1 Milestones & Reporting Boundaries:** `modules/projects/router.py` (`0014` `project_milestones`) and `modules/reporting/router.py` strictly reuse authoritative `Decimal` calculations and scoped RLS/membership guards.
+- **Windows Runtime & Clean Separation:** `services/api/src/trustsetu/main.py` provides an explicit Windows `SelectorEventLoop` `__main__` server loop; `ml/src/ml/retrieval/embeddings.py` guards optional `numpy` cleanly so `services/api/.venv` stays lean without ML wheel bloat.
+
+---
+
+## Phase 16 External Integration Architecture (`modules/integrations/`, 2026-12-02)
+
+- **Modular Subsystem (`services/api/src/trustsetu/modules/integrations/`):** Cleanly organized across `contracts/`, `providers/`, `authentication/`, `policies/`, `clients/`, `security/`, `validation/`, `matching/`, `provenance/`, `synchronization/`, `notifications/`, and `monitoring/`, communicating with core modules via internal service functions and persisting to `0015`–`0017` schema.
+- **Fail-Closed External Boundaries:** Live government adapters remain disabled under PRD `D-16` (`FailClosedGovernmentAdapter`); `SyntheticGovAdapter` is blocked when `APP_ENV="production"`; SSRF/DNS-rebinding guards require HTTPS + explicit host allowlists outside synthetic non-prod loopback; external observations never mutate authoritative NGO ledgers. See `../INTEGRATION_ARCHITECTURE.md`.

@@ -11,7 +11,7 @@ Security contract:
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
@@ -29,17 +29,35 @@ _FORBIDDEN_FIELDS = frozenset({
     "api_key",
     "access_key",
     "secret_key",
+    "webhook_secret",
+    "signing_secret",
+    "client_secret",
+    "oauth_token",
+    "access_token",
+    "refresh_token",
+    "bearer_token",
+    "api_token",
+    "authorization",
 })
 
 
+def _sanitize_value(val: Any) -> Any:
+    if isinstance(val, dict):
+        return {
+            k: "[REDACTED]" if str(k).lower() in _FORBIDDEN_FIELDS else _sanitize_value(v)
+            for k, v in val.items()
+        }
+    if isinstance(val, list):
+        return [_sanitize_value(item) for item in val]
+    return val
+
+
 def _sanitize_payload(payload: dict[str, Any] | None) -> dict[str, Any] | None:
-    """Remove any sensitive fields from an audit payload."""
+    """Remove any sensitive fields from an audit payload (recursively)."""
     if payload is None:
         return None
-    return {
-        k: "[REDACTED]" if k.lower() in _FORBIDDEN_FIELDS else v
-        for k, v in payload.items()
-    }
+    sanitized = _sanitize_value(payload)
+    return sanitized if isinstance(sanitized, dict) else {}
 
 
 async def record_audit_event(
@@ -57,7 +75,7 @@ async def record_audit_event(
     Append an audit event within the current transaction.
     The caller must commit the transaction; this function does not commit.
     """
-    from trustsetu.models.audit import AuditEvent
+    from trustsetu.models.review_publication import AuditEvent
 
     sanitized = _sanitize_payload(change_summary)
 
@@ -69,7 +87,7 @@ async def record_audit_event(
         entity_id=entity_id,
         change_summary=sanitized,
         request_id=request_id,
-        created_at=datetime.now(tz=timezone.utc),
+        created_at=datetime.now(tz=UTC),
     )
     db.add(event)
     logger.info(

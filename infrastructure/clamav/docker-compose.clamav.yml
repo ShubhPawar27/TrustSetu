@@ -1,0 +1,22 @@
+# Optional ClamAV Malware Scanning Sidecar (Decision D-09 — Staging / Production Blueprint)
+# NOT enabled automatically in local dev (set MALWARE_SCAN_POLICY=clamav_required and CLAMAV_HOST=clamav).
+services:
+  clamav:
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    mem_limit: 1600m
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:3310:3310"
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    volumes:
+      - clamav_db:/var/lib/clamav
+
+volumes:
+  clamav_db:

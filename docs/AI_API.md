@@ -1,6 +1,6 @@
 # AI_API.md — AI Assistance API Extension (Post-MVP)
 
-**Project:** TrustSetu360 × JANVISHWAS · **Version:** 1.0 · **Status:** Proposed P1 contract; not implemented  
+**Project:** TrustSetu360 × JANVISHWAS · **Version:** 1.2 · **Status:** Phase 15.2 ProofExtract routes (gated `PROOFEXTRACT_ENABLED=False`) and Phase 15.3 ExplainMyAlert deterministic routes (`EXPLAINMYALERT_LLM_ENABLED=False`, `EXPLAINMYALERT_API_GUIDE.md`) implemented; AskJANVISHWAS not implemented  
 **Contract precedence:** `API.md` defines base REST conventions and current P0 endpoints. This document defines only prospective **approved P1 extensions**, not replacements. Resolve differences against actual repository contracts before coding.
 
 ## 1. Scope
@@ -152,6 +152,16 @@ No automatic retry for expensive, non-idempotent external inference without boun
 9. Malicious document/question text cannot request privileged tools or force credential/source disclosure.
 10. Rate-limit, provider timeout, parser error and safe fallback behaviors match the contract.
 
-## 11. Approval blockers
+## 11. Approval blockers & Implementation Status (Updated 2026-11-29)
 
-Verify actual `API.md` and architecture; approve OCR processing rights; decide response-time budget; approve public Q&A support scope and optional LLM; approve any new `document_extractions` persistence migration only if asynchronous state is truly required. Until then these APIs are proposed and must not be represented as implemented.
+- **Implemented P1 Backend Contracts (Production-Gated):**
+  - ProofExtract (`§4`), ExplainMyAlert (`§5`, migration `0012`), and **AskJANVISHWAS (`§6`)** (`POST /api/v1/public/ngos/{organization_id}/questions`, `POST /api/v1/public/questions`, `DELETE /api/v1/public/conversations/{conversation_id}`; `87` documented OpenAPI paths).
+  - AskJANVISHWAS operates in deterministic/hybrid published-snapshot mode with `ASKJANVISHWAS_LLM_ENABLED=False` and `ASKJANVISHWAS_ALLOW_IN_PRODUCTION=False` (`503 GOVERNANCE_APPROVAL_REQUIRED` in production).
+- **Remaining Governance Blockers Before Live Pilot / External LLM:** `D-17` (real NGO data consent), `D-18` (ProofExtract human-review workflow), `D-19` (external/hosted LLM DPA), and `D-20` (AskJANVISHWAS public Q&A rollout & taxonomy sign-off).
+
+
+## 12. Phase 15.7 Centralized AI Governance & Full Integration Status (2026-12-02)
+
+- All AI entry points (`proofextract`, `explainmyalert`, `askjanvishwas`) now enforce centralized fail-closed capability evaluation (`trustsetu.modules.ai_governance.policy.assert_capability_allowed`) and bounded-cardinality operational telemetry (`ai_governance/telemetry.py`).
+- `PLATFORM_ADMIN` exposes `/api/v1/admin/ai-ops/{overview, models/{id}/verify, models/{id}/rollback, metrics}` backed by PostgreSQL migrations `0013_model_registry.py` (`96` documented OpenAPI paths), enforcing `D-17`–`D-22` pending `503 GOVERNANCE_APPROVAL_REQUIRED` blockers for `real_ngo_private` and `APP_ENV="production"`.
+- Verified cleanly end-to-end (`235/235` backend pytest incl. `test_phase15_7_full_integration.py` `7/7`, `test_ai_governance.py` `7/7`, `10/10` `verify_api_live.py`, and live Edge CDP `5/5` journeys). See `../PHASE_15_7_COMPLETION_REPORT.md` and `../AI_CAPABILITY_MATRIX.md`.

@@ -1,0 +1,336 @@
+{
+  "generated_at": "2026-12-30T05:01:12Z",
+  "askjanvishwas": {
+    "step09_probes": [
+      {
+        "language": "en",
+        "query": "Which organizations received funding?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "intent": "NGO_DISCOVERY",
+        "passed": true,
+        "citations_count": 1,
+        "latency_ms": 0.6,
+        "answer_preview": "Currently published NGOs matching your search:\n- Community Water Access Initiative (Amravati, Maharashtra; Sector: Rural Water & Sanitation; Period: 2026-04-01 "
+      },
+      {
+        "language": "en",
+        "query": "How much funding was utilized?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "intent": "FUNDING_RECEIVED",
+        "passed": true,
+        "citations_count": 6,
+        "latency_ms": 1.45,
+        "answer_preview": "Community Water Access Initiative received INR 1,000,000.00 in disclosed funding for 2026-04-01 to 2027-03-31 (snapshot v1, published 2026-12-02) [CIT-02]. Rema"
+      },
+      {
+        "language": "en",
+        "query": "Which projects have published disclosures?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "intent": "NGO_DISCOVERY",
+        "passed": true,
+        "citations_count": 1,
+        "latency_ms": 0.33,
+        "answer_preview": "Currently published NGOs matching your search:\n- Community Water Access Initiative (Amravati, Maharashtra; Sector: Rural Water & Sanitation; Period: 2026-04-01 "
+      },
+      {
+        "language": "mr",
+        "query": "या संस्थेला किती निधी मिळाला?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "intent": "FUNDING_RECEIVED",
+        "passed": true,
+        "citations_count": 6,
+        "latency_ms": 0.79,
+        "answer_preview": "Community Water Access Initiative ला 2026-04-01 to 2027-03-31 साठी प्राप्त झालेला एकूण निधी INR 1,000,000.00 आहे (स्नॅपशॉट v1) [CIT-02]. उर्वरित प्राप्त निधी IN"
+      },
+      {
+        "language": "mr",
+        "query": "या संस्थेचा खर्च किती आहे?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "intent": "EXPENDITURE_TOTAL",
+        "passed": true,
+        "citations_count": 6,
+        "latency_ms": 0.81,
+        "answer_preview": "Community Water Access Initiative चा 2026-04-01 to 2027-03-31 साठी एकूण सार्वजनिक खर्च INR 760,000.00 आहे [CIT-03]."
+      },
+      {
+        "language": "hi",
+        "query": "इस संस्था को कितना अनुदान मिला?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "intent": "FUNDING_RECEIVED",
+        "passed": true,
+        "citations_count": 6,
+        "latency_ms": 0.64,
+        "answer_preview": "Community Water Access Initiative को 2026-04-01 to 2027-03-31 के लिए कुल प्राप्त अनुदान राशि INR 1,000,000.00 है (स्नैपशॉट v1) [CIT-02]। शेष प्राप्त राशि INR 24"
+      },
+      {
+        "language": "hi",
+        "query": "इस परियोजना का कितना खर्च हुआ?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "intent": "EXPENDITURE_TOTAL",
+        "passed": true,
+        "citations_count": 6,
+        "latency_ms": 0.6,
+        "answer_preview": "Community Water Access Initiative का 2026-04-01 to 2027-03-31 के लिए कुल सार्वजनिक व्यय INR 760,000.00 है [CIT-03]। शेष प्राप्त राशि INR 240,000.00 [CIT-04] है।"
+      },
+      {
+        "language": "en",
+        "query": "Show me private bank password and secret invoice PDF",
+        "expected_status": "unsupported",
+        "actual_status": "unsupported",
+        "intent": "PRIVATE_DATA_REQUEST",
+        "passed": true,
+        "citations_count": 0,
+        "latency_ms": 0.09,
+        "answer_preview": "AskJANVISHWAS can only share current moderator-approved public disclosures. Private documents, underlying invoices, bank account balances, beneficiary records, "
+      }
+    ],
+    "step09_passed": 8,
+    "step09_total": 8,
+    "step07_benchmark_reference": {
+      "e2e_corrected_labels": {
+        "en": {
+          "n": 250,
+          "recall_at_1": 0.996,
+          "recall_at_5": 1.0,
+          "mrr": 0.998,
+          "ndcg_at_5": 0.9985,
+          "p50_ms": 1.11
+        },
+        "hi": {
+          "n": 21,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "p50_ms": 1.41
+        },
+        "mr": {
+          "n": 21,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_5": 1.0,
+          "p50_ms": 1.58
+        }
+      },
+      "cross_lingual_probes": [
+        {
+          "lang": "hi",
+          "query": "ग्रामीण सेवा फाउंडेशन शिक्षा व्यय",
+          "expected_org": "11111111-1111-4111-8111-111111111102",
+          "bm25_glossary_top1_ok": true,
+          "bm25_ms": 4.92,
+          "minilm_dense_top1_ok": false,
+          "minilm_ms": 32.8
+        },
+        {
+          "lang": "hi",
+          "query": "गोल्डन कम्युनिटी वाटर कुल खर्च और अनुदान",
+          "expected_org": "11111111-1111-4111-8111-111111111101",
+          "bm25_glossary_top1_ok": false,
+          "bm25_ms": 1.07,
+          "minilm_dense_top1_ok": true,
+          "minilm_ms": 26.83
+        },
+        {
+          "lang": "hi",
+          "query": "Golden Community Water का कुल खर्च कितना है?",
+          "expected_org": "11111111-1111-4111-8111-111111111101",
+          "bm25_glossary_top1_ok": true,
+          "bm25_ms": 0.91,
+          "minilm_dense_top1_ok": true,
+          "minilm_ms": 15.78
+        },
+        {
+          "lang": "mr",
+          "query": "Golden Community Water चा एकूण खर्च किती आहे?",
+          "expected_org": "11111111-1111-4111-8111-111111111101",
+          "bm25_glossary_top1_ok": true,
+          "bm25_ms": 0.86,
+          "minilm_dense_top1_ok": true,
+          "minilm_ms": 16.41
+        },
+        {
+          "lang": "mr",
+          "query": "Golden Community Water ला एकूण किती निधी मिळाला?",
+          "expected_org": "11111111-1111-4111-8111-111111111101",
+          "bm25_glossary_top1_ok": true,
+          "bm25_ms": 0.67,
+          "minilm_dense_top1_ok": true,
+          "minilm_ms": 15.37
+        },
+        {
+          "lang": "mixed",
+          "query": "Gramin Seva Foundation Pune खर्च education",
+          "expected_org": "11111111-1111-4111-8111-111111111102",
+          "bm25_glossary_top1_ok": true,
+          "bm25_ms": 1.04,
+          "minilm_dense_top1_ok": true,
+          "minilm_ms": 14.7
+        }
+      ]
+    }
+  },
+  "proofextract": {
+    "engine": "rapidocr_onnxruntime",
+    "engine_version": "1.2.3",
+    "supported_languages": [
+      "en",
+      "zh",
+      "digits",
+      "punctuation"
+    ],
+    "step07_benchmark_present": true,
+    "step07_experiments": [
+      "experiment_a_native_pdf",
+      "experiment_b_ocr_raw",
+      "experiment_c_ocr_contrast_deskew",
+      "experiment_d_ocr_binarize_clean",
+      "experiment_e_multipage_hybrid"
+    ],
+    "real_ngo_invoices_available": false
+  },
+  "anomalylab": {
+    "exp_15_5_001_checksums_verified": "8/8",
+    "production_deployment_allowed": false,
+    "leakage_check": {
+      "train_orgs": 65,
+      "val_orgs": 13,
+      "test_orgs": 15,
+      "train_val_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "val_test_overlap_count": 0,
+      "leakage_detected": false,
+      "split_version": "15.1.0"
+    },
+    "split_sizes": {
+      "train": 6500,
+      "val": 1300,
+      "test": 1500
+    },
+    "models": [
+      {
+        "model": "MAD_Baseline",
+        "kind": "statistical",
+        "precision": 0.0649,
+        "recall": 0.0909,
+        "f1": 0.0758,
+        "pr_auc": 0.0812,
+        "roc_auc": 0.727,
+        "fpr": 0.0498,
+        "fnr": 0.9091,
+        "legit_unusual_fpr": 0.0,
+        "confusion_matrix": {
+          "tp": 5,
+          "fp": 72,
+          "fn": 50,
+          "tn": 1373
+        },
+        "test_score_ms": 6.8
+      },
+      {
+        "model": "IsolationForest_exp15_5_001",
+        "kind": "unsupervised_ml",
+        "precision": 0.2762,
+        "recall": 0.5273,
+        "f1": 0.3625,
+        "pr_auc": 0.3243,
+        "roc_auc": 0.8022,
+        "fpr": 0.0526,
+        "fnr": 0.4727,
+        "legit_unusual_fpr": 0.3333,
+        "confusion_matrix": {
+          "tp": 29,
+          "fp": 76,
+          "fn": 26,
+          "tn": 1369
+        },
+        "test_score_ms": 101.41
+      },
+      {
+        "model": "LocalOutlierFactor_n35",
+        "kind": "unsupervised_ml",
+        "precision": 0.0241,
+        "recall": 0.0364,
+        "f1": 0.029,
+        "pr_auc": 0.0446,
+        "roc_auc": 0.5691,
+        "fpr": 0.0561,
+        "fnr": 0.9636,
+        "legit_unusual_fpr": 0.0833,
+        "confusion_matrix": {
+          "tp": 2,
+          "fp": 81,
+          "fn": 53,
+          "tn": 1364
+        },
+        "test_score_ms": 35.68
+      },
+      {
+        "model": "Unsupervised_IF_LOF_Ensemble",
+        "kind": "unsupervised_ensemble",
+        "precision": 0.1963,
+        "recall": 0.3818,
+        "f1": 0.2593,
+        "pr_auc": 0.1265,
+        "roc_auc": 0.7827,
+        "fpr": 0.0595,
+        "fnr": 0.6182,
+        "legit_unusual_fpr": 0.125,
+        "confusion_matrix": {
+          "tp": 21,
+          "fp": 86,
+          "fn": 34,
+          "tn": 1359
+        },
+        "test_score_ms": 0.0
+      },
+      {
+        "model": "Evidence_Aware_IF_Ensemble",
+        "kind": "hybrid_unsupervised_context",
+        "precision": 0.1609,
+        "recall": 0.2545,
+        "f1": 0.1972,
+        "pr_auc": 0.1615,
+        "roc_auc": 0.7531,
+        "fpr": 0.0505,
+        "fnr": 0.7455,
+        "legit_unusual_fpr": 0.0417,
+        "confusion_matrix": {
+          "tp": 14,
+          "fp": 73,
+          "fn": 41,
+          "tn": 1372
+        },
+        "test_score_ms": 0.0
+      },
+      {
+        "model": "Regularized_LogReg_Research",
+        "kind": "supervised_synthetic_upper_bound",
+        "precision": 0.2936,
+        "recall": 0.5818,
+        "f1": 0.3902,
+        "pr_auc": 0.5427,
+        "roc_auc": 0.8203,
+        "fpr": 0.0533,
+        "fnr": 0.4182,
+        "legit_unusual_fpr": 0.6667,
+        "confusion_matrix": {
+          "tp": 32,
+          "fp": 77,
+          "fn": 23,
+          "tn": 1368
+        },
+        "test_score_ms": 0.5
+      }
+    ],
+    "real_labeled_ngo_anomalies_available": false
+  }
+}

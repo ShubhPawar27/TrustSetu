@@ -1,0 +1,4 @@
+Command from ml: .venv\Scripts\python.exe -m pip install prometheus-client
+Shell cmd.exe
+Exit 0
+Successfully installed prometheus-client-0.26.0

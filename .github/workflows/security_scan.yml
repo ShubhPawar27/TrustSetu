@@ -1,0 +1,86 @@
+# .github/workflows/security_scan.yml
+# CI-based security scanning proposal for scanners unavailable on local Windows host
+# (semgrep, gitleaks, pip-audit, trivy, ruff).
+# Triggered on PR/push and weekly schedule on ubuntu-latest Linux runners.
+
+name: TrustSetu360 Security Scans
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: "0 2 * * 1"
+
+jobs:
+  secret-scan:
+    name: Gitleaks Secret Detection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sast-scan:
+    name: Semgrep Python & TypeScript SAST
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Semgrep
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: >-
+            p/python
+            p/typescript
+            p/owasp-top-ten
+
+  dependency-audit:
+    name: Dependency Vulnerability Audit (pip-audit + npm audit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Audit Backend Python Dependencies
+        run: |
+          pip install pip-audit
+          pip-audit -r services/api/requirements.lock
+      - name: Audit ML Python Dependencies
+        run: |
+          pip-audit -r ml/requirements.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Audit Frontend Dependencies
+        working-directory: apps/web
+        run: npm audit --audit-level=high
+
+  container-scan:
+    name: Trivy Container Image Vulnerability Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API Image
+        run: docker build -t trustsetu-api:ci services/api
+      - name: Scan API Image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: trustsetu-api:ci
+          format: table
+          exit-code: "1"
+          severity: CRITICAL,HIGH
+      - name: Build Web Image
+        run: docker build -t trustsetu-web:ci apps/web
+      - name: Scan Web Image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: trustsetu-web:ci
+          format: table
+          exit-code: "1"
+          severity: CRITICAL,HIGH

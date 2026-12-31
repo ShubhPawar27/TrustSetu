@@ -164,3 +164,18 @@ Avoid manual schema edits, destructively resetting the database or running demon
 ## 11. Required handoff records
 
 Deployment owner must provide: actual approved commands, architecture/version matrix, secrets locations (never secret values), migration revision, environment-specific service names, rollback steps, recovery records, monitoring access policy and acceptance test report. The Git repository, not this planning draft, is the final source for executable operations.
+
+
+---
+
+## Phase 15.7 Deployment & Operations Addendum (2026-12-02)
+
+- **Database Migrations:** Target head updated to `0014` (`0013_model_registry` + `0014_phase15_7_project_milestones`); verified cleanly from empty DB via `scripts/verify_clean_install.py` (`31` tables, `2` public views).
+- **Windows Dev Invocation:** Launch backend via `python -m trustsetu.main` inside `services/api` (explicit `SelectorEventLoop` avoids Uvicorn's `ProactorEventLoop` + `psycopg` async error).
+- **Backup & Restore:** Coordinated PostgreSQL + MinIO restore drill verified cleanly at `0014` (`46` objects restored, `0` missing DB document keys, `36.958s`). Monitoring containers (`infrastructure/mlops/docker-compose.mlops.yml`) remain static validated config (not running locally). Production AI stays disabled (`AI_PROVIDER="disabled"`, `auto_retrain_enabled=false`, `auto_promote_enabled=false`) pending `D-17`–`D-22`.
+
+## Phase 16 Deployment & Integration Governance Addendum (2026-12-02)
+
+- **Database Migrations (`0015`–`0017`):** Target Alembic head updated to `0017` (`0015_phase16_external_integrations`, `0016_phase16_snapshot_source_status`, `0017_phase16_org_fk_set_null`); verified cleanly from empty DB via `scripts/verify_clean_install.py` (`37` tables, `2` views, `0017` head, `/ready=200`).
+- **Fail-Closed External Defaults (`.env.example` & `core/config.py`):** `PRODUCTION_GOVERNMENT_INTEGRATIONS_GO=False`, `INTEGRATION_ALLOW_SYNTHETIC_SANDBOX=True` (automatically rejected whenever `APP_ENV=production`), `NOTIFICATION_EMAIL_MODE=local_capture`, `NOTIFICATION_SMS_ENABLED=False`. Never commit `INTEGRATION_WEBHOOK_SIGNING_SECRET` or external OAuth/API secrets; reference secret names via `ENV:` in `integration_providers.secret_ref_name`.
+- **DR Drill (`0017`):** Verified via `backup_platform.py` + `restore_platform.py` (`rev=0017`, `60` MinIO objects, golden `1200000.00`/`1000000.00`/`760000.00`, `rls_cross_tenant_rows=0`, `33.395s`). Also see `PHASE_17_READINESS.md` & `INTEGRATION_FAILURE_RUNBOOK.md`.

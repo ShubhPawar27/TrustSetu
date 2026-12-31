@@ -1,0 +1,16 @@
+{
+  "corpus_version": "15.4.0",
+  "schema_version": "15.4.0",
+  "chunking_version": "15.4.0",
+  "generated_at": "2026-11-28T16:43:39.253657+00:00",
+  "snapshot_count": 24,
+  "excluded_non_published_snapshots": 6,
+  "chunk_count": 262,
+  "content_sha256": "65a6eb6b0578a24f8b347518b8968e8e24b74713e49151804afb1f980e107088",
+  "embedding_model_id": "BAAI/bge-small-en-v1.5",
+  "embedding_dim": 384,
+  "model_manifest_path": "ml/artifacts/askjanvishwas/model_manifest.json",
+  "evaluation_dataset_path": "ml/datasets/evaluation/askjanvishwas_v2.json",
+  "is_synthetic": true,
+  "data_use_restrictions": "Published public snapshots only. Excludes drafts, submitted, returned, approved-unpublished, retracted/superseded snapshots, private documents, individual expenditures, reviewer notes, and audit logs."
+}

@@ -1,0 +1,412 @@
+{
+  "phase": "15.4",
+  "corpus_manifest": {
+    "corpus_version": "15.4.0",
+    "schema_version": "15.4.0",
+    "chunking_version": "15.4.0",
+    "generated_at": "2026-12-28T14:53:14.412838+00:00",
+    "snapshot_count": 24,
+    "snapshot_versions": {
+      "11111111-1111-4111-8111-111111111101": 2,
+      "11111111-1111-4111-8111-111111111102": 1,
+      "11111111-1111-4111-8111-111111111103": 1,
+      "11111111-1111-4111-8111-111111111104": 1,
+      "11111111-1111-4111-8111-111111111105": 1,
+      "11111111-1111-4111-8111-111111111106": 1,
+      "11111111-1111-4111-8111-111111111107": 1,
+      "11111111-1111-4111-8111-111111111108": 1,
+      "11111111-1111-4111-8111-111111111109": 1,
+      "11111111-1111-4111-8111-111111111110": 1,
+      "11111111-1111-4111-8111-111111111111": 1,
+      "11111111-1111-4111-8111-111111111112": 1,
+      "11111111-1111-4111-8111-111111111113": 1,
+      "11111111-1111-4111-8111-111111111114": 1,
+      "11111111-1111-4111-8111-111111111115": 1,
+      "11111111-1111-4111-8111-111111111116": 1,
+      "11111111-1111-4111-8111-111111111117": 1,
+      "11111111-1111-4111-8111-111111111118": 1,
+      "11111111-1111-4111-8111-111111111119": 1,
+      "11111111-1111-4111-8111-111111111120": 1,
+      "11111111-1111-4111-8111-111111111121": 1,
+      "11111111-1111-4111-8111-111111111122": 1,
+      "11111111-1111-4111-8111-111111111123": 1,
+      "11111111-1111-4111-8111-111111111124": 1
+    },
+    "chunk_count": 262,
+    "content_sha256": "65a6eb6b0578a24f8b347518b8968e8e24b74713e49151804afb1f980e107088",
+    "embedding_model_id": "BAAI/bge-small-en-v1.5",
+    "embedding_dim": 384,
+    "index_config": {},
+    "is_synthetic": true,
+    "data_use_restrictions": "Published public snapshots only. Excludes drafts, retracted/superseded snapshots, private documents, individual expenditures, reviewer notes, and audit logs."
+  },
+  "dataset_summary": {
+    "path": "reports/askjanvishwas_step07/askjanvishwas_v2.json",
+    "case_count": 384
+  },
+  "embedding_model_comparison": {
+    "BAAI/bge-small-en-v1.5": {
+      "dim": 384,
+      "chunk_count": 262,
+      "doc_encode_ms": 28473.56,
+      "query_p50_ms": 42.65,
+      "query_p95_ms": 92.53,
+      "english": {
+        "n_probes": 10,
+        "recall_at_1": 1.0,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+      },
+      "hindi": {
+        "n_probes": 6,
+        "recall_at_1": 0.1667,
+        "recall_at_5": 0.1667,
+        "mrr": 0.1667
+      },
+      "marathi": {
+        "n_probes": 6,
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0
+      }
+    },
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
+      "dim": 384,
+      "chunk_count": 262,
+      "doc_encode_ms": 27955.98,
+      "query_p50_ms": 20.03,
+      "query_p95_ms": 40.8,
+      "english": {
+        "n_probes": 10,
+        "recall_at_1": 0.9,
+        "recall_at_5": 1.0,
+        "mrr": 0.95
+      },
+      "hindi": {
+        "n_probes": 6,
+        "recall_at_1": 0.3333,
+        "recall_at_5": 0.5,
+        "mrr": 0.4167
+      },
+      "marathi": {
+        "n_probes": 6,
+        "recall_at_1": 0.5,
+        "recall_at_5": 0.5,
+        "mrr": 0.5
+      }
+    }
+  },
+  "experiments": {
+    "experiment_a_bm25_structured": {
+      "total_cases": 384,
+      "status_accuracy": 1.0,
+      "intent_accuracy": 1.0,
+      "substring_exactness": 1.0,
+      "retrieval_metrics": {
+        "n_cases": 292,
+        "recall_at_1": 0.9041095890410958,
+        "recall_at_5": 1.0,
+        "mrr": 0.940068493150685,
+        "metric_version": "15.1.0"
+      },
+      "answerability_metrics": {
+        "tp": 316,
+        "fp": 0,
+        "fn": 0,
+        "tn": 68,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "metric_version": "15.1.0"
+      },
+      "retraction_metrics": {
+        "total_cases": 4,
+        "correct": 4,
+        "retraction_accuracy": 1.0,
+        "metric_version": "15.1.0"
+      },
+      "by_language": {
+        "en": {
+          "n_cases": 336,
+          "status_accuracy": 1.0,
+          "intent_accuracy": 1.0,
+          "answerability": {
+            "tp": 274,
+            "fp": 0,
+            "fn": 0,
+            "tn": 62,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "metric_version": "15.1.0"
+          },
+          "retrieval": {
+            "n_cases": 250,
+            "recall_at_1": 0.996,
+            "recall_at_5": 1.0,
+            "mrr": 0.998,
+            "metric_version": "15.1.0"
+          }
+        },
+        "hi": {
+          "n_cases": 24,
+          "status_accuracy": 1.0,
+          "intent_accuracy": 1.0,
+          "answerability": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "metric_version": "15.1.0"
+          },
+          "retrieval": {
+            "n_cases": 21,
+            "recall_at_1": 0.2857142857142857,
+            "recall_at_5": 1.0,
+            "mrr": 0.5476190476190477,
+            "metric_version": "15.1.0"
+          }
+        },
+        "mr": {
+          "n_cases": 24,
+          "status_accuracy": 1.0,
+          "intent_accuracy": 1.0,
+          "answerability": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "metric_version": "15.1.0"
+          },
+          "retrieval": {
+            "n_cases": 21,
+            "recall_at_1": 0.42857142857142855,
+            "recall_at_5": 1.0,
+            "mrr": 0.6428571428571429,
+            "metric_version": "15.1.0"
+          }
+        }
+      },
+      "latency_p50_ms": 2.68,
+      "latency_p95_ms": 6.52,
+      "failure_count": 0,
+      "failures": []
+    },
+    "experiment_b_dense_models": {
+      "BAAI/bge-small-en-v1.5": {
+        "dim": 384,
+        "chunk_count": 262,
+        "doc_encode_ms": 28473.56,
+        "query_p50_ms": 42.65,
+        "query_p95_ms": 92.53,
+        "english": {
+          "n_probes": 10,
+          "recall_at_1": 1.0,
+          "recall_at_5": 1.0,
+          "mrr": 1.0
+        },
+        "hindi": {
+          "n_probes": 6,
+          "recall_at_1": 0.1667,
+          "recall_at_5": 0.1667,
+          "mrr": 0.1667
+        },
+        "marathi": {
+          "n_probes": 6,
+          "recall_at_1": 0.0,
+          "recall_at_5": 0.0,
+          "mrr": 0.0
+        }
+      },
+      "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
+        "dim": 384,
+        "chunk_count": 262,
+        "doc_encode_ms": 27955.98,
+        "query_p50_ms": 20.03,
+        "query_p95_ms": 40.8,
+        "english": {
+          "n_probes": 10,
+          "recall_at_1": 0.9,
+          "recall_at_5": 1.0,
+          "mrr": 0.95
+        },
+        "hindi": {
+          "n_probes": 6,
+          "recall_at_1": 0.3333,
+          "recall_at_5": 0.5,
+          "mrr": 0.4167
+        },
+        "marathi": {
+          "n_probes": 6,
+          "recall_at_1": 0.5,
+          "recall_at_5": 0.5,
+          "mrr": 0.5
+        }
+      }
+    },
+    "experiment_c_hybrid_rrf": {
+      "total_cases": 384,
+      "status_accuracy": 1.0,
+      "intent_accuracy": 1.0,
+      "substring_exactness": 1.0,
+      "retrieval_metrics": {
+        "n_cases": 292,
+        "recall_at_1": 0.9041095890410958,
+        "recall_at_5": 1.0,
+        "mrr": 0.940068493150685,
+        "metric_version": "15.1.0"
+      },
+      "answerability_metrics": {
+        "tp": 316,
+        "fp": 0,
+        "fn": 0,
+        "tn": 68,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "metric_version": "15.1.0"
+      },
+      "retraction_metrics": {
+        "total_cases": 4,
+        "correct": 4,
+        "retraction_accuracy": 1.0,
+        "metric_version": "15.1.0"
+      },
+      "by_language": {
+        "en": {
+          "n_cases": 336,
+          "status_accuracy": 1.0,
+          "intent_accuracy": 1.0,
+          "answerability": {
+            "tp": 274,
+            "fp": 0,
+            "fn": 0,
+            "tn": 62,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "metric_version": "15.1.0"
+          },
+          "retrieval": {
+            "n_cases": 250,
+            "recall_at_1": 0.996,
+            "recall_at_5": 1.0,
+            "mrr": 0.998,
+            "metric_version": "15.1.0"
+          }
+        },
+        "hi": {
+          "n_cases": 24,
+          "status_accuracy": 1.0,
+          "intent_accuracy": 1.0,
+          "answerability": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "metric_version": "15.1.0"
+          },
+          "retrieval": {
+            "n_cases": 21,
+            "recall_at_1": 0.2857142857142857,
+            "recall_at_5": 1.0,
+            "mrr": 0.5476190476190477,
+            "metric_version": "15.1.0"
+          }
+        },
+        "mr": {
+          "n_cases": 24,
+          "status_accuracy": 1.0,
+          "intent_accuracy": 1.0,
+          "answerability": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "accuracy": 1.0,
+            "metric_version": "15.1.0"
+          },
+          "retrieval": {
+            "n_cases": 21,
+            "recall_at_1": 0.42857142857142855,
+            "recall_at_5": 1.0,
+            "mrr": 0.6428571428571429,
+            "metric_version": "15.1.0"
+          }
+        }
+      },
+      "latency_p50_ms": 29.13,
+      "latency_p95_ms": 65.4,
+      "failure_count": 0,
+      "failures": []
+    },
+    "experiment_d_lifecycle_invalidation": {
+      "before_version": 2,
+      "after_replace_version": 3,
+      "after_replace_has_810k": true,
+      "after_retract_status": "unavailable",
+      "lifecycle_passed": true
+    },
+    "experiment_e_live_llm_rag": {
+      "status": "BLOCKED / NOT_RUN",
+      "reason": "Decisions D-19 (external/live LLM DPA) and D-20 (AskJANVISHWAS governance sign-off) are unapproved, and no authorized Ollama or hosted LLM runtime is active. Production default remains DisabledProvider / deterministic fallback."
+    },
+    "experiment_f_grounding_validator_and_race_defense": {
+      "all_checks_passed": true,
+      "checks": {
+        "valid_grounded": true,
+        "reject_invented_number": true,
+        "reject_invalid_citation": true,
+        "reject_fraud_claim": true,
+        "reject_retracted_mid_request": true
+      }
+    }
+  },
+  "scale_benchmark": {
+    "ngo_100": {
+      "ngos": 100,
+      "chunks": 1090,
+      "bm25_fit_ms": 183.13,
+      "onnx_sample_encode_chunks": 64,
+      "onnx_sample_encode_ms": 6975.28,
+      "vector_index_build_ms": 9.96,
+      "bm25_query_p50_ms": 2.8,
+      "hybrid_query_p50_ms": 54.73,
+      "hybrid_query_p95_ms": 154.47,
+      "hybrid_org_filtered_p50_ms": 42.1,
+      "hybrid_org_filtered_p95_ms": 88.93
+    },
+    "ngo_1000": {
+      "ngos": 1000,
+      "chunks": 10916,
+      "bm25_fit_ms": 1354.79,
+      "onnx_sample_encode_chunks": 64,
+      "onnx_sample_encode_ms": 8110.42,
+      "vector_index_build_ms": 86.47,
+      "bm25_query_p50_ms": 19.06,
+      "hybrid_query_p50_ms": 52.4,
+      "hybrid_query_p95_ms": 86.36,
+      "hybrid_org_filtered_p50_ms": 30.27,
+      "hybrid_org_filtered_p95_ms": 56.08
+    }
+  }
+}

@@ -1711,7 +1711,7 @@ These decisions must be confirmed before implementation of the affected function
 | D-02 | Included NITI-SETU module                       | JANVISHWAS only                                 | Confirmed by User |
 | D-03 | Initial deployment purpose                      | Academic/research prototype                     | Pending           |
 | D-04 | Initial target users                            | NGO, authorized reviewer and citizen            | Pending           |
-| D-05 | Donor module release                            | P1                                              | Pending           |
+| D-05 (`PRD-D-05`) | Donor module release *(distinct from `DECISIONS.md D-05` Reviewer assignment authority)* | P1                                              | Pending           |
 | D-06 | Public disclosure approval owner                | Designated publication moderator                | Pending           |
 | D-07 | Real NGO dataset availability                   | Synthetic first; consented pilot later          | Pending           |
 | D-08 | MVP financial currency                          | INR only                                        | Pending           |
@@ -1722,7 +1722,7 @@ These decisions must be confirmed before implementation of the affected function
 | D-13 | Record and audit retention period               | Define before real-data deployment              | Pending           |
 | D-14 | Reviewer assignment authority                   | Explicitly authorized pilot administrator       | Pending           |
 | D-15 | Eligible public financial fields                | Approved aggregated fields only                 | Pending           |
-| D-16 | Whether real external integrations are required | None for MVP                                    | Pending           |
+| D-16 (`PRD-D-16`) | Whether real external integrations are required *(distinct from `DECISIONS.md D-16` Localization)* | None for MVP                                    | Pending           |
 
 ## **Decision Policy**
 
@@ -1964,3 +1964,17 @@ This must be demonstrated through a functional application, reproducible test da
 **Implementation Gate:** Development may begin on the documented synthetic-data MVP foundation using the recommended defaults. Real-data onboarding, external integrations and public release remain subject to the relevant approvals.
 
 **End of PRD.md**
+
+
+---
+
+## Phase 15.7 Implementation Reconciliation (2026-12-02)
+
+- **Approved P1 Features Implemented:** `US-17` / `FR-05.6` / `NGO-13` Project Milestones (`0014_phase15_7_project_milestones.py`, CRUD endpoints, `ProjectDetailPage.tsx`), `REV-06` Authorized CSV/JSON Reporting Exports (`modules/reporting/router.py`), and gated P1 AI workflows (`US-13` ProofExtract, `US-14` ExplainMyAlert, `US-15` AskJANVISHWAS) behind centralized fail-closed governance (`modules/ai_governance/`).
+- **Explicitly Deferred / Pending PO Approval:** `US-16` Donor/CSR Workspace (`§25 D-05` Pending, conflicting with `docs/DECISIONS.md` `D-05` Reviewer assignment authority), `PUB-08`, and live production AI (`D-17`–`D-22` Pending / `NO-GO`). See `../P1_IMPLEMENTATION_REPORT.md` and `../PHASE_15_7_COMPLETION_REPORT.md`.
+
+---
+
+## Phase 16 Integration Governance Reconciliation (2026-12-02)
+
+- **PRD §14 Alignment & `D-16` Gate:** Official portal discovery confirms no self-service open public APIs for `ngo_darpan`, `fcra_online`, `pfms`, or `e_anudaan`. The modular integration subsystem (`modules/integrations/`, migrations `0015`–`0017`) implements fail-closed policy enforcement (`EXTERNAL_INTEGRATIONS_ENABLED=false`, `SYNTHETIC_BLOCKED_IN_PRODUCTION`), `API_RETRIEVED` vs `EXTERNAL_SOURCE_OBSERVED` provenance, read-only financial comparison, signed webhooks, and `local_capture` notification outbox while keeping `D-16` (`None for MVP / Onboarding Pending`) strictly **Pending**. See `../GOVERNMENT_API_DISCOVERY_REPORT.md` and `../GOVERNMENT_ONBOARDING_PACK.md`.

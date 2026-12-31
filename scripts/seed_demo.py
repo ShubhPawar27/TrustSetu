@@ -11,6 +11,7 @@ CRITICAL NOTICE:
 """
 
 import asyncio
+import hashlib
 import logging
 import sys
 import uuid
@@ -218,9 +219,12 @@ async def seed() -> None:
             organization_id=org1.id,
             name="Drinking Water Supply & Groundwater Recharge 2026-27",
             sector="Rural Water & Sanitation",
+            operational_area="Amravati District (12 Gram Panchayats)",
+            objectives="Deliver piped safe drinking water to 1,200 rural households and restore 6 village check-dams.",
             description="Piped water connections, solar pump installations, and water quality testing.",
             start_date=date(2026, 4, 1),
             end_date=date(2027, 3, 31),
+            status="active",
             created_by=ngo_admin.id,
             created_at=now,
             updated_at=now,
@@ -232,11 +236,14 @@ async def seed() -> None:
             organization_id=org1.id,
             grant_name="Rural Drinking Water & Sanitation Grant 2026",
             funding_source="Jal Jeevan Support Consortium",
+            sanction_reference="JJSC-MH-2026-019",
+            reporting_period="FY2026-27",
             description="Grant for village drinking water infrastructure.",
             award_amount=Decimal("1200000.00"),  # ₹12,00,000
             currency="INR",
             start_date=date(2026, 4, 1),
             end_date=date(2027, 3, 31),
+            status="active",
             created_by=ngo_finance.id,
             created_at=now,
             updated_at=now,
@@ -458,15 +465,45 @@ async def seed() -> None:
         session.add(doc)
         await session.flush()
 
+        # Deterministic synthetic PDF binary stored privately in MinIO/S3 if reachable
+        demo_pdf_obj1 = b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"
+        demo_pdf_obj2 = b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n"
+        demo_pdf_obj3 = b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>\n% Demo NGO Registration Certificate (Synthetic)\nendobj\n"
+        demo_hdr = b"%PDF-1.4\n"
+        o1, o2, o3 = len(demo_hdr), len(demo_hdr) + len(demo_pdf_obj1), len(demo_hdr) + len(demo_pdf_obj1) + len(demo_pdf_obj2)
+        xref_off = o3 + len(demo_pdf_obj3)
+        demo_xref = (
+            f"xref\n0 4\n0000000000 65535 f \n{o1:010d} 00000 n \n{o2:010d} 00000 n \n{o3:010d} 00000 n \n"
+        ).encode("ascii")
+        demo_pdf_bytes = (
+            demo_hdr + demo_pdf_obj1 + demo_pdf_obj2 + demo_pdf_obj3 + demo_xref
+            + f"trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n{xref_off}\n%%EOF\n".encode("ascii")
+        )
+        demo_pdf_sha = hashlib.sha256(demo_pdf_bytes).hexdigest()
+        demo_storage_key = "orgs/11111111-1111-1111-1111-111111111111/docs/reg_cert_v1.pdf"
+
+        try:
+            from trustsetu.core.object_storage import get_object_storage
+            get_object_storage().put_bytes(
+                storage_key=demo_storage_key,
+                data=demo_pdf_bytes,
+                content_type="application/pdf",
+                sha256_checksum=demo_pdf_sha,
+            )
+        except Exception as exc:
+            logger.warning("Skipped uploading demo PDF to object storage: %s", type(exc).__name__)
+
         doc_ver = DocumentVersion(
             organization_id=org1.id,
             document_id=doc.id,
             version_number=1,
             original_filename="registration_certificate_2018.pdf",
             mime_type="application/pdf",
-            size_bytes=245760,
-            storage_key="orgs/11111111-1111-1111-1111-111111111111/docs/reg_cert_v1.pdf",  # private
-            sha256_checksum="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            size_bytes=len(demo_pdf_bytes),
+            storage_key=demo_storage_key,  # private
+            sha256_checksum=demo_pdf_sha,
+            processing_status="ready",
+            scan_status="not_scanned",
             uploaded_by=ngo_admin.id,
             uploaded_at=now,
         )
@@ -497,7 +534,7 @@ async def seed() -> None:
             id=uuid.UUID("99999999-9999-9999-9999-999999999999"),
             organization_id=org1.id,
             version_number=1,
-            status="published",
+            status="draft",
             public_name="Community Water Access Initiative",
             public_state="Maharashtra",
             public_district="Amravati",
@@ -505,11 +542,6 @@ async def seed() -> None:
             public_description="Community-led drinking water access and groundwater recharge in drought-prone villages.",
             reporting_period_start=date(2026, 4, 1),
             reporting_period_end=date(2027, 3, 31),
-            submitted_by=ngo_admin.id,
-            submitted_at=now,
-            approved_by=moderator.id,
-            approved_at=now,
-            published_at=now,
             created_at=now,
             updated_at=now,
         )
@@ -594,6 +626,15 @@ async def seed() -> None:
             ),
         ]
         session.add_all(items)
+        await session.flush()
+
+        # Publish after immutable child items exist (honors 0009 DB immutability triggers)
+        snapshot.status = "published"
+        snapshot.submitted_by = ngo_admin.id
+        snapshot.submitted_at = now
+        snapshot.approved_by = moderator.id
+        snapshot.approved_at = now
+        snapshot.published_at = now
 
         await session.commit()
         logger.info("Successfully seeded demo data for TrustSetu360 × JANVISHWAS!")

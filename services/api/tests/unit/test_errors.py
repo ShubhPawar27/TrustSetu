@@ -1,8 +1,8 @@
 """Unit tests for structured API error responses."""
 
 from fastapi import status
+
 from trustsetu.core.errors import (
-    AppError,
     access_denied,
     auth_required,
     duplicate_resource,

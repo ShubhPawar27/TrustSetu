@@ -73,6 +73,20 @@ describe('Permission display helpers', () => {
     expect(isNgoAdmin(dummyUser, 'org-999')).toBe(false)
   })
 
+  it('correctly checks finance and moderator roles', () => {
+    const finUser: UserIdentity = {
+      ...dummyUser,
+      platform_roles: ['PUBLICATION_MODERATOR'],
+      organization_memberships: [
+        { organization_id: 'org-1', organization_name: 'Test NGO', role: 'NGO_FINANCE' },
+      ],
+    }
+    expect(isPlatformAdmin(finUser)).toBe(false)
+    expect(isPublicationModerator(finUser)).toBe(true)
+    expect(isNgoAdmin(finUser, 'org-1')).toBe(false)
+    expect(isNgoFinance(finUser, 'org-1')).toBe(true)
+  })
+
   it('correctly checks reviewer assignments', () => {
     expect(isReviewer(dummyUser)).toBe(true)
     expect(isReviewer({ ...dummyUser, reviewer_assignments: [] })).toBe(false)

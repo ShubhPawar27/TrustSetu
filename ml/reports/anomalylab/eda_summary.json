@@ -1,0 +1,108 @@
+{
+  "profile": "medium",
+  "seed": 2026,
+  "source_sha256": "1a83b7547d91b058560e6dab30cbdb69c92d665ccaf18269c9ed9f9900233cca",
+  "counts": {
+    "organizations": 93,
+    "grants": 930,
+    "receipts": 1860,
+    "allocations": 2790,
+    "expenditures_all": 10037,
+    "expenditures_posted": 9300
+  },
+  "label_counts": {
+    "train": {
+      "ordinary": 6062,
+      "injected_anomaly": 308,
+      "legitimate_unusual": 96,
+      "unknown": 34,
+      "total_posted": 6500,
+      "total_all": 7003
+    },
+    "val": {
+      "ordinary": 1219,
+      "injected_anomaly": 55,
+      "legitimate_unusual": 20,
+      "unknown": 6,
+      "total_posted": 1300,
+      "total_all": 1417
+    },
+    "test": {
+      "ordinary": 1415,
+      "injected_anomaly": 55,
+      "legitimate_unusual": 24,
+      "unknown": 6,
+      "total_posted": 1500,
+      "total_all": 1617
+    }
+  },
+  "scenario_counts": {
+    "ordinary": 8696,
+    "authorized_emergency_procurement": 140,
+    "duplicate_amount": 75,
+    "missing_invoice_large": 74,
+    "round_number_unusual": 72,
+    "off_category_spike": 68,
+    "admin_overspend": 67,
+    "end_of_period_cluster": 62,
+    "unassessed_incomplete_context": 46
+  },
+  "category_distribution": {
+    "programme": 1676,
+    "admin": 1618,
+    "equipment": 1568,
+    "travel": 1524,
+    "salaries": 1522,
+    "other": 1392
+  },
+  "missing_value_rates": {
+    "expenditure_id": 0.0,
+    "grant_id": 0.0,
+    "project_id": 0.0,
+    "org_id": 0.0,
+    "allocation_id": 0.0,
+    "category": 0.0,
+    "amount": 0.0,
+    "currency": 0.0,
+    "expenditure_date": 0.0,
+    "description": 0.0,
+    "invoice_reference": 0.160215,
+    "status": 0.0,
+    "superseded_by": 1.0,
+    "has_invoice_reference": 0.0,
+    "is_superseded": 0.0,
+    "preprocessing_version": 0.0,
+    "is_synthetic": 0.0,
+    "label": 0.0,
+    "scenario_code": 0.0,
+    "amount_float": 0.0,
+    "log_amount": 0.0,
+    "has_invoice": 0.0,
+    "exp_month": 0.0
+  },
+  "amount_inr_summary": {
+    "min": 506.54,
+    "p25": 13253.27,
+    "median": 26285.76,
+    "mean": 29049.83,
+    "p75": 39344.04,
+    "p95": 49445.4,
+    "max": 364338.0
+  },
+  "grant_award_summary": {
+    "min": 119824.43,
+    "median": 2521283.3,
+    "max": 4960376.27
+  },
+  "tx_per_grant_summary": {
+    "min": 10,
+    "median": 10.0,
+    "max": 10
+  },
+  "plots": [
+    "D:\\Projects\\TrustSetu360\\ml\\reports\\anomalylab\\plots\\amount_histogram.png",
+    "D:\\Projects\\TrustSetu360\\ml\\reports\\anomalylab\\plots\\amount_boxplot_by_category.png",
+    "D:\\Projects\\TrustSetu360\\ml\\reports\\anomalylab\\plots\\scenario_distribution.png",
+    "D:\\Projects\\TrustSetu360\\ml\\reports\\anomalylab\\plots\\temporal_distribution.png"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "command": "npm.cmd test -- --run --pool=vmThreads",
+  "start": "2026-12-01T13:14:57.8161792Z",
+  "end": "2026-12-01T13:19:53.5007679Z",
+  "exit_code": -1073741819,
+  "duration_seconds": 295.6851023
+}

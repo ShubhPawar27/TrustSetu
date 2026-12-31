@@ -1,0 +1,7 @@
+{
+  "command": "npm.cmd run build",
+  "start": "2026-12-01T13:19:30.9307487Z",
+  "end": "2026-12-01T13:21:56.8964499Z",
+  "exit_code": 0,
+  "duration_seconds": 145.9659253
+}

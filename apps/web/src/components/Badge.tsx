@@ -11,7 +11,7 @@ const variantClasses = {
 }
 export function Badge({ label, variant = "default" }: BadgeProps) {
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${variantClasses[variant]}`}>
+    <span className={`inline-flex max-w-full break-words leading-5 items-center px-2 py-0.5 rounded text-xs font-medium ${variantClasses[variant]}`}>
       {label}
     </span>
   )

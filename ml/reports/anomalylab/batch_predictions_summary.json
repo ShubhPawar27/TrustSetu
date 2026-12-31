@@ -1,0 +1,866 @@
+{
+  "records_scored": 1500,
+  "candidates_flagged": 58,
+  "threshold_used": 0.061443,
+  "latency_ms": 643.74,
+  "csv_path": "D:\\Projects\\TrustSetu360\\ml\\reports\\anomalylab\\batch_predictions.csv",
+  "parquet_path": "D:\\Projects\\TrustSetu360\\ml\\reports\\anomalylab\\batch_predictions.parquet",
+  "top_candidate_explanations": [
+    {
+      "expenditure_id": "20ddfba4-26ee-406b-adec-348e15a09874",
+      "amount_inr": "252511.20",
+      "category": "travel",
+      "anomaly_score": 0.256341,
+      "top_contributors": [
+        {
+          "feature": "F05_hist_amount_deviation",
+          "raw_value": 17.9919,
+          "train_median": 0.0,
+          "train_iqr": 1.9989,
+          "perturbation_score_delta": 0.035022,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Category heterogeneity across different NGO programme scales."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 20.1728,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.028108,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        },
+        {
+          "feature": "F04_amount_to_hist_median_ratio",
+          "raw_value": 9.9376,
+          "train_median": 1.0,
+          "train_iqr": 0.992,
+          "perturbation_score_delta": 0.028104,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Seasonal grant surge or higher-cost vendor tier in a rural district."
+        },
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 3.8777,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.025602,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 2.6635,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.02109,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "b3197d47-e021-4499-bb70-d03902a8468e",
+      "amount_inr": "193652.70",
+      "category": "programme",
+      "anomaly_score": 0.192719,
+      "top_contributors": [
+        {
+          "feature": "F05_hist_amount_deviation",
+          "raw_value": 12.8654,
+          "train_median": 0.0,
+          "train_iqr": 1.9989,
+          "perturbation_score_delta": 0.033403,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Category heterogeneity across different NGO programme scales."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 4.1034,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.032985,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        },
+        {
+          "feature": "F04_amount_to_hist_median_ratio",
+          "raw_value": 7.2766,
+          "train_median": 1.0,
+          "train_iqr": 0.992,
+          "perturbation_score_delta": 0.029008,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Seasonal grant surge or higher-cost vendor tier in a rural district."
+        },
+        {
+          "feature": "F01_transaction_amount",
+          "raw_value": 193652.7,
+          "train_median": 26390.725,
+          "train_iqr": 26150.07,
+          "perturbation_score_delta": 0.0271,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Authorized bulk procurement, multi-month equipment purchase, or emergency relief disbursement."
+        },
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 1.8124,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.025558,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "10bbbad2-ab9d-4680-9d55-6c6f0f773071",
+      "amount_inr": "285224.10",
+      "category": "programme",
+      "anomaly_score": 0.188664,
+      "top_contributors": [
+        {
+          "feature": "F01_transaction_amount",
+          "raw_value": 285224.1,
+          "train_median": 26390.725,
+          "train_iqr": 26150.07,
+          "perturbation_score_delta": 0.046744,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Authorized bulk procurement, multi-month equipment purchase, or emergency relief disbursement."
+        },
+        {
+          "feature": "F04_amount_to_hist_median_ratio",
+          "raw_value": 10.7174,
+          "train_median": 1.0,
+          "train_iqr": 0.992,
+          "perturbation_score_delta": 0.046529,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Seasonal grant surge or higher-cost vendor tier in a rural district."
+        },
+        {
+          "feature": "F05_hist_amount_deviation",
+          "raw_value": 19.9182,
+          "train_median": 0.0,
+          "train_iqr": 1.9989,
+          "perturbation_score_delta": 0.044455,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Category heterogeneity across different NGO programme scales."
+        },
+        {
+          "feature": "F02_log_amount",
+          "raw_value": 12.561,
+          "train_median": 10.1808,
+          "train_iqr": 1.0894,
+          "perturbation_score_delta": 0.025688,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Large capital expenditure within an approved project milestone."
+        },
+        {
+          "feature": "F10_hist_category_deviation",
+          "raw_value": 43.9338,
+          "train_median": -0.0089,
+          "train_iqr": 2.3559,
+          "perturbation_score_delta": 0.013412,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Legitimate operational variation within NGO programme context."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "93af1422-1caf-4332-9ef2-5c40d4709c35",
+      "amount_inr": "123364.26",
+      "category": "programme",
+      "anomaly_score": 0.181035,
+      "top_contributors": [
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 4.505,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.049672,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 1.9984,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.03662,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F04_amount_to_hist_median_ratio",
+          "raw_value": 4.6355,
+          "train_median": 1.0,
+          "train_iqr": 0.992,
+          "perturbation_score_delta": 0.022062,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Seasonal grant surge or higher-cost vendor tier in a rural district."
+        },
+        {
+          "feature": "F05_hist_amount_deviation",
+          "raw_value": 7.4518,
+          "train_median": 0.0,
+          "train_iqr": 1.9989,
+          "perturbation_score_delta": 0.021731,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Category heterogeneity across different NGO programme scales."
+        },
+        {
+          "feature": "F01_transaction_amount",
+          "raw_value": 123364.26,
+          "train_median": 26390.725,
+          "train_iqr": 26150.07,
+          "perturbation_score_delta": 0.02025,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Authorized bulk procurement, multi-month equipment purchase, or emergency relief disbursement."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "84c67b08-4525-4a82-9231-4e76ff684b1c",
+      "amount_inr": "259547.85",
+      "category": "other",
+      "anomaly_score": 0.174837,
+      "top_contributors": [
+        {
+          "feature": "F01_transaction_amount",
+          "raw_value": 259547.85,
+          "train_median": 26390.725,
+          "train_iqr": 26150.07,
+          "perturbation_score_delta": 0.053912,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Authorized bulk procurement, multi-month equipment purchase, or emergency relief disbursement."
+        },
+        {
+          "feature": "F05_hist_amount_deviation",
+          "raw_value": 17.3753,
+          "train_median": 0.0,
+          "train_iqr": 1.9989,
+          "perturbation_score_delta": 0.052824,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Category heterogeneity across different NGO programme scales."
+        },
+        {
+          "feature": "F04_amount_to_hist_median_ratio",
+          "raw_value": 9.7801,
+          "train_median": 1.0,
+          "train_iqr": 0.992,
+          "perturbation_score_delta": 0.043114,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Seasonal grant surge or higher-cost vendor tier in a rural district."
+        },
+        {
+          "feature": "F02_log_amount",
+          "raw_value": 12.4667,
+          "train_median": 10.1808,
+          "train_iqr": 1.0894,
+          "perturbation_score_delta": 0.026913,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Large capital expenditure within an approved project milestone."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.019378,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "9b494017-f6c5-4817-9d95-55cc9b9dede2",
+      "amount_inr": "891.77",
+      "category": "equipment",
+      "anomaly_score": 0.168703,
+      "top_contributors": [
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 5.3829,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.065563,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 2.3878,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.046642,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 2.6652,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.033125,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.026183,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F02_log_amount",
+          "raw_value": 6.7943,
+          "train_median": 10.1808,
+          "train_iqr": 1.0894,
+          "perturbation_score_delta": 0.02382,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Large capital expenditure within an approved project milestone."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "d368bced-b8c6-4dbd-ac15-2415ad518934",
+      "amount_inr": "121606.96",
+      "category": "admin",
+      "anomaly_score": 0.153813,
+      "top_contributors": [
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.026047,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F05_hist_amount_deviation",
+          "raw_value": 7.0477,
+          "train_median": 0.0,
+          "train_iqr": 1.9989,
+          "perturbation_score_delta": 0.023535,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Category heterogeneity across different NGO programme scales."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 0.8052,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.020012,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F01_transaction_amount",
+          "raw_value": 121606.96,
+          "train_median": 26390.725,
+          "train_iqr": 26150.07,
+          "perturbation_score_delta": 0.019184,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Authorized bulk procurement, multi-month equipment purchase, or emergency relief disbursement."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 3.0129,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.017543,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "77687b07-79a4-422b-933b-12f575959a26",
+      "amount_inr": "212269.50",
+      "category": "salaries",
+      "anomaly_score": 0.144897,
+      "top_contributors": [
+        {
+          "feature": "F01_transaction_amount",
+          "raw_value": 212269.5,
+          "train_median": 26390.725,
+          "train_iqr": 26150.07,
+          "perturbation_score_delta": 0.044904,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Authorized bulk procurement, multi-month equipment purchase, or emergency relief disbursement."
+        },
+        {
+          "feature": "F05_hist_amount_deviation",
+          "raw_value": 14.898,
+          "train_median": 0.0,
+          "train_iqr": 1.9989,
+          "perturbation_score_delta": 0.043998,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Category heterogeneity across different NGO programme scales."
+        },
+        {
+          "feature": "F04_amount_to_hist_median_ratio",
+          "raw_value": 8.3238,
+          "train_median": 1.0,
+          "train_iqr": 0.992,
+          "perturbation_score_delta": 0.04253,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Seasonal grant surge or higher-cost vendor tier in a rural district."
+        },
+        {
+          "feature": "F02_log_amount",
+          "raw_value": 12.2656,
+          "train_median": 10.1808,
+          "train_iqr": 1.0894,
+          "perturbation_score_delta": 0.02857,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Large capital expenditure within an approved project milestone."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.020511,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "2ab93570-eb95-4445-9ec0-d72170cd7298",
+      "amount_inr": "9315.67",
+      "category": "salaries",
+      "anomaly_score": 0.141816,
+      "top_contributors": [
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 4.6762,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.066093,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 2.0743,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.049909,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 5.4023,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.046541,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.025573,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F12_days_until_grant_end",
+          "raw_value": 694.0,
+          "train_median": 272.0,
+          "train_iqr": 453.25,
+          "perturbation_score_delta": 0.009151,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Legitimate grant close-out settlement before reporting deadline."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "437ab0e6-206c-4f78-8721-a27d3bf2e6a8",
+      "amount_inr": "5290.25",
+      "category": "equipment",
+      "anomaly_score": 0.138926,
+      "top_contributors": [
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 2.8489,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.048198,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 1.9804,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.047003,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F15_has_evidence_or_invoice",
+          "raw_value": 0.0,
+          "train_median": 1.0,
+          "train_iqr": 0.0,
+          "perturbation_score_delta": 0.032018,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Invoice reference pending clerical entry or covered by consolidated voucher."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.023182,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 2.0656,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.02105,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "5894c134-28fc-4c20-975e-3b20f40685a0",
+      "amount_inr": "150000.00",
+      "category": "salaries",
+      "anomaly_score": 0.136918,
+      "top_contributors": [
+        {
+          "feature": "F05_hist_amount_deviation",
+          "raw_value": 9.9309,
+          "train_median": 0.0,
+          "train_iqr": 1.9989,
+          "perturbation_score_delta": 0.034448,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Category heterogeneity across different NGO programme scales."
+        },
+        {
+          "feature": "F01_transaction_amount",
+          "raw_value": 150000.0,
+          "train_median": 26390.725,
+          "train_iqr": 26150.07,
+          "perturbation_score_delta": 0.029363,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Authorized bulk procurement, multi-month equipment purchase, or emergency relief disbursement."
+        },
+        {
+          "feature": "F04_amount_to_hist_median_ratio",
+          "raw_value": 5.882,
+          "train_median": 1.0,
+          "train_iqr": 0.992,
+          "perturbation_score_delta": 0.024142,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Seasonal grant surge or higher-cost vendor tier in a rural district."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.021649,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F02_log_amount",
+          "raw_value": 11.9184,
+          "train_median": 10.1808,
+          "train_iqr": 1.0894,
+          "perturbation_score_delta": 0.020319,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Large capital expenditure within an approved project milestone."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "3a08318e-63ff-4cb2-ac9b-f21b2fb94e23",
+      "amount_inr": "40557.48",
+      "category": "admin",
+      "anomaly_score": 0.136808,
+      "top_contributors": [
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 9.0059,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.053824,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 1.9428,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.048332,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 2.7948,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.048065,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.024955,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F12_days_until_grant_end",
+          "raw_value": -197.0,
+          "train_median": 272.0,
+          "train_iqr": 453.25,
+          "perturbation_score_delta": 0.010745,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Legitimate grant close-out settlement before reporting deadline."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "8ed23ec4-e2ac-4846-a315-78ff2973bfd0",
+      "amount_inr": "48162.06",
+      "category": "admin",
+      "anomaly_score": 0.13492,
+      "top_contributors": [
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 4.7002,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.062562,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 3.2284,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.05384,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F06_rolling_tx_frequency_30d",
+          "raw_value": 2.0,
+          "train_median": 0.0,
+          "train_iqr": 1.0,
+          "perturbation_score_delta": 0.026523,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Clustered field-camp settlement or end-of-quarter voucher batching."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.022769,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 1.9717,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.016174,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "a4c18547-943a-47b2-af6e-c9e8f13d5682",
+      "amount_inr": "5264.36",
+      "category": "admin",
+      "anomaly_score": 0.130162,
+      "top_contributors": [
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 2.7542,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.053172,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 4.296,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.043691,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 1.1753,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.034291,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.2,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.02313,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F02_log_amount",
+          "raw_value": 8.5689,
+          "train_median": 10.1808,
+          "train_iqr": 1.0894,
+          "perturbation_score_delta": 0.015046,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Large capital expenditure within an approved project milestone."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    },
+    {
+      "expenditure_id": "e44f56de-572a-4ad9-b21a-2fe6bf6a5d74",
+      "amount_inr": "49438.70",
+      "category": "salaries",
+      "anomaly_score": 0.127375,
+      "top_contributors": [
+        {
+          "feature": "F08_received_fund_utilization",
+          "raw_value": 5.2218,
+          "train_median": 0.0994,
+          "train_iqr": 0.1448,
+          "perturbation_score_delta": 0.061644,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Advance expenditure pre-financed prior to next donor tranche."
+        },
+        {
+          "feature": "F09_budget_category_utilization",
+          "raw_value": 4.5458,
+          "train_median": 0.0867,
+          "train_iqr": 0.1731,
+          "perturbation_score_delta": 0.046958,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Approved budget reallocation or single-line capital outlay."
+        },
+        {
+          "feature": "F07_award_utilization",
+          "raw_value": 0.9925,
+          "train_median": 0.0597,
+          "train_iqr": 0.0893,
+          "perturbation_score_delta": 0.034714,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Final milestone drawdown near grant completion."
+        },
+        {
+          "feature": "F16_hist_correction_frequency",
+          "raw_value": 0.0,
+          "train_median": 0.0741,
+          "train_iqr": 0.0343,
+          "perturbation_score_delta": 0.025868,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Proactive accounting hygiene and transparent superseding corrections."
+        },
+        {
+          "feature": "F03_hist_comparable_median",
+          "raw_value": 25501.64,
+          "train_median": 26613.16,
+          "train_iqr": 1366.84,
+          "perturbation_score_delta": 0.013192,
+          "direction": "increases_unusualness",
+          "legitimate_alternative": "Legitimate operational variation within NGO programme context."
+        }
+      ],
+      "limitations": [
+        "Perturbation deltas measure statistical score sensitivity, not causal mechanisms.",
+        "High unusualness does not imply fraud, misconduct, or non-compliance."
+      ]
+    }
+  ],
+  "disclaimer": "Offline synthetic research batch output only; never mutates financial ledger or creates review cases."
+}

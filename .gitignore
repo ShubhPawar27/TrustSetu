@@ -54,9 +54,13 @@ desktop.ini
 *.swp
 *.swo
 
-# Logs
+# Logs and local verification captures
 *.log
+*_output.txt
+import_check.txt
 logs/
+backups/
+pg_backups/
 
 # Alembic
 services/api/alembic/versions/__pycache__/
@@ -75,3 +79,9 @@ test-results/
 *.key
 *.crt
 *.p12
+
+# Local runtime & pre-pilot release artifacts (Step 12)
+.local-runtime/
+releases/
+*.sha256
+.playwright-cli/

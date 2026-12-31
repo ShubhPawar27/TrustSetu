@@ -1,40 +1,68 @@
-import { Link, Outlet } from "react-router-dom"
+import { BrandMark, TRUSTSETU_TAGLINE } from '@/components/BrandMark'
+import { ThemeToggle } from '@/components/ThemeToggle'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 
 export function PublicShell() {
+  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+  useEffect(() => {
+    setOpen(false)
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   return (
-    <div className="min-h-screen flex flex-col bg-surface-page">
-      <header className="bg-surface-card border-b border-border-default sticky top-0 z-10">
-        <div className="max-w-content mx-auto px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="text-h4 font-semibold text-brand-primary">JANVISHWAS</span>
-            <span className="hidden sm:block text-xs text-text-muted border-l border-border-default pl-2">
-              NGO Transparency Portal
-            </span>
+    <div className="public-shell min-h-screen flex flex-col">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <header className="portal-header" onKeyDown={event => {
+        if (open && event.key === 'Escape') {
+          setOpen(false)
+          document.getElementById('public-menu-toggle')?.focus()
+        }
+      }}>
+        <div className="portal-container portal-bar">
+          <Link to="/" className="portal-brand shrink-0">
+            <BrandMark size="md" subtitle="JANVISHWAS Transparency Portal" />
           </Link>
-          <nav className="flex items-center gap-4">
-            <Link to="/ngos" className="text-sm text-text-secondary hover:text-brand-primary transition-colors">
-              Explore NGOs
-            </Link>
-            <Link to="/login" className="text-sm font-medium text-brand-primary hover:text-brand-hover">
-              Sign in
-            </Link>
+          <div className="portal-controls">
+            <ThemeToggle />
+            <button
+              id="public-menu-toggle"
+              type="button"
+              className="menu-toggle"
+              aria-controls="public-menu"
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? 'Close menu' : 'Menu'}
+            </button>
+          </div>
+          <nav id="public-menu" data-open={open} aria-label="Public portal navigation" onClick={() => setOpen(false)}>
+            <NavLink end to="/">Overview</NavLink>
+            <NavLink to="/ngos">Explore NGOs</NavLink>
+            <NavLink to="/ask">Ask JANVISHWAS</NavLink>
+            <NavLink to="/guide">Reader’s guide</NavLink>
+            <Link className="portal-action" to="/login">Workspace sign in</Link>
           </nav>
         </div>
-        {/* Important: No government endorsement implied */}
-        <div className="bg-brand-soft border-t border-brand-primary/10 px-4 py-1">
-          <p className="max-w-content mx-auto text-xs text-text-muted">
-            This is a research prototype. Published information is NGO-submitted and independently reviewed where indicated.
-            It does not constitute government certification or legal compliance verification.
-          </p>
-        </div>
       </header>
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <footer className="bg-surface-card border-t border-border-default py-6 px-4">
-        <div className="max-w-content mx-auto text-sm text-text-muted">
-          <p>TrustSetu360 × JANVISHWAS — NGO Accountability and Public Transparency Platform</p>
-          <p className="mt-1 text-xs">Not an official government service. See source metadata for information provenance.</p>
+      <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 focus:outline-none"><Outlet /></main>
+      <footer className="portal-footer">
+        <div className="portal-container">
+          <div>
+            <Link className="portal-brand" to="/">
+              <BrandMark size="sm" />
+            </Link>
+            <p className="font-medium text-text-primary">{TRUSTSETU_TAGLINE}</p>
+            <p>TrustSetu public disclosure portal (JANVISHWAS). Independent of government certification.</p>
+          </div>
+          <nav aria-label="Footer">
+            <Link to="/ngos">Explore NGOs</Link>
+            <Link to="/ask">Ask JANVISHWAS</Link>
+            <Link to="/guide">Reader’s guide &amp; FAQ</Link>
+            <Link to="/privacy">Disclosure privacy</Link>
+            <Link to="/login">Workspace access</Link>
+          </nav>
         </div>
       </footer>
     </div>

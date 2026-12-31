@@ -1,0 +1,712 @@
+{
+  "dataset": "synthetic_documents",
+  "dataset_version": "15.1.0",
+  "seed": 42,
+  "count": 100,
+  "is_synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT",
+  "annotations_path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\annotations\\annotations_00000000.json",
+  "annotations_sha256": "8ffe3fba8ff8f65a97967e7bde273e152f1ce1de98e7872bb031a1609e5a1a0c",
+  "documents": [
+    {
+      "doc_id": "be6f4634-f2c5-4b86-81b3-32a536ef94e7",
+      "doc_type": "invoice",
+      "sha256": "30d00e1c84906dab7c60b0dc78e56e6a9d90bbc98fbcbecfeda1096c8a7b5ca6",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\be6f4634-f2c5-4b86-81b3-32a536ef94e7.pdf"
+    },
+    {
+      "doc_id": "cbd921e6-1e46-49c0-ab4e-893532834324",
+      "doc_type": "grant_agreement",
+      "sha256": "233d37236b8978dcacf61d283685485130e054a58f9f3e7a38e76ce105f4cd5b",
+      "size_bytes": 1519,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\cbd921e6-1e46-49c0-ab4e-893532834324.pdf"
+    },
+    {
+      "doc_id": "9b74a2b9-d474-4a29-b533-979207af151c",
+      "doc_type": "project_report",
+      "sha256": "3e84b0a5e732d2d20dbf3837912a32cb7ea9762749e685e7f9b74a70543f7a84",
+      "size_bytes": 1518,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\9b74a2b9-d474-4a29-b533-979207af151c.pdf"
+    },
+    {
+      "doc_id": "a80b543f-e8c9-486d-9096-4ab15cc84b63",
+      "doc_type": "project_report",
+      "sha256": "ce72c6e3a44f4ae0f688ae92636e97549d869e466d0c7e3b5ef5895a41eb7c1b",
+      "size_bytes": 85184,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\a80b543f-e8c9-486d-9096-4ab15cc84b63.pdf"
+    },
+    {
+      "doc_id": "0e99b830-4737-470d-b8d4-3f69f1abd351",
+      "doc_type": "invoice",
+      "sha256": "df7b5591a074b0b4fc555c136134bab996a693b26e254e386f8b022c804ab567",
+      "size_bytes": 1596,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\0e99b830-4737-470d-b8d4-3f69f1abd351.pdf"
+    },
+    {
+      "doc_id": "f83ef9d2-d414-4da0-89ad-82b89756f0ef",
+      "doc_type": "invoice",
+      "sha256": "6c66f46c1ea1bb762a262d990b422f5211199dff112e06ae1efe96e0a645a49c",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\f83ef9d2-d414-4da0-89ad-82b89756f0ef.pdf"
+    },
+    {
+      "doc_id": "bb478007-2d2b-477f-befb-f1d8999cb37e",
+      "doc_type": "payment_voucher",
+      "sha256": "103d24b7f78b2c4b601c2d30163b03ebd1ffdf14c0cc39ce016c23ab2d6dbc6c",
+      "size_bytes": 85246,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\bb478007-2d2b-477f-befb-f1d8999cb37e.pdf"
+    },
+    {
+      "doc_id": "7ca93b6d-597e-4b90-8e20-5ee7d021ac87",
+      "doc_type": "project_report",
+      "sha256": "85e296848a4b3745c9a297eff1f0e5e364a764e59fc0116108a7e06c8ef4be44",
+      "size_bytes": 1523,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\7ca93b6d-597e-4b90-8e20-5ee7d021ac87.pdf"
+    },
+    {
+      "doc_id": "c9399119-dac2-4159-a814-202800fb0069",
+      "doc_type": "payment_voucher",
+      "sha256": "9171d136a8164ea91caffa9177d9846f007246da9120bb54e1ea20380e69cb8b",
+      "size_bytes": 85233,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\c9399119-dac2-4159-a814-202800fb0069.pdf"
+    },
+    {
+      "doc_id": "8dbf1204-70cb-4783-bf45-8db04e4afa4b",
+      "doc_type": "invoice",
+      "sha256": "e127ebae577c422a2c8e1860e73b22e82e79a3efcce9d63f2946f5a7dc14c4fb",
+      "size_bytes": 1597,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\8dbf1204-70cb-4783-bf45-8db04e4afa4b.pdf"
+    },
+    {
+      "doc_id": "422ce3de-f031-44ef-92de-fb439cb8d0e5",
+      "doc_type": "grant_agreement",
+      "sha256": "647589c1a8e807b68095db0b6fb0a346bb60b3f7784fb6c4c0657a34ca645177",
+      "size_bytes": 1518,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\422ce3de-f031-44ef-92de-fb439cb8d0e5.pdf"
+    },
+    {
+      "doc_id": "efa8ae92-4c10-4db5-99ed-8580b2b04ebb",
+      "doc_type": "invoice",
+      "sha256": "25b751ce2b441854a249d98ab9db433a7560e303454eab7fda995c9692c590bc",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\efa8ae92-4c10-4db5-99ed-8580b2b04ebb.pdf"
+    },
+    {
+      "doc_id": "6cc69eeb-0ba7-47c6-9d5f-ce1d0b8bf9dc",
+      "doc_type": "payment_voucher",
+      "sha256": "37141c9a0f0ecd0973fc7252c589686923052fc214728a9d3a1bbc058515c0d4",
+      "size_bytes": 1606,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\6cc69eeb-0ba7-47c6-9d5f-ce1d0b8bf9dc.pdf"
+    },
+    {
+      "doc_id": "9ab66d68-a959-4fb7-828c-6d0276e095c9",
+      "doc_type": "invoice",
+      "sha256": "ea157236042cf36d03cf84ff44f92b41f6603d682ab5a3ccfbfc504b90236f11",
+      "size_bytes": 1599,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\9ab66d68-a959-4fb7-828c-6d0276e095c9.pdf"
+    },
+    {
+      "doc_id": "4bfe52d7-c9ee-435c-a77b-38ec312c4b02",
+      "doc_type": "project_report",
+      "sha256": "6dc6dfe886f58609c8a51446da6f34ddd3732263d739430487c8f0d923b0811c",
+      "size_bytes": 1519,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\4bfe52d7-c9ee-435c-a77b-38ec312c4b02.pdf"
+    },
+    {
+      "doc_id": "2e73bc23-0114-4b66-b988-31e120ebae75",
+      "doc_type": "grant_agreement",
+      "sha256": "7d44f325c56415f95476e6535bbcfac0e046bd0ae5d7582ef187b81fe615b2dc",
+      "size_bytes": 1520,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2e73bc23-0114-4b66-b988-31e120ebae75.pdf"
+    },
+    {
+      "doc_id": "9c61c048-9853-4974-8041-906525c36099",
+      "doc_type": "payment_voucher",
+      "sha256": "5f3d3d649a0c6bee8fe2267b70f440481f570fc6089ae1f52809a69d8692308c",
+      "size_bytes": 1609,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\9c61c048-9853-4974-8041-906525c36099.pdf"
+    },
+    {
+      "doc_id": "2b30f1d2-0abb-4b86-a130-eb5cb07f45fd",
+      "doc_type": "payment_voucher",
+      "sha256": "0e86f37045b69b38a0de7e139c75a8170fd7e4bf432254928c99ef4a701fb2ff",
+      "size_bytes": 85221,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2b30f1d2-0abb-4b86-a130-eb5cb07f45fd.pdf"
+    },
+    {
+      "doc_id": "d3c642c3-06c5-4454-bfe8-91b84a7e4a8b",
+      "doc_type": "grant_agreement",
+      "sha256": "31f93f77fd57c0c83607767f114db95cf37716eeb60cdf6bd489a966a5c60835",
+      "size_bytes": 85229,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\d3c642c3-06c5-4454-bfe8-91b84a7e4a8b.pdf"
+    },
+    {
+      "doc_id": "95451da7-67f3-42a1-bc28-f4aea3bb645e",
+      "doc_type": "grant_agreement",
+      "sha256": "544ea0c92a0d1855c745c0458bd9a5d78cd0fbe73fad0e1562e47d361c65fc00",
+      "size_bytes": 85186,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\95451da7-67f3-42a1-bc28-f4aea3bb645e.pdf"
+    },
+    {
+      "doc_id": "58d4a5ef-ce2c-44cb-ab2b-14c8b29d60a5",
+      "doc_type": "grant_agreement",
+      "sha256": "fedf8cb8c5931b418f814a146124a0b8537c385b70716c10861a4f17d22f8445",
+      "size_bytes": 1519,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\58d4a5ef-ce2c-44cb-ab2b-14c8b29d60a5.pdf"
+    },
+    {
+      "doc_id": "6f4cf10e-5f8d-4fcc-a022-5f8466b19775",
+      "doc_type": "project_report",
+      "sha256": "d1853dfba69b38d84ec16c5c9e8f9d9b3297f1799d63e7436681cabc238dfb02",
+      "size_bytes": 85130,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\6f4cf10e-5f8d-4fcc-a022-5f8466b19775.pdf"
+    },
+    {
+      "doc_id": "b5b6acde-e314-4aff-bb3f-23eb48cca45e",
+      "doc_type": "grant_agreement",
+      "sha256": "902660154cdf60bfe137da94cf19f4dfb607747828f12d74a32c3727da6ac6f7",
+      "size_bytes": 1516,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\b5b6acde-e314-4aff-bb3f-23eb48cca45e.pdf"
+    },
+    {
+      "doc_id": "58706288-5e63-4a91-8e3e-b9a5f2e231c3",
+      "doc_type": "invoice",
+      "sha256": "db8e6eebae529e7e93dc8cd7f667e27e80ae3bdf5bb1da2710a91a3c1aab0075",
+      "size_bytes": 1596,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\58706288-5e63-4a91-8e3e-b9a5f2e231c3.pdf"
+    },
+    {
+      "doc_id": "f719d182-fa2c-411f-a975-294a9dde848b",
+      "doc_type": "project_report",
+      "sha256": "18f42caf00645aff5117c8c6bf040c6eadf3af6814d12b12aa56dac03188096a",
+      "size_bytes": 85162,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\f719d182-fa2c-411f-a975-294a9dde848b.pdf"
+    },
+    {
+      "doc_id": "3826c631-3a41-4b56-9a12-1afe36f1ad46",
+      "doc_type": "project_report",
+      "sha256": "dfcf389e585278a079d9e5bfaa676d2397eddcfde04e5c4e7e03d983c988d2d1",
+      "size_bytes": 1521,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\3826c631-3a41-4b56-9a12-1afe36f1ad46.pdf"
+    },
+    {
+      "doc_id": "63836d97-f329-4585-9e5d-c8b14a2ba016",
+      "doc_type": "project_report",
+      "sha256": "b88c2d934e5570076e1ef73c922aeff04849c90fab09a8a9daeb3f0b190835b6",
+      "size_bytes": 1523,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\63836d97-f329-4585-9e5d-c8b14a2ba016.pdf"
+    },
+    {
+      "doc_id": "546d7858-ce6e-4eeb-bbf2-e3fc27238d74",
+      "doc_type": "project_report",
+      "sha256": "0ddabceda969e0b76146a46c3a739354d09e4736efe8712d55a528251e3ec3b7",
+      "size_bytes": 85183,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\546d7858-ce6e-4eeb-bbf2-e3fc27238d74.pdf"
+    },
+    {
+      "doc_id": "b6785b4a-e008-4065-92d4-168e04c46596",
+      "doc_type": "invoice",
+      "sha256": "707930745b35ba8f7b43e6facffb9b937281ed9366a5c46c5a8e92ea66c9880e",
+      "size_bytes": 1597,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\b6785b4a-e008-4065-92d4-168e04c46596.pdf"
+    },
+    {
+      "doc_id": "76c054b8-a07b-4daf-a24e-b3fc2925df4f",
+      "doc_type": "invoice",
+      "sha256": "ed68ef197ad318c56a77b7d73fb5095a008f070dc7b0f040e4fa86fea3e5df4b",
+      "size_bytes": 1596,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\76c054b8-a07b-4daf-a24e-b3fc2925df4f.pdf"
+    },
+    {
+      "doc_id": "ca495ff3-1c9c-41b3-9efe-7b073e4f2c82",
+      "doc_type": "grant_agreement",
+      "sha256": "b3df890e6d405b7bb9994c1d5bb358ceb9363bac67b53baf5258ecae7adbc72f",
+      "size_bytes": 1521,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\ca495ff3-1c9c-41b3-9efe-7b073e4f2c82.pdf"
+    },
+    {
+      "doc_id": "0b9a9b7c-6893-4fb3-b639-713e08b63353",
+      "doc_type": "invoice",
+      "sha256": "3cf041497a4470aba6fe1380c8e2f1cd722c818dec7538f682cf702698fc3f14",
+      "size_bytes": 1600,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\0b9a9b7c-6893-4fb3-b639-713e08b63353.pdf"
+    },
+    {
+      "doc_id": "bca4bb00-7722-41b4-abdb-a5d1d54cc2c3",
+      "doc_type": "payment_voucher",
+      "sha256": "f8d5f09b680ecf00aa79829a7fa55cefb37e1ddaba67f9ef2339f9cabb2000a4",
+      "size_bytes": 1608,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\bca4bb00-7722-41b4-abdb-a5d1d54cc2c3.pdf"
+    },
+    {
+      "doc_id": "a7ef161c-bd93-43b5-bedb-7634172de95d",
+      "doc_type": "payment_voucher",
+      "sha256": "b551225a5cd551d5ca7f5233d91d6843442eab65781eff4d07e2d06bb301ace7",
+      "size_bytes": 1610,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\a7ef161c-bd93-43b5-bedb-7634172de95d.pdf"
+    },
+    {
+      "doc_id": "306ed6fc-21d5-4298-aea9-07f2d1232599",
+      "doc_type": "invoice",
+      "sha256": "1de13caafea51a170927a4d9855b797504d2d1476d4e91805a049d6a7a36775b",
+      "size_bytes": 1597,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\306ed6fc-21d5-4298-aea9-07f2d1232599.pdf"
+    },
+    {
+      "doc_id": "44e4a037-2979-4352-a70e-19f3b33273e5",
+      "doc_type": "payment_voucher",
+      "sha256": "0efef665a5773268f31920cd8fd3759b19e7ac4e849490472d48b59bbcfc7ae5",
+      "size_bytes": 1611,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\44e4a037-2979-4352-a70e-19f3b33273e5.pdf"
+    },
+    {
+      "doc_id": "34dfffd4-a378-490e-858b-d335a29ce9a2",
+      "doc_type": "payment_voucher",
+      "sha256": "de90a8f17a70500a339c80435bafe16c2f9954cfab179757b0a759fbe8ec760f",
+      "size_bytes": 85225,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\34dfffd4-a378-490e-858b-d335a29ce9a2.pdf"
+    },
+    {
+      "doc_id": "d6c6ed2a-e43c-4b5c-aa5e-11b73c69e30f",
+      "doc_type": "invoice",
+      "sha256": "d40ec479ad0e1c30c207fb44f3cc3a7b5c4484694b9e7831613ed72a40c8186e",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\d6c6ed2a-e43c-4b5c-aa5e-11b73c69e30f.pdf"
+    },
+    {
+      "doc_id": "6853b91f-52ec-410f-ad8a-2e25a0717e0c",
+      "doc_type": "payment_voucher",
+      "sha256": "bc4c449439ced125128859cb82ba31959f3d402f21544d3fc5a0996b778273ac",
+      "size_bytes": 1607,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\6853b91f-52ec-410f-ad8a-2e25a0717e0c.pdf"
+    },
+    {
+      "doc_id": "2f6be7bc-42f9-471b-ab08-c31f693375e3",
+      "doc_type": "grant_agreement",
+      "sha256": "188bc558aead4c6fe879a10aa0ac73b5a7805e2cf4e4a3ac5aff41427b094006",
+      "size_bytes": 1518,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2f6be7bc-42f9-471b-ab08-c31f693375e3.pdf"
+    },
+    {
+      "doc_id": "8790561d-0a60-4e39-9c0d-5a7a93482408",
+      "doc_type": "invoice",
+      "sha256": "e8470e2332f427545276ad81cc01b1b0f55aceb6cae7dd29c16937804014ce93",
+      "size_bytes": 84993,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\8790561d-0a60-4e39-9c0d-5a7a93482408.pdf"
+    },
+    {
+      "doc_id": "7b196693-5675-483f-bfd6-80173553a052",
+      "doc_type": "grant_agreement",
+      "sha256": "1ee2e66ed3949fab114b9b0fd5faf35d686c59a823f8e5eae98af3d08c1d2472",
+      "size_bytes": 1518,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\7b196693-5675-483f-bfd6-80173553a052.pdf"
+    },
+    {
+      "doc_id": "3cf0f7c1-7c65-44a2-a5d1-f7488282d35c",
+      "doc_type": "invoice",
+      "sha256": "783c0c07085ab307a350607027ddca11f4732185a46b8d67e1abfda5a1ee49c0",
+      "size_bytes": 84979,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\3cf0f7c1-7c65-44a2-a5d1-f7488282d35c.pdf"
+    },
+    {
+      "doc_id": "29faa794-f8dc-4abe-87c0-28d0bb597590",
+      "doc_type": "payment_voucher",
+      "sha256": "1bb14f80edc67229feedd261f62419a2c9723637d2ee6d64dd67480122ad51df",
+      "size_bytes": 1607,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\29faa794-f8dc-4abe-87c0-28d0bb597590.pdf"
+    },
+    {
+      "doc_id": "6fdaec6b-d507-44cd-91b0-a3aa2dc4be53",
+      "doc_type": "project_report",
+      "sha256": "0da0e79c916cbf66fb68e98ade67ecddaa0588f7093acf4e54d77400c0d86e97",
+      "size_bytes": 85148,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\6fdaec6b-d507-44cd-91b0-a3aa2dc4be53.pdf"
+    },
+    {
+      "doc_id": "02502564-b35b-46c3-9c93-bd6a0d9ec422",
+      "doc_type": "grant_agreement",
+      "sha256": "1d6504926fbad22c52a7e1409ab5610b7cb8e57bdc05b3378050b54d1c779353",
+      "size_bytes": 1519,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\02502564-b35b-46c3-9c93-bd6a0d9ec422.pdf"
+    },
+    {
+      "doc_id": "4382882e-096e-4ca9-8b29-e48fae60a0d4",
+      "doc_type": "project_report",
+      "sha256": "c085d1290fe7f5ac2249e3b8e387bc39db90acd48a3b8f02d17854c4a9ac9950",
+      "size_bytes": 85194,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\4382882e-096e-4ca9-8b29-e48fae60a0d4.pdf"
+    },
+    {
+      "doc_id": "7390716f-d072-4ea1-93fd-68107f942b59",
+      "doc_type": "project_report",
+      "sha256": "d1096bcdc374c3aa34f0a19e30cad2fb48526e678ed2fc792e363f1ceec6d384",
+      "size_bytes": 1523,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\7390716f-d072-4ea1-93fd-68107f942b59.pdf"
+    },
+    {
+      "doc_id": "2b85e4a3-5c8d-444d-8aa4-64a51efadcb6",
+      "doc_type": "payment_voucher",
+      "sha256": "fcfadad8a5fb51780aa71261ac7a298163fd2d78e8fbd419b912414e7a2eb12e",
+      "size_bytes": 1608,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2b85e4a3-5c8d-444d-8aa4-64a51efadcb6.pdf"
+    },
+    {
+      "doc_id": "2c8fb514-7861-48bb-a84c-3990432a0962",
+      "doc_type": "grant_agreement",
+      "sha256": "5f57e7d60421ea0a1cc5ad71ff154634affc433a62fe23105a468d03b8855992",
+      "size_bytes": 1517,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2c8fb514-7861-48bb-a84c-3990432a0962.pdf"
+    },
+    {
+      "doc_id": "685efff1-3363-4ca4-98c0-e03267ea3c74",
+      "doc_type": "grant_agreement",
+      "sha256": "15837e8b8e055f0d7aa6c3f7f011694fb3f0a388d8b4b959f555460626d41486",
+      "size_bytes": 1520,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\685efff1-3363-4ca4-98c0-e03267ea3c74.pdf"
+    },
+    {
+      "doc_id": "109ab1a7-1e03-49ce-9ddc-ee8cec7538d2",
+      "doc_type": "project_report",
+      "sha256": "80c2926ed3774e1c4461b0fe88b466205d10096515930811c5d157f9dfc2f826",
+      "size_bytes": 85177,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\109ab1a7-1e03-49ce-9ddc-ee8cec7538d2.pdf"
+    },
+    {
+      "doc_id": "8a5e438e-95a5-41ae-b0d9-48d32d530b97",
+      "doc_type": "invoice",
+      "sha256": "22bf1b1e59918d797b41142659bdd328cbc6026c874c9ea1110c6a55ac80aeba",
+      "size_bytes": 1599,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\8a5e438e-95a5-41ae-b0d9-48d32d530b97.pdf"
+    },
+    {
+      "doc_id": "8188c717-a70d-4cc4-8792-b111ea6f87f5",
+      "doc_type": "project_report",
+      "sha256": "a8eeb34a180f1d2e9063d53a238dcbedfb242da85eaec3818cb50760b9f872d3",
+      "size_bytes": 85130,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\8188c717-a70d-4cc4-8792-b111ea6f87f5.pdf"
+    },
+    {
+      "doc_id": "89f68a5b-8abe-4b56-a41c-3140f5c9479b",
+      "doc_type": "invoice",
+      "sha256": "8e396b655d597f2281b98a1528c682c25919419bcd6a79f14022b154f3f1c6b7",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\89f68a5b-8abe-4b56-a41c-3140f5c9479b.pdf"
+    },
+    {
+      "doc_id": "eae6f5d2-9dc0-482c-a227-c8d774d2558f",
+      "doc_type": "project_report",
+      "sha256": "12cef735af84bcb419fd2005dfa4feaa53aa7808ec5e2bcf8718ced7dcfd78b3",
+      "size_bytes": 1519,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\eae6f5d2-9dc0-482c-a227-c8d774d2558f.pdf"
+    },
+    {
+      "doc_id": "e38107bd-95fa-4935-b5e1-8789331be93d",
+      "doc_type": "invoice",
+      "sha256": "a5c25fe53b74bed0b7dfa6beef805fc0ca41ac2abeb8c883c796a5ed7975fe2b",
+      "size_bytes": 1599,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\e38107bd-95fa-4935-b5e1-8789331be93d.pdf"
+    },
+    {
+      "doc_id": "96b869d1-c454-4722-bfdc-2d304cfc1163",
+      "doc_type": "project_report",
+      "sha256": "122dab981f7077a426d638dbb7283c47a10fa5cc240539595505e181fe5b4ce5",
+      "size_bytes": 1523,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\96b869d1-c454-4722-bfdc-2d304cfc1163.pdf"
+    },
+    {
+      "doc_id": "2db1f025-5415-4238-97e0-110c452469a8",
+      "doc_type": "grant_agreement",
+      "sha256": "1689adaace4b9b81759fa4494c7881521135bcba6a02a35ea12f30d9f2adfc08",
+      "size_bytes": 85203,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2db1f025-5415-4238-97e0-110c452469a8.pdf"
+    },
+    {
+      "doc_id": "88c16cdc-cc30-4695-9766-6846dec03e24",
+      "doc_type": "invoice",
+      "sha256": "508936c819f7eaf1126925eab30c9630ed92f51f9137b94a38cac0b255121f5b",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\88c16cdc-cc30-4695-9766-6846dec03e24.pdf"
+    },
+    {
+      "doc_id": "9bb3b3e6-5ede-4306-b4f5-26f39a141652",
+      "doc_type": "grant_agreement",
+      "sha256": "bd947a8b5540422b318d5a8f749a9ea1ea0145aa9421c7f3065d130f47f593ef",
+      "size_bytes": 1522,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\9bb3b3e6-5ede-4306-b4f5-26f39a141652.pdf"
+    },
+    {
+      "doc_id": "4e916779-0a53-4c99-8862-cf48485be603",
+      "doc_type": "project_report",
+      "sha256": "aba7af3645a416d8697745e2510636420047b2afc547457e99c778649980ba30",
+      "size_bytes": 1522,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\4e916779-0a53-4c99-8862-cf48485be603.pdf"
+    },
+    {
+      "doc_id": "8dd99446-eabb-4da6-b4c2-571aa6ca7a1b",
+      "doc_type": "invoice",
+      "sha256": "fc281c793cd4e228e63f62a2f9ee8f3c992866dded2d4c010b21bdb736d9be15",
+      "size_bytes": 1597,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\8dd99446-eabb-4da6-b4c2-571aa6ca7a1b.pdf"
+    },
+    {
+      "doc_id": "167c0293-e8f0-4e02-bac7-70808221cc83",
+      "doc_type": "grant_agreement",
+      "sha256": "7c85fdd8c5e841c42a19b337ef77dbd8cf2c876b5e11137dac086ae1a92270da",
+      "size_bytes": 1522,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\167c0293-e8f0-4e02-bac7-70808221cc83.pdf"
+    },
+    {
+      "doc_id": "509b23f9-bdce-486f-846a-c001988b3af4",
+      "doc_type": "payment_voucher",
+      "sha256": "55e3b06951605429ddea70b215de16d30c61759ca1c1c349c035b3466c7578dd",
+      "size_bytes": 1609,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\509b23f9-bdce-486f-846a-c001988b3af4.pdf"
+    },
+    {
+      "doc_id": "c0f2566a-f35e-4506-b4e2-82ab5cac2ea1",
+      "doc_type": "invoice",
+      "sha256": "bd275bec0308c4545e9948b93b41971f48fd3fb2a4f5f75a3cb8e6ab5b836b4a",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\c0f2566a-f35e-4506-b4e2-82ab5cac2ea1.pdf"
+    },
+    {
+      "doc_id": "f06e2729-5688-466c-858a-9cdb9d4fb6f8",
+      "doc_type": "grant_agreement",
+      "sha256": "b36e039d14f9ee1f86a09c7b89a33e6c5aaa4d991e3cf7e1b6036f2d9f95fbb7",
+      "size_bytes": 85202,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\f06e2729-5688-466c-858a-9cdb9d4fb6f8.pdf"
+    },
+    {
+      "doc_id": "cf13c6b0-bf27-4deb-a709-1390fb0fbab9",
+      "doc_type": "grant_agreement",
+      "sha256": "4b932f0ba4d84cc7f72801f09ae209d8ec6229fc0a70c481da47193ec2a105b6",
+      "size_bytes": 85210,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\cf13c6b0-bf27-4deb-a709-1390fb0fbab9.pdf"
+    },
+    {
+      "doc_id": "a27efe5c-45da-476d-b200-554ffa41cbec",
+      "doc_type": "project_report",
+      "sha256": "12c2e92634b53e15a5c8c21c18b96cfa49784d77ff7f9c45b7cdf46ead8a721f",
+      "size_bytes": 1522,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\a27efe5c-45da-476d-b200-554ffa41cbec.pdf"
+    },
+    {
+      "doc_id": "461cc47a-3bc3-4458-900c-cbaad6b318bb",
+      "doc_type": "grant_agreement",
+      "sha256": "efb56299f5f6516142a02654fbcd554ca7987f1a2726d0a1c7ac41c1bc9bc92d",
+      "size_bytes": 1515,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\461cc47a-3bc3-4458-900c-cbaad6b318bb.pdf"
+    },
+    {
+      "doc_id": "2958b351-3cb8-4e67-972b-5ca6d1c0fc10",
+      "doc_type": "grant_agreement",
+      "sha256": "593bd9e5dad2fcd72899f6708858b827fdcae1c9abc859f1e6ae5ec1d0b2bdac",
+      "size_bytes": 1522,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2958b351-3cb8-4e67-972b-5ca6d1c0fc10.pdf"
+    },
+    {
+      "doc_id": "ce2e5e14-0c8f-45cf-9613-ab25945f6a6b",
+      "doc_type": "project_report",
+      "sha256": "237699fe2d007078b125390bffa71d248edcd7ca4ca380e45f780c07914b232b",
+      "size_bytes": 85124,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\ce2e5e14-0c8f-45cf-9613-ab25945f6a6b.pdf"
+    },
+    {
+      "doc_id": "025ce7b1-f335-4deb-b108-dc3050513b37",
+      "doc_type": "invoice",
+      "sha256": "fbcf30d6e299a4bb06be7021ca810b31c176231519914af87aef2d1f3976d097",
+      "size_bytes": 84972,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\025ce7b1-f335-4deb-b108-dc3050513b37.pdf"
+    },
+    {
+      "doc_id": "644364dd-8ecd-4f1d-8aa3-5eff4c84e110",
+      "doc_type": "grant_agreement",
+      "sha256": "1d93ae0d337ba37c0d1de45487b0a3afc0bd81b54d6a7937a6e8c19bf7bb6eee",
+      "size_bytes": 85222,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\644364dd-8ecd-4f1d-8aa3-5eff4c84e110.pdf"
+    },
+    {
+      "doc_id": "bdc091ee-dbd2-4361-919a-ec51130fd8c4",
+      "doc_type": "payment_voucher",
+      "sha256": "55ccfb14921759f7cb99d5baef68bc7ac92dce0bafb5386a9bc4f2556e457f8e",
+      "size_bytes": 1608,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\bdc091ee-dbd2-4361-919a-ec51130fd8c4.pdf"
+    },
+    {
+      "doc_id": "f96151af-561d-455e-85ba-5932508021a1",
+      "doc_type": "grant_agreement",
+      "sha256": "e7fb700c1a297f3460f03c8d72e7d327c917ef0734c03a029d5dbbd788a5813b",
+      "size_bytes": 1518,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\f96151af-561d-455e-85ba-5932508021a1.pdf"
+    },
+    {
+      "doc_id": "fbc0f2db-9cad-4f0e-b9aa-45430493e7a1",
+      "doc_type": "payment_voucher",
+      "sha256": "f507c6ed6c419e5f9581b5a325e4cea02be3da3b87fbbbd26a6346ee0aaef573",
+      "size_bytes": 1610,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\fbc0f2db-9cad-4f0e-b9aa-45430493e7a1.pdf"
+    },
+    {
+      "doc_id": "f25facfe-b37b-4828-b85a-2ae7adabd057",
+      "doc_type": "payment_voucher",
+      "sha256": "e15ecf6fb8e2478d0839ed3b3d28c17c447feda28e3874f29bd2cc32faaf7f10",
+      "size_bytes": 85226,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\f25facfe-b37b-4828-b85a-2ae7adabd057.pdf"
+    },
+    {
+      "doc_id": "17c26840-59d3-498d-b4d1-1a8c8840b7ef",
+      "doc_type": "project_report",
+      "sha256": "d3e32f7f8f077d86a8a19aa1ed71b88aabf12c243ac93ef648572fc737f92e46",
+      "size_bytes": 1523,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\17c26840-59d3-498d-b4d1-1a8c8840b7ef.pdf"
+    },
+    {
+      "doc_id": "90a7e747-a1e6-45f6-805c-351af33f8309",
+      "doc_type": "invoice",
+      "sha256": "bc1cb6659a46d81d6b0045bdb5f0867fcf815c5fb84c657b9508d53e1e3d2123",
+      "size_bytes": 1597,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\90a7e747-a1e6-45f6-805c-351af33f8309.pdf"
+    },
+    {
+      "doc_id": "58332013-5339-4914-a47b-b9ae6df5b26e",
+      "doc_type": "invoice",
+      "sha256": "0e0aba04f06456609dac7c55cdbf712074e9b2c4410d5553fbac05a3b4173671",
+      "size_bytes": 1599,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\58332013-5339-4914-a47b-b9ae6df5b26e.pdf"
+    },
+    {
+      "doc_id": "5f2a1b7d-289c-44f1-8947-48ba352db52d",
+      "doc_type": "invoice",
+      "sha256": "3be14ca62f39fda8a560efffc960d6a28b526f5f238f407e7b3b41fe103ff8fc",
+      "size_bytes": 1597,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\5f2a1b7d-289c-44f1-8947-48ba352db52d.pdf"
+    },
+    {
+      "doc_id": "f7c18552-4e4f-4a84-b444-2a59a8e95700",
+      "doc_type": "project_report",
+      "sha256": "aec601751a16796546b350d8821dedbc8f63375cf40cb10fab9c39df29ea06d7",
+      "size_bytes": 1521,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\f7c18552-4e4f-4a84-b444-2a59a8e95700.pdf"
+    },
+    {
+      "doc_id": "14db8e52-d18c-437e-a021-8ab441cd9850",
+      "doc_type": "invoice",
+      "sha256": "9129052c98b58e02b0914dbef37715bf2d288d99f61d18b480c8a2642c1b879a",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\14db8e52-d18c-437e-a021-8ab441cd9850.pdf"
+    },
+    {
+      "doc_id": "49c06841-e538-4c05-bb40-c90ba03f9e3e",
+      "doc_type": "invoice",
+      "sha256": "77eef122dc1236ef596acd73beb523b36f72afb03f5bdf4eeb186843de5c776a",
+      "size_bytes": 84954,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\49c06841-e538-4c05-bb40-c90ba03f9e3e.pdf"
+    },
+    {
+      "doc_id": "590b88cd-dfb3-4d5a-ba80-8c8078dbadb2",
+      "doc_type": "grant_agreement",
+      "sha256": "9308eae484cb0ca51833c1e325eb22b008e2bb4cea3ec40a361137c5f6fc8c55",
+      "size_bytes": 1518,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\590b88cd-dfb3-4d5a-ba80-8c8078dbadb2.pdf"
+    },
+    {
+      "doc_id": "f0886d27-6db0-439f-b941-b6e42324f224",
+      "doc_type": "payment_voucher",
+      "sha256": "eeb6311546be6620517bbc9579efe696a517e78a07b09ef06efa7ed9e17dad06",
+      "size_bytes": 1606,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\f0886d27-6db0-439f-b941-b6e42324f224.pdf"
+    },
+    {
+      "doc_id": "a17ddc7c-9885-4331-8556-10c72d4289a4",
+      "doc_type": "grant_agreement",
+      "sha256": "501f584979ad49c8efb7b650444e8b0d53acfe07980487572521f258e78a888d",
+      "size_bytes": 1520,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\a17ddc7c-9885-4331-8556-10c72d4289a4.pdf"
+    },
+    {
+      "doc_id": "73c56bdf-9e14-41f5-b934-ac36022568a6",
+      "doc_type": "invoice",
+      "sha256": "89c1edae1975936ab0a7c41f86e16046437d831d0e534367b5cdb5319ec5ed3f",
+      "size_bytes": 1595,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\73c56bdf-9e14-41f5-b934-ac36022568a6.pdf"
+    },
+    {
+      "doc_id": "2996c25f-e308-4178-8135-22aca05909e5",
+      "doc_type": "project_report",
+      "sha256": "307d80a11ddeecbdac8b4112464ba5a31277d59c0843b9a41a4fb211ccaa4f4e",
+      "size_bytes": 1520,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2996c25f-e308-4178-8135-22aca05909e5.pdf"
+    },
+    {
+      "doc_id": "372d5537-0025-48bc-b0a2-fb4268ed4e67",
+      "doc_type": "payment_voucher",
+      "sha256": "de66f1765b640dbdd1e3b0ee55be39c53eb089a1e17e27994e3f9bcba38de002",
+      "size_bytes": 1608,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\372d5537-0025-48bc-b0a2-fb4268ed4e67.pdf"
+    },
+    {
+      "doc_id": "2773f317-b363-4671-a3b5-d115453b97e4",
+      "doc_type": "grant_agreement",
+      "sha256": "1ae69ffd8a71de7f9297595268a2df9ab572ccbd8c2178d3f699dadc4833ec0e",
+      "size_bytes": 1518,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\2773f317-b363-4671-a3b5-d115453b97e4.pdf"
+    },
+    {
+      "doc_id": "3d62bcdf-6668-4e09-b28d-50e348f75978",
+      "doc_type": "grant_agreement",
+      "sha256": "a6d4cae33dda30ef9ff58e138b3457b828cf10c6f631ee900e35c1f2e0dfb21f",
+      "size_bytes": 85215,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\3d62bcdf-6668-4e09-b28d-50e348f75978.pdf"
+    },
+    {
+      "doc_id": "d231ece7-0869-4db1-8dcb-4ff026adfc51",
+      "doc_type": "invoice",
+      "sha256": "34c660cd876e4c991983d49bea09c1273b065cb7b860c1b44c333ab1fe36ead8",
+      "size_bytes": 1600,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\d231ece7-0869-4db1-8dcb-4ff026adfc51.pdf"
+    },
+    {
+      "doc_id": "ea949fd1-6648-4a9c-928a-94b51ab3b04d",
+      "doc_type": "invoice",
+      "sha256": "fa275614e9edd5187fe71302f39e47c97e0f04bb935ac73db0ea6c5240c4357d",
+      "size_bytes": 84925,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\ea949fd1-6648-4a9c-928a-94b51ab3b04d.pdf"
+    },
+    {
+      "doc_id": "8a902908-452b-462e-ba30-9044460ff40b",
+      "doc_type": "payment_voucher",
+      "sha256": "cb0e507f80c1159d22d9c95ed1b07d258601cf808a6eadacfdece06a31c47188",
+      "size_bytes": 1608,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\8a902908-452b-462e-ba30-9044460ff40b.pdf"
+    },
+    {
+      "doc_id": "24c15075-f078-4357-8fbd-5e027d80417f",
+      "doc_type": "grant_agreement",
+      "sha256": "7b0f8bfd22937eab5de7baf3009b2b53e10c87158ff3d7a9584dc41b98aa2c2e",
+      "size_bytes": 1519,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\24c15075-f078-4357-8fbd-5e027d80417f.pdf"
+    },
+    {
+      "doc_id": "719a7a8c-599f-4d54-8d7b-58f50eac0fb4",
+      "doc_type": "invoice",
+      "sha256": "d5712923a910e982df7ab42b1bc0ff77e443083388b0f3236b44957c8ae66c8a",
+      "size_bytes": 84972,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\719a7a8c-599f-4d54-8d7b-58f50eac0fb4.pdf"
+    },
+    {
+      "doc_id": "4c2cd6f6-93d3-4ebe-a6ed-595990f3f8c4",
+      "doc_type": "invoice",
+      "sha256": "7ae5407e9aad2e2108d40886fdc302f2ff56cb3ca493112406cb84cf68092cf3",
+      "size_bytes": 1598,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\4c2cd6f6-93d3-4ebe-a6ed-595990f3f8c4.pdf"
+    },
+    {
+      "doc_id": "4391e97a-e123-4d0c-9bd4-d272c6090804",
+      "doc_type": "payment_voucher",
+      "sha256": "c82abbfa288f9142bb9bf18d5a7e03012e89196f209ac10677be25defae6367a",
+      "size_bytes": 1606,
+      "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\documents\\4391e97a-e123-4d0c-9bd4-d272c6090804.pdf"
+    }
+  ]
+}

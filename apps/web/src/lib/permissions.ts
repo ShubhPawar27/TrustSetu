@@ -31,6 +31,10 @@ export function isNgoFinance(user: UserIdentity | null, organizationId: string):
   ) ?? false
 }
 
+export function canManageNgoFinance(user: UserIdentity | null, organizationId: string): boolean {
+  return isNgoAdmin(user, organizationId) || isNgoFinance(user, organizationId)
+}
+
 export function isReviewer(user: UserIdentity | null): boolean {
   return (user?.reviewer_assignments.length ?? 0) > 0
 }
@@ -45,17 +49,29 @@ export function hasAnyNgoRole(user: UserIdentity | null): boolean {
  * Never converts to float for calculation — display only.
  */
 export function formatINR(decimalString: string | null | undefined): string {
+  return formatMoney(decimalString, 'INR')
+}
+
+/**
+ * Format a decimal string amount in its explicit ISO currency (default INR).
+ * Never converts or mixes currencies silently.
+ */
+export function formatMoney(
+  decimalString: string | null | undefined,
+  currency: string = 'INR'
+): string {
   if (decimalString == null) return 'Not available'
   try {
     const num = parseFloat(decimalString)
     if (isNaN(num)) return 'Not available'
-    return new Intl.NumberFormat('en-IN', {
+    const iso = (currency || 'INR').toUpperCase()
+    return new Intl.NumberFormat(iso === 'INR' ? 'en-IN' : 'en-US', {
       style: 'currency',
-      currency: 'INR',
+      currency: iso,
       minimumFractionDigits: 2,
     }).format(num)
   } catch {
-    return 'Not available'
+    return `${currency} ${decimalString}`
   }
 }
 
@@ -67,6 +83,7 @@ export const SOURCE_STATUS_LABELS: Record<string, string> = {
   NGO_SUBMITTED: 'NGO submitted',
   REVIEWED_FOR_CONSISTENCY: 'Reviewed for consistency',
   EXTERNAL_SOURCE_OBSERVED: 'External source observed',
+  API_RETRIEVED: 'API retrieved',
   NOT_ASSESSED: 'Not assessed',
   NOT_APPLICABLE: 'Not applicable',
 }

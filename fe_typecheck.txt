@@ -1,0 +1,5 @@
+
+> trustsetu-web@0.1.0 type-check
+> tsc --noEmit
+
+EXIT:0 

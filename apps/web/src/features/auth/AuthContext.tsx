@@ -8,7 +8,7 @@ import { authApi, type UserIdentity } from '@/lib/api'
 interface AuthContextValue {
   user: UserIdentity | null
   isLoading: boolean
-  login: (email: string, password: string) => Promise<void>
+  login: (email: string, password: string) => Promise<UserIdentity>
   logout: () => Promise<void>
 }
 
@@ -26,9 +26,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .finally(() => setIsLoading(false))
   }, [])
 
-  const login = useCallback(async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string): Promise<UserIdentity> => {
     const res = await authApi.login(email, password)
     setUser(res.data)
+    return res.data
   }, [])
 
   const logout = useCallback(async () => {

@@ -1,0 +1,84 @@
+{
+  "e2e_corrected_labels": {
+    "en": {
+      "n": 250,
+      "recall_at_1": 0.996,
+      "recall_at_5": 1.0,
+      "mrr": 0.998,
+      "ndcg_at_5": 0.9985,
+      "p50_ms": 1.11
+    },
+    "hi": {
+      "n": 21,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "p50_ms": 1.41
+    },
+    "mr": {
+      "n": 21,
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_5": 1.0,
+      "p50_ms": 1.58
+    }
+  },
+  "cross_lingual_probes": [
+    {
+      "lang": "hi",
+      "query": "\u0917\u094d\u0930\u093e\u092e\u0940\u0923 \u0938\u0947\u0935\u093e \u092b\u093e\u0909\u0902\u0921\u0947\u0936\u0928 \u0936\u093f\u0915\u094d\u0937\u093e \u0935\u094d\u092f\u092f",
+      "expected_org": "11111111-1111-4111-8111-111111111102",
+      "bm25_glossary_top1_ok": true,
+      "bm25_ms": 4.92,
+      "minilm_dense_top1_ok": false,
+      "minilm_ms": 32.8
+    },
+    {
+      "lang": "hi",
+      "query": "\u0917\u094b\u0932\u094d\u0921\u0928 \u0915\u092e\u094d\u092f\u0941\u0928\u093f\u091f\u0940 \u0935\u093e\u091f\u0930 \u0915\u0941\u0932 \u0916\u0930\u094d\u091a \u0914\u0930 \u0905\u0928\u0941\u0926\u093e\u0928",
+      "expected_org": "11111111-1111-4111-8111-111111111101",
+      "bm25_glossary_top1_ok": false,
+      "bm25_ms": 1.07,
+      "minilm_dense_top1_ok": true,
+      "minilm_ms": 26.83
+    },
+    {
+      "lang": "hi",
+      "query": "Golden Community Water \u0915\u093e \u0915\u0941\u0932 \u0916\u0930\u094d\u091a \u0915\u093f\u0924\u0928\u093e \u0939\u0948?",
+      "expected_org": "11111111-1111-4111-8111-111111111101",
+      "bm25_glossary_top1_ok": true,
+      "bm25_ms": 0.91,
+      "minilm_dense_top1_ok": true,
+      "minilm_ms": 15.78
+    },
+    {
+      "lang": "mr",
+      "query": "Golden Community Water \u091a\u093e \u090f\u0915\u0942\u0923 \u0916\u0930\u094d\u091a \u0915\u093f\u0924\u0940 \u0906\u0939\u0947?",
+      "expected_org": "11111111-1111-4111-8111-111111111101",
+      "bm25_glossary_top1_ok": true,
+      "bm25_ms": 0.86,
+      "minilm_dense_top1_ok": true,
+      "minilm_ms": 16.41
+    },
+    {
+      "lang": "mr",
+      "query": "Golden Community Water \u0932\u093e \u090f\u0915\u0942\u0923 \u0915\u093f\u0924\u0940 \u0928\u093f\u0927\u0940 \u092e\u093f\u0933\u093e\u0932\u093e?",
+      "expected_org": "11111111-1111-4111-8111-111111111101",
+      "bm25_glossary_top1_ok": true,
+      "bm25_ms": 0.67,
+      "minilm_dense_top1_ok": true,
+      "minilm_ms": 15.37
+    },
+    {
+      "lang": "mixed",
+      "query": "Gramin Seva Foundation Pune \u0916\u0930\u094d\u091a education",
+      "expected_org": "11111111-1111-4111-8111-111111111102",
+      "bm25_glossary_top1_ok": true,
+      "bm25_ms": 1.04,
+      "minilm_dense_top1_ok": true,
+      "minilm_ms": 14.7
+    }
+  ]
+}

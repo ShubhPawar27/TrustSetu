@@ -1,0 +1,133 @@
+{
+  "manifest_version": "15.2.0",
+  "phase": "15.2",
+  "module": "ProofExtract",
+  "status": "synthetic_research_completed_production_gated",
+  "generated_at": "2026-11-27T19:10:00+05:30",
+  "governance_gates": {
+    "AI_PROVIDER": "disabled",
+    "PROOFEXTRACT_ENABLED": false,
+    "PROOFEXTRACT_ALLOW_IN_PRODUCTION": false,
+    "pending_decisions": ["D-17", "D-18"]
+  },
+  "environment": {
+    "os": "Windows 11 (10.0.26300, 64-bit)",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz (4 cores / 8 logical processors)",
+    "ram_kb": 8125220,
+    "gpu": "NVIDIA GeForce MX350 (2 GB, CUDA not configured; CPU-only execution)",
+    "python": "3.13.7",
+    "ml_venv_lock": "ml/requirements.lock"
+  },
+  "ocr_artifact_manifest": {
+    "path": "ml/artifacts/proofextract/model_manifest.json",
+    "engine_name": "rapidocr_onnxruntime",
+    "engine_version": "1.2.3",
+    "onnxruntime_version": "1.32.0",
+    "model_artifact_version": "rapidocr-ppocrv3-onnx-1.2.3",
+    "software_license": "Apache-2.0",
+    "weight_license": "Apache-2.0",
+    "model_checksums": {
+      "ch_PP-OCRv3_det_infer.onnx": "3439588c030faea393a54515f51e983d8e155b19a2e8aba7891934c1cf0de526",
+      "ch_PP-OCRv3_rec_infer.onnx": "897a3ededb38fee0dae2c1ccee38241f37df202c9509e3abca02e9217c5ee615",
+      "ch_ppocr_mobile_v2.0_cls_infer.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    }
+  },
+  "datasets": {
+    "phase_15_1_baseline": {
+      "manifest": "ml/datasets/raw/manifest.json",
+      "document_count": 100,
+      "checksum_verified_count": 100
+    },
+    "phase_15_2_v2": {
+      "manifest": "ml/datasets/proofextract_v2/manifest_v2.json",
+      "annotations": "ml/datasets/proofextract_v2/annotations_v2.json",
+      "annotations_sha256": "9d1183fd34bd861e6ea95ce35ad150fa50d905c8e48564e489d1117de17eb73f",
+      "seed": 152,
+      "total_docs": 500,
+      "dev_docs": 350,
+      "test_docs": 150,
+      "dev_templates": ["dev_layout_a", "dev_layout_b", "dev_voucher_a", "dev_receipt_a"],
+      "test_templates": ["test_layout_x", "test_layout_y", "test_voucher_x"],
+      "is_synthetic": true
+    },
+    "golden_synthetic_invoice": {
+      "invoice_number": "SYN-INV-2026-001",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Example Water Equipment Supplier",
+      "currency": "INR",
+      "total_amount": "45000.00",
+      "files": {
+        "native_pdf": {
+          "path": "ml/datasets/golden/golden_invoice_2026_001_native.pdf",
+          "sha256": "b6fd126a1b1f27133c3c05dc124350354dcded698eab08716699fec4a87f1e7c",
+          "size_bytes": 1562
+        },
+        "scanned_pdf": {
+          "path": "ml/datasets/golden/golden_invoice_2026_001_scanned.pdf",
+          "sha256": "dab8e9f3ddfcdbffd9ae82e7f6f1a94b87eacad98a54ba0c7f18bce6448c15d5",
+          "size_bytes": 109205
+        },
+        "scanned_png": {
+          "path": "ml/datasets/golden/golden_invoice_2026_001_scanned.png",
+          "sha256": "923807aa358615b2e2162b91e8af5c62faf464ece18b044cf9cc1f4636b64b91",
+          "size_bytes": 4075642
+        }
+      }
+    }
+  },
+  "benchmark_results": {
+    "report_path": "ml/reports/proofextract/benchmark_results.json",
+    "golden_report_path": "ml/reports/proofextract/golden_verification.json",
+    "executed_at": "2026-11-27T13:29:04.977366+00:00",
+    "test_pool_total": 150,
+    "max_per_slice": 10,
+    "experiments": {
+      "experiment_a_native_pdf": {
+        "sample_count": 10,
+        "field_f1": 0.987,
+        "document_exact_match": 0.9,
+        "abstention_rate": 0.1,
+        "incorrect_high_conf_rate": 0.0,
+        "p50_latency_ms": 52.5,
+        "p95_latency_ms": 355.94
+      },
+      "experiment_b_ocr_raw": {
+        "sample_count": 10,
+        "field_f1": 0.7647,
+        "document_exact_match": 0.2,
+        "abstention_rate": 0.3,
+        "incorrect_high_conf_rate": 0.125,
+        "p50_latency_ms": 11919.56,
+        "p95_latency_ms": 27160.83
+      },
+      "experiment_c_ocr_contrast_deskew": {
+        "sample_count": 10,
+        "field_f1": 0.7941,
+        "document_exact_match": 0.4,
+        "abstention_rate": 0.6,
+        "incorrect_high_conf_rate": 0.0833,
+        "p50_latency_ms": 5804.78,
+        "p95_latency_ms": 7010.58
+      },
+      "experiment_d_ocr_binarize_clean": {
+        "sample_count": 10,
+        "field_f1": 0.9459,
+        "document_exact_match": 0.9,
+        "abstention_rate": 0.3,
+        "incorrect_high_conf_rate": 0.0,
+        "p50_latency_ms": 5740.93,
+        "p95_latency_ms": 6269.34
+      },
+      "experiment_e_multipage_hybrid": {
+        "sample_count": 10,
+        "field_f1": 0.8421,
+        "document_exact_match": 0.4,
+        "abstention_rate": 0.1,
+        "incorrect_high_conf_rate": 0.1562,
+        "p50_latency_ms": 4847.94,
+        "p95_latency_ms": 6053.98
+      }
+    },
+    "peak_process_memory_mb": 48.17
+  }
+}

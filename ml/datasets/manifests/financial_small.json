@@ -1,0 +1,20 @@
+{
+  "dataset": "financial_raw",
+  "profile": "small",
+  "seed": 42,
+  "dataset_version": "15.1.0",
+  "source_classification": "SYNTHETIC_GENERATED",
+  "generated_at": "2026-11-27T12:08:04.818122+00:00",
+  "counts": {
+    "orgs": 100,
+    "projects": 193,
+    "grants": 293,
+    "receipts": 600,
+    "allocations": 1036,
+    "expenditures": 3934
+  },
+  "output_dir": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\financial\\small",
+  "is_synthetic": true,
+  "data_use_restrictions": "Synthetic only. Do not use for production claims or real NGO evaluation.",
+  "generation_time_s": 0.61
+}

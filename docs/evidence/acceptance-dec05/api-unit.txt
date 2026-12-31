@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Projects\TrustSetu360\services\api
+configfile: pyproject.toml
+plugins: anyio-4.16.0, Faker-40.63.0, asyncio-1.5.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 165 items
+
+tests\unit\test_ai_governance.py .......                                 [  4%]
+tests\unit\test_app.py ....                                              [  6%]
+tests\unit\test_calculations.py ....                                     [  9%]
+tests\unit\test_csv_import.py .....                                      [ 12%]
+tests\unit\test_disclosure_policy_and_state.py ......................... [ 27%]
+..........                                                               [ 33%]
+tests\unit\test_errors.py ......                                         [ 36%]
+tests\unit\test_file_validation.py .................                     [ 47%]
+tests\unit\test_fingerprints.py ...                                      [ 49%]
+tests\unit\test_granttrace_engine.py .......                             [ 53%]
+tests\unit\test_janvishwas_portal_unit.py ...........                    [ 60%]
+tests\unit\test_models.py F.                                             [ 61%]
+tests\unit\test_phase16_integrations_unit.py .......                     [ 65%]
+tests\unit\test_proofextract_worker_adapter.py ..                        [ 66%]
+tests\unit\test_review_state_machine.py ................................ [ 86%]
+..................                                                       [ 96%]
+tests\unit\test_security.py .....                                        [100%]
+
+================================== FAILURES ===================================
+E   AssertionError: Difference: {'external_financial_adjustments'}
+    assert {'audit_event...ersions', ...} == {'audit_event...ersions', ...}
+      
+      Extra items in the left set:
+      'external_financial_adjustments'
+      Use -v to get more diff
+D:\Projects\TrustSetu360\services\api\tests\unit\test_models.py:70: AssertionError: Difference: {'external_financial_adjustments'}
+=========================== short test summary info ===========================
+FAILED tests/unit/test_models.py::test_all_23_tables_registered - AssertionEr...
+================== 1 failed, 164 passed in 80.56s (0:01:20) ===================

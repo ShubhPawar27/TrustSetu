@@ -1,0 +1,73 @@
+{
+  "profile": "small",
+  "dataset_version": "15.1.0",
+  "generated_at": "2026-11-27T12:09:01.183993+00:00",
+  "is_synthetic": true,
+  "sections": {
+    "financial_raw_expenditures": {
+      "total_records": 3934,
+      "status_distribution": {
+        "posted": 3646,
+        "superseded": 288
+      },
+      "category_distribution": {
+        "other": 657,
+        "programme": 704,
+        "salaries": 582,
+        "travel": 713,
+        "equipment": 658,
+        "admin": 620
+      },
+      "missing_invoice_rate": 0.1523,
+      "amount_min_inr": 510.37,
+      "amount_median_inr": 25645.67,
+      "amount_max_inr": 49998.78
+    },
+    "financial_processed_expenditures": {
+      "total_records": 3934,
+      "status_distribution": {
+        "posted": 3646,
+        "superseded": 288
+      },
+      "category_distribution": {
+        "other": 657,
+        "programme": 704,
+        "salaries": 582,
+        "travel": 713,
+        "equipment": 658,
+        "admin": 620
+      },
+      "missing_invoice_rate": 0.1523,
+      "amount_min_inr": 510.37,
+      "amount_median_inr": 25645.67,
+      "amount_max_inr": 49998.78
+    }
+  },
+  "splits": {
+    "strategy": "org-grouped",
+    "leakage": {
+      "train_orgs": 70,
+      "val_orgs": 15,
+      "test_orgs": 15,
+      "train_val_overlap_count": 0,
+      "train_test_overlap_count": 0,
+      "val_test_overlap_count": 0,
+      "leakage_detected": false,
+      "split_version": "15.1.0"
+    },
+    "checksums": {
+      "train": "fbd88b7f258c8c168ac2c8d5df906a2bdf12166b180842f00629519cd442b274",
+      "val": "dec32b6cba5dcd0bcaf405db8f78588c5073bd0bb05d292330c47e98185e082b",
+      "test": "f5a6e9d3745cbc3e591fd33e8460056d0c8483d946e7d4e6be62102338cfd075"
+    }
+  },
+  "documents": {
+    "count": 100,
+    "doc_type_distribution": {
+      "invoice": 31,
+      "grant_agreement": 27,
+      "project_report": 22,
+      "payment_voucher": 20
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# EXTERNAL_API_SECURITY_POLICY.md — TrustSetu360 × JANVISHWAS
+
+1. **Zero Secret Persistence:** No raw API keys, bearer tokens, client secrets, or webhook signing secrets are ever written to PostgreSQL, Git, logs, Prometheus metrics, or frontend DTOs.
+2. **SSRF & DNS Rebinding Defense (`security/ssrf.py`):** Non-synthetic providers require `https://`, explicit hostname membership in `allowed_hosts`, rejection of embedded credentials / integer-hex host literals / cloud metadata (`169.254.169.254`), and DNS resolution checks blocking internal IP answers. HTTP loopback (`127.0.0.1`/`localhost`) is permitted solely for `is_synthetic=true` when `APP_ENV != "production"`.
+3. **Bounded HTTP Transport (`clients/http_client.py`):** Redirects disabled (`follow_redirects=False`), strict TLS certificate verification (`verify=True`), connect/read timeout caps (`200ms–30000ms`), and `INTEGRATION_MAX_RESPONSE_BYTES` (`2 MB`) guard.
+4. **Least-Privilege Roles & Cross-Tenant Concealment:** Platform Admins manage catalog/health/outbox metadata without viewing NGO financial observations; NGO users see only their active organization under `FORCE ROW LEVEL SECURITY` (`404` concealment for foreign orgs); grant-scoped Reviewers see only assigned grants.

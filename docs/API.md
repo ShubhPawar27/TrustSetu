@@ -31,7 +31,7 @@
 | 413 | `FILE_TOO_LARGE` | Upload limit |
 | 415 | `INVALID_FILE_TYPE` | Unsupported content type |
 | 422 | `VALIDATION_ERROR` | Field/business input invalid |
-| 429 | `RATE_LIMIT_EXCEEDED` | Rate limiter |
+| 429 | `RATE_LIMITED` / `RATE_LIMIT_EXCEEDED` | Rate limiter (`RATE_LIMITED` in auth/docs/imports/review/disclosures/janvishwas; `RATE_LIMIT_EXCEEDED` in reconciliation) |
 | 500 | `INTERNAL_ERROR` | Unknown server failure |
 | 503 | `DEPENDENCY_UNAVAILABLE` | DB/private storage unavailable |
 
@@ -50,6 +50,9 @@ CSV validation errors include `row_number`, `field`, `code`, `message`; form err
 | POST | `/auth/login` | Verify email/password and start session | Anonymous |
 | POST | `/auth/logout` | Clear current browser session | Authenticated |
 | GET | `/auth/me` | Current identity, roles, active NGO memberships, reviewer assignments | Authenticated |
+| POST | `/auth/change-password` | Change own password while authenticated (`401` on wrong current password) | Authenticated |
+| POST | `/auth/request-password-reset` | Record password reset token for valid active account (no email delivery in P0; generic non-enumerating response) | Anonymous |
+| POST | `/auth/reset-password` | Complete password reset using issued token | Anonymous |
 
 `POST /auth/login` requires `email`, `password`; returns sanitized identity, role summaries and cookie (not secret body token). Generic invalid-credentials response prevents enumeration. Rate limit and log safely. `GET /auth/me` never returns password hash. Recheck permissions after revocation. Controlled admin provisioning, not unapproved open registration.
 
@@ -84,26 +87,28 @@ Create fields: `name`, `organization_type`, `state`, `district`, `sector`, optio
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET/POST | `/organizations/{organization_id}/projects` | List/create projects |
-| GET/PATCH | `/organizations/{organization_id}/projects/{project_id}` | Read/edit project |
-| GET/POST | `/organizations/{organization_id}/grants` | List/create grants |
-| GET/PATCH | `/organizations/{organization_id}/grants/{grant_id}` | Read/edit grant and financial summary |
-| GET/POST | `/organizations/{organization_id}/grants/{grant_id}/receipts` | List/add funding received |
+| GET/POST | `/organizations/{organization_id}/projects` | List/create projects (search, status/sector filters, pagination) |
+| GET/PATCH | `/organizations/{organization_id}/projects/{project_id}` | Read/edit project & lifecycle transitions |
+| GET | `/organizations/{organization_id}/projects/{project_id}/allocations` | List budget allocations linked to project |
+| GET/POST | `/organizations/{organization_id}/grants` | List/create grants (search, status/period filters, pagination) |
+| GET/PATCH | `/organizations/{organization_id}/grants/{grant_id}` | Read/edit grant and calculated financial summary |
+| GET/POST | `/organizations/{organization_id}/grants/{grant_id}/receipts` | List/add funding received (idempotent via `Idempotency-Key` / `idempotency_key`) |
 | GET/POST | `/organizations/{organization_id}/grants/{grant_id}/allocations` | List current/create allocations |
-| GET | `/organizations/{organization_id}/allocations/{allocation_id}/history` | Version chain |
-| POST | `/organizations/{organization_id}/allocations/{allocation_id}/revisions` | Versioned new allocation |
+| GET | `/organizations/{organization_id}/allocations/{allocation_id}/history` | Immutable version chain |
+| POST | `/organizations/{organization_id}/allocations/{allocation_id}/revisions` | Concurrency-safe versioned new allocation |
+| GET | `/organizations/{organization_id}/financial-summary` | Organization financial dashboard summary (awarded, received, allocated, undisbursed, category breakdown) |
 
-**Write permissions:** NGO Finance. **Read:** own NGO authorized roles or explicitly assigned reviewer scope. Admin role can view without necessarily writing finance.
+**Write permissions:** NGO Admin and NGO Finance for Phase 6 projects/grants/receipts/allocations (consistent with `ROLE_PERMISSION_MATRIX.md`). **Read:** own NGO authorized roles or explicitly assigned reviewer scope. Platform Admin and Publication Moderator have no access (concealed with 404).
 
-**Project fields:** name, sector, optional description, start_date, optional end_date; end≥start.
+**Project fields:** name, sector, optional operational_area, objectives, description, start_date, optional end_date, status (`planned`/`active`/`completed`/`suspended`/`closed`); end≥start.
 
-**Grant fields:** grant_name, funding_source, optional description, `award_amount` decimal string, `currency='INR'`, start_date, optional end_date. Award≥0.
+**Grant fields:** grant_name, funding_source, optional sanction_reference (unique per org), reporting_period, description, `award_amount` decimal string, `currency='INR'`, start_date, optional end_date, status (`draft`/`active`/`completed`/`closed`). Award≥0.
 
-**Receipt fields:** amount decimal string >0, received_date, optional reference_number/description. Receipt belongs to given grant/org; do not treat grant award as money received.
+**Receipt fields:** amount decimal string >0, received_date, optional reference_number, funding_source_reference, description, idempotency_key. Receipt belongs to given grant/org; do not treat grant award as money received.
 
-**Allocation fields:** project_id, category, allocated_amount decimal string ≥0. The revisions action creates a new row, supersedes current revision and records audit in one transaction; no silent overwrite.
+**Allocation fields:** project_id (same org), category, allocated_amount decimal string ≥0, effective_date, optional notes. The revisions action creates a new row with `SELECT ... FOR UPDATE` row locking, supersedes current revision and records audit in one transaction; no silent overwrite.
 
-**Grant detail calculated outputs:** award_amount, funds_received, recognized_expenditure, remaining_award, remaining_received_funds, undisbursed_award, currency, period. All decimal strings; null where unknown rather than fabricated zero.
+**Grant detail calculated outputs:** award_amount, funds_received, total_allocated, unallocated_award, recognized_expenditure, remaining_award, remaining_received_funds, undisbursed_award, currency, period, expenditure_status. All decimal strings; null where expenditure records do not exist rather than fabricated zero.
 
 ## 5. Expenditures
 
@@ -119,15 +124,18 @@ Create fields: `name`, `organization_type`, `state`, `district`, `sector`, optio
 
 | Method | Path | Purpose |
 |---|---|---|
+| GET | `/organizations/{organization_id}/imports/contract` | Documented CSV format, aliases, limits & org grant/project refs |
+| GET | `/organizations/{organization_id}/imports/template` | Downloadable UTF-8 CSV header template |
 | POST | `/organizations/{organization_id}/imports` | Private multipart CSV upload; return batch ID |
 | GET | `/organizations/{organization_id}/imports` | Import list |
-| GET | `/organizations/{organization_id}/imports/{import_id}` | Status, counts and row errors |
+| GET | `/organizations/{organization_id}/imports/{import_id}` | Status, counts, bounded row errors & paginated preview |
+| GET | `/organizations/{organization_id}/imports/{import_id}/errors/export` | Formula-injection-protected CSV error report |
 | POST | `/organizations/{organization_id}/imports/{import_id}/validate` | Validate source rows |
-| POST | `/organizations/{organization_id}/imports/{import_id}/commit` | Commit validated rows once |
+| POST | `/organizations/{organization_id}/imports/{import_id}/commit` | Commit validated rows once (`status='posted'` per `D-P9-01`) |
 
 **Upload:** CSV file + idempotency key. Persist private source object, checksum, filename, uploaded_by and batch status. Supported statuses: `uploaded`,`validating`,`validated`,`committed`,`failed`.
 
-**Validation:** required columns, dates, decimal >0, INR, scoped grant/project references, row identifiers and duplicates. Return row-specific errors; invalid batch cannot commit. Commit requires validated status; create all expense rows, mark batch committed and audit within one transaction; retries return existing completed outcome or 409 for conflicting intent. Source row and batch links are retained. If validation is async, respond 202 and use batch GET to poll; do not add a job service unnecessarily.
+**Validation:** required columns (`grant_id`, `project_id`, `transaction_reference`, `expense_date`, `description`, `category`, `amount`, `currency`; optional `invoice_reference`), ISO dates, decimal >0 (`NUMERIC(18,2)`), INR, scoped grant/project references, row identifiers and duplicates. Return row-specific errors; invalid batch cannot commit. Commit requires validated status and explicit confirmation (`confirm=true`); acquires `SELECT ... FOR UPDATE NOWAIT`, revalidates live references & checksum, creates all `posted` expense rows, marks batch committed and audits within one transaction; commit retries return existing committed outcome (`idempotent_replay=true`) and conflicting upload idempotency or previously committed identical SHA-256 uploads return `409 DUPLICATE_RESOURCE`. Source row and batch links are retained.
 
 ## 7. Documents, evidence and provenance
 
@@ -136,8 +144,8 @@ Create fields: `name`, `organization_type`, `state`, `district`, `sector`, optio
 | GET/POST | `/organizations/{organization_id}/documents` | List/upload private documents |
 | GET | `/organizations/{organization_id}/documents/{document_id}` | Metadata |
 | GET/POST | `/organizations/{organization_id}/documents/{document_id}/versions` | History / upload replacement |
-| GET | `/organizations/{organization_id}/documents/{document_id}/versions/{version_id}/download` | Authorized file retrieval |
-| POST | `/organizations/{organization_id}/evidence-links` | Link version to exactly one record |
+| GET | `/organizations/{organization_id}/documents/{document_id}/versions/{version_id}/download` | Authorized file retrieval (`disposition=attachment\|inline`) |
+| GET/POST | `/organizations/{organization_id}/evidence-links` | List/link version to exactly one record |
 | GET/POST | `/organizations/{organization_id}/sources` | List/create source observation |
 | GET | `/organizations/{organization_id}/sources/{source_id}` | Source detail |
 
@@ -149,27 +157,34 @@ Create fields: `name`, `organization_type`, `state`, `district`, `sector`, optio
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/organizations/{organization_id}/grants/{grant_id}/reconciliations` | Evaluate scoped grant |
-| GET | `/organizations/{organization_id}/grants/{grant_id}/reconciliations` | Run history |
-| GET | `/organizations/{organization_id}/reconciliations/{run_id}` | Run status, totals, ruleset/input fingerprint |
-| GET | `/organizations/{organization_id}/reconciliations/{run_id}/findings` | Findings for run |
-| GET | `/organizations/{organization_id}/findings/{finding_id}` | Rule, values, calculations, supporting record refs |
+| POST | `/organizations/{organization_id}/grants/{grant_id}/reconciliations` | Evaluate scoped grant (`201` new / `200` reused equivalent run) |
+| GET | `/organizations/{organization_id}/grants/{grant_id}/reconciliations` | Paginated run history + `is_stale` & `current_input_fingerprint` |
+| GET | `/organizations/{organization_id}/reconciliations/summary` | Latest reconciliation summary per grant for dashboard (`is_stale`, counts) |
+| GET | `/organizations/{organization_id}/reconciliations/{run_id}` | Run status, totals, ruleset/input fingerprint, live `financial_summary` |
+| GET | `/organizations/{organization_id}/reconciliations/{run_id}/findings` | Paginated findings for run (`rule_code` filter) |
+| GET | `/organizations/{organization_id}/findings/{finding_id}` | Rule, values, calculations, enriched `finding_records` |
+| GET/POST | `/organizations/{organization_id}/grants/{grant_id}/reported-balances` | List or submit NGO-reported balances (`RULE-05`, `D-P10-01`) |
 
-Run contains grant, ruleset version, deterministic input fingerprint, status, timestamps and findings count. Support 202 when processing and 200 for completed equivalent run. Rule codes RULE-01 duplicate invoice, RULE-02 budget overspend, RULE-03 out-of-period, RULE-04 missing required evidence, RULE-05 balance mismatch, RULE-06 invalid values (may be caught at input). Do not generate fraud/compliance conclusions. Failure leaves finance intact and status failed; no completed partial output.
+Run contains grant, `ruleset_version` (`1.0.0`), deterministic SHA-256 `input_fingerprint`, status (`running`/`completed`/`failed`), timestamps, `is_stale`, `reused`, and findings count. Equivalent completed evaluations return `200` with `reused=true`; concurrent active runs return `409 STATE_CONFLICT`; rate-limited (`5 reconciliations / 10 min` per organization, `429`). Rule codes `RULE-01` duplicate invoice, `RULE-02` budget overspend, `RULE-03` out-of-period, `RULE-04` missing required evidence (when configured), `RULE-05` balance mismatch (when `reported_balances` exist), `RULE-06` invalid values (enforced at ingestion, `D-P10-02`). Do not generate fraud/compliance conclusions. Failure leaves finance intact and marks run `failed` with zero partial findings.
 
 ## 9. Review and clarification
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/review/cases` | Assigned queue, filters |
+| GET | `/review/workload` | Assigned reviewer workload counts & recent events (`D-P11-01`) |
+| GET | `/review/cases` | Assigned queue, status/org/grant/rule filters |
+| POST | `/review/cases` | Idempotent finding-to-case creation (`D-P11-01`) |
+| POST | `/organizations/{organization_id}/findings/{finding_id}/review-case` | Open/retrieve case directly from GrantTrace finding (`D-P11-01`) |
+| POST | `/review/cases/{case_id}/assign` | Platform Admin scoped reviewer assignment (`D-05`, `D-P11-01`) |
+| GET | `/admin/review-cases` | Platform Admin non-financial case metadata (`D-P11-01`) |
 | GET | `/review/cases/{case_id}` | Authorized finding/evidence/detail |
-| POST | `/review/cases/{case_id}/actions` | start_review/request_clarification/resolve/mark_unsubstantiated/escalate |
+| POST | `/review/cases/{case_id}/actions` | start_review/request_clarification/resolve/mark_unsubstantiated/escalate/add_note |
 | GET | `/review/cases/{case_id}/events` | Case timeline |
-| GET | `/organizations/{organization_id}/review-cases` | NGO-visible cases |
-| GET | `/organizations/{organization_id}/review-cases/{case_id}` | Own case detail |
+| GET | `/organizations/{organization_id}/review-cases` | NGO-visible cases (internal `note` events excluded) |
+| GET | `/organizations/{organization_id}/review-cases/{case_id}` | Own case detail (internal `note` events excluded) |
 | POST | `/organizations/{organization_id}/review-cases/{case_id}/responses` | NGO clarification with optional document_version_id |
 
-Reviewer action accepts `action`, `message` where required, optional evidence ID. Require active reviewer scope and valid state transition; rationale mandatory for decisions. Case state update, event history and audit must be atomic. NGO response is permitted only for its own clarification-requested case. Historical reviewer decisions remain immutable.
+Reviewer action accepts `action`, `message` where required, optional `document_version_id`, and optional `expected_version`. Require active reviewer scope covering the finding's org/grant/projects and valid state transition (`REVIEW_STATE_TRANSITION_MATRIX.md`); rationale mandatory for decisions and clarifications. Case state update, event history, optional `EvidenceLink`, and audit must be atomic (`SELECT ... FOR UPDATE`). NGO response is permitted only for its own `clarification_requested` case, links optional evidence via `review_case_id`, and anchors `parent_event_id`. Historical reviewer decisions remain immutable (`409 STATE_CONFLICT`). Also enriched `FindingDto`/`FindingDetailDto` with `review_case_id` and `review_case_status`.
 
 ## 10. Disclosure publication and moderation
 
@@ -192,10 +207,11 @@ Reviewer action accepts `action`, `message` where required, optional evidence ID
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/public/ngos` | Anonymous search/filter current published NGO profiles |
-| GET | `/public/ngos/{organization_id}` | Full current approved profile with funding, spending, project and source sections |
+| GET | `/public/ngos` | Anonymous search/filter current published NGO profiles (`search`, `state`, `district`, `sector`, `sort` = `recent`\|`name_asc`, `page` `1..1000`, `page_size` `1..100`) |
+| GET | `/public/ngos/facets` | Live published count and sorted states/sectors/districts (`status='published'` only) |
+| GET | `/public/ngos/{organization_id}` | Full current approved profile with funding, expenditure, projects, registrations/FCRA, transparency indicators, and source sections |
 
-`GET /public/ngos` query: search, state, district, sector, page, page_size. Results include canonical organization ID, approved name, location, sector, short description and publication timestamp. Detail includes `organization`, `publication`, `reporting_period`, `funding`, `expenditure`, `projects`, `transparency_indicators`, `sources`, from current published snapshot only. No draft, private ledger, reviewer case, private contact or object-storage key. Material public values have source/status/period; missing is not zero. Charts use same approved facts as the API.
+`GET /public/ngos` query: `search`, `state`, `district`, `sector`, `sort`, `page`, `page_size` (implemented in `modules/janvishwas/`). Results include canonical organization ID, approved name, location, sector, short description, reporting period dates, and publication timestamp. Detail includes `organization`, `publication`, `reporting_period`, `funding`, `expenditure`, `projects`, `registrations`, `transparency_indicators`, `sources` from current published snapshot only, returning `ETag` + `Cache-Control: public, max-age=0, must-revalidate` for immediate browser retraction revalidation (`404` + `no-store` for unpublished/retracted). No draft, private ledger, reviewer case, private contact, or object-storage key (`extra="forbid"` + `assert_no_private_fields()`). Material public values have source/status/period; missing is `"Not available"`, never zero. Charts use same approved facts and offer accessible equivalent data tables.
 
 ## 12. Platform administration and audit
 
@@ -205,10 +221,13 @@ Reviewer action accepts `action`, `message` where required, optional evidence ID
 | GET | `/admin/users/{user_id}` | Platform Admin; safe user profile |
 | PATCH | `/admin/users/{user_id}/status` | Platform Admin; active/disabled |
 | POST | `/admin/users/{user_id}/platform-roles` | Platform Admin; assign |
-| DELETE | `/admin/users/{user_id}/platform-roles/{assignment_id}` | Platform Admin; revoke |
+| DELETE | `/admin/users/{user_id}/platform-roles/{role_id}` | Platform Admin; revoke |
 | GET/POST | `/admin/reviewer-assignments` | Platform Admin; list/assign scoped reviewers |
 | DELETE | `/admin/reviewer-assignments/{assignment_id}` | Platform Admin; revoke |
+| GET | `/admin/metrics` | Platform Admin; sanitized in-process operational counters (`uptime_seconds`, totals, `avg_request_latency_ms`, `failures`) |
 | GET | `/organizations/{organization_id}/audit-events` | Explicitly authorized scoped auditor |
+
+Root-level operational probes (no `/api/v1` prefix): `GET /health` (`{"status": "ok", "service": "trustsetu-api"}`) and `GET /ready` (probes PostgreSQL `SELECT 1` and private object storage `health_check()`, returning `200 ready` or `503 not_ready` without secrets/paths; 77 `/api/v1/*` OpenAPI routes in schema).
 
 No public user enumeration; no general client-side audit write route. Account provisioning must avoid plaintext password distribution. Reviewer assignments validate org/grant/project relationship. Revocations are historical and immediate for new access checks.
 
@@ -237,4 +256,56 @@ Required according to the final approved stack: `APP_ENV`, `APP_BASE_URL`, `API_
 
 **Required tests:** OpenAPI schema/response contracts; exact amount strings; NGO A→B denial; unauthorized evidence; unassigned reviewer; invalid case transition; duplicate import; reconciliation reproducibility; moderator-only publication; anonymous no-draft access; safe error messages; CSRF/session/rate limiting and dependencies failing.
 
-**Decision note:** Session design, administrator bootstrap, provider choices, rate limits and external integration contracts remain proposed until approved.
+**Decision note:** Session design, administrator bootstrap, provider choices, rate limits (`PUBLIC_SEARCH_RATE_LIMIT_PER_MIN=60`, `PUBLIC_DETAIL_RATE_LIMIT_PER_MIN=120`, `TRUST_PROXY_HEADERS=False`) and external integration contracts remain provisional until approved (`D-06`, `D-07`, `D-12`, `D-15`). Phase 12 Controlled Disclosure endpoints (`/organizations/{org_id}/disclosures*` and `/moderation/disclosures*`) and Phase 13 JANVISHWAS Public Portal routes (`/public/ngos`, `/public/ngos/facets`, `/public/ngos/{organization_id}`) are implemented in `modules/disclosures/router.py` and `modules/janvishwas/router.py`.
+
+---
+
+## 17. Phase 15.7 Approved P1 & AI Governance Endpoints (`96` OpenAPI paths, 2026-12-02)
+
+- **P1 Project Milestones (`modules/projects/router.py`):** `GET/POST /api/v1/organizations/{org_id}/projects/{project_id}/milestones`, `PATCH /api/v1/organizations/{org_id}/projects/{project_id}/milestones/{milestone_id}` (`NGO_ADMIN`/`NGO_FINANCE` write; scoped `REVIEWER` read-only).
+- **P1 Authorized Reporting Exports (`modules/reporting/router.py`):** `GET /api/v1/organizations/{org_id}/grants/{grant_id}/export?format=csv|json`, `GET /api/v1/organizations/{org_id}/projects/{project_id}/export?format=csv|json`, `GET /api/v1/review/cases/{case_id}/export?format=csv|json` (exact `Decimal` strings, `sanitize_csv_cell` formula escaping, non-certification disclaimer).
+- **Restricted `PLATFORM_ADMIN` AI Operations (`modules/ai_governance/router.py`):** `GET /api/v1/admin/ai-ops/overview`, `POST /api/v1/admin/ai-ops/models/{model_id}/verify`, `POST /api/v1/admin/ai-ops/models/{model_id}/rollback`, `GET /api/v1/admin/ai-ops/metrics` (`401`/`403` to all non-`PLATFORM_ADMIN` roles; zero private NGO ledger access).
+- **Windows Dev Loop:** Running `python -m trustsetu.main` inside `services/api` explicitly uses `SelectorEventLoop` on Windows so `psycopg` async DB calls never hit `ProactorEventLoop` errors (`verify_api_live.py` `10/10` passed, `96` OpenAPI paths).
+
+---
+
+## 18. Phase 16 External Integrations, Webhooks & Notification Outbox (`modules/integrations/router.py`, 2026-12-02)
+
+- **Platform Admin Integration Ops (`PLATFORM_ADMIN` Only; Zero Private Ledger Access):**
+  - `GET /api/v1/admin/integrations/overview`, `GET /api/v1/admin/integrations/providers`, `PATCH /api/v1/admin/integrations/providers/{provider_key}` (fails closed on unapproved government providers while `D-16` Pending and blocks `synthetic_gov_sandbox` in `APP_ENV="production"`), `POST /api/v1/admin/integrations/providers/{provider_key}/health-check`, `POST /api/v1/admin/integrations/notifications/dispatch`, `GET /api/v1/admin/integrations/metrics` (bounded Prometheus metrics).
+- **Signed Webhook Receiver:**
+  - `POST /api/v1/admin/integrations/providers/{provider_key}/webhooks/inbound`: Validates `X-TrustSetu-Signature` (`v1=<hmac-sha256>`), `X-TrustSetu-Timestamp` (`±300s`), and unique `X-TrustSetu-Delivery-Id` replay guard without pre-reserving invalid/unauthenticated signatures.
+- **Tenant-Scoped NGO & Scoped Reviewer Endpoints (`/api/v1/organizations/{org_id}/integrations/*`):**
+  - `GET /providers`, `GET/POST /references`, `PATCH /references/{ref_id}/consent`, `POST /sync` (idempotent via `idempotency_key`), `GET /sync-runs`, `GET /observations` (grant-scoped filtered for Reviewers; read-only `observed_amount_inr` / `internal_amount_inr` / `variance_amount_inr` strings), `POST /observations/{observation_id}/review` (`acknowledged`, `disputed`, `reconciled`). See `../INTEGRATION_CONTRACTS.md`.
+
+---
+
+## 19. Phase 17 Real-World Data, Universal Ingestion & Extended Ledger Routes (2026-12-04)
+
+- **Identity & Reviewer Scope Resolution (`modules/auth/router.py`, `modules/organizations/router.py`, `modules/review_cases/router.py`):**
+  - `GET /api/v1/auth/me` resolves `organization_name`, `grant_name`, `project_name` directly on `reviewer_assignments`.
+  - `GET /api/v1/organizations` & `GET /api/v1/organizations/{org_id}` authorize assigned `REVIEWER` read access cleanly; `GET /api/v1/organizations/{org_id}/profile-summary` returns funding, project, and evidence counts; `GET /api/v1/review/workload` returns live organization-scoped KPIs.
+- **Data Sources & Universal Multi-Format Ingestion (`modules/ingestion/router.py`):**
+  - `GET /api/v1/data-sources` & `GET /api/v1/data-sources/ogd-catalog`
+  - `POST /api/v1/admin/ingestion/sync-public-source`, `GET /api/v1/admin/ingestion/batches`
+  - `GET /api/v1/organizations/{org_id}/ingestion/batches`, `POST /upload` (`csv`, `xlsx`, `json`, `xml`, `pdf`), `POST /manual`, `POST /batches/{batch_id}/commit`, `POST /batches/{batch_id}/rollback`, `GET /batches/{batch_id}/errors`
+- **Grants, Installments, Expenditures & Provenance Extensions:**
+  - `GET/POST /api/v1/organizations/{org_id}/grants/{grant_id}/installments` + ISO multi-currency support (`international_development` with explicit `inr_conversion_rate`) and financial metrics (`sanctioned_amount`, `released_amount`, `disbursement_gap`, `budget_variance`, `unspent_balance`, `evidence_coverage_pct`).
+  - `GET /api/v1/organizations/{org_id}/expenditures` extended filters (`financial_year`, `payment_method`, `currency`, `data_origin`, `sort_by`) & `GET /api/v1/organizations/{org_id}/expenditures/export?format=csv|json`.
+  - `PATCH /api/v1/organizations/{org_id}/sources/{source_id}/review` (authorized reviewer disposition).
+- **JANVISHWAS Public Portal (`modules/janvishwas/router.py`):**
+  - `GET /api/v1/public/ngos` & `/facets` extended with `financial_year` & `funding_type`, strictly isolated to `environment_scope = 'real_world'`.
+  - `GET /api/v1/public/analytics` returns aggregate state, sector, and currency-separated totals exclusively from currently published real-world disclosures.
+
+### Public-source synchronization and ingestion previews
+
+Admin public-source sync stages source observations for review. The operational commit service rejects real-world public-source batches with HTTP 409 and code `SOURCE_REVIEW_REQUIRED`. Earlier committed records require lineage review and an audited correction. Preview and batch responses expose normalized sample rows in `preview_rows`.
+
+---
+
+## 20. Pilot Step 05 Runtime Hardening & Verified OpenAPI Surface (`125` Paths / `154` Operations, 2026-12-28)
+
+- **Windows ASGI Event Loop:** Startup scripts (`start_backend.bat`, `run_project.bat`, and `scripts/verify_backend.py`) launch Uvicorn with `--loop trustsetu.main:selector_loop_factory` so async `psycopg` connections never fail under Python 3.13 `ProactorEventLoop` (`BUG-05-01`).
+- **Production Schema Concealment:** When `APP_ENV="production"`, `/api/v1/docs`, `/api/v1/redoc`, and `/api/v1/openapi.json` are disabled (`None` -> `404`), while remaining active (`200`) in `development` and `testing` (`BUG-05-04`).
+- **500 Error Headers:** `global_exception_handler` attaches `X-Request-ID`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `X-Robots-Tag` headers on unhandled internal exceptions (`BUG-05-02`).
+- **Complete Route Inventory:** All `125` OpenAPI paths (`154` unique operations across `19` module tags) plus root probes `GET /health` and `GET /ready` (`156` total routes) are cataloged and verified in [API_VERIFICATION_MATRIX.md](file:///d:/Projects/TrustSetu360/docs/pilot/API_VERIFICATION_MATRIX.md) via `verify_backend.bat` (`8/8`) and `verify_backend.bat --isolated-e2e` (`21/21`).

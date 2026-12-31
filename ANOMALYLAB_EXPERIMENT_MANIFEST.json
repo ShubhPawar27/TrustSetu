@@ -1,0 +1,42 @@
+{
+  "experiment_id": "exp_15_5_001",
+  "model_version": "15.5.0",
+  "feature_schema_version": "15.5.0",
+  "threshold_version": "15.5.0",
+  "is_synthetic_research_only": true,
+  "production_deployment_allowed": false,
+  "checksums": {
+    "dataset_refs.json": {
+      "sha256": "9562c3626efe27895c205998da20a197dff2bd3087d73a22415f0ab9a3312136",
+      "bytes": 952
+    },
+    "evaluation_metrics.json": {
+      "sha256": "836e61ac4a334fd19d8467eaafd01e455a17217beea8af8ed083607c091ba019",
+      "bytes": 2410
+    },
+    "feature_schema.json": {
+      "sha256": "0255e0b7537ae46f5db30c926429f7dc4f656f1d2e31ba66a8d7be3ad7c88558",
+      "bytes": 645
+    },
+    "model.joblib": {
+      "sha256": "e7641301b1738afe7d8ac0a23640cb18a4dedcb877e1c949b9bb8d22b675e523",
+      "bytes": 1364232
+    },
+    "preprocessor.joblib": {
+      "sha256": "0eed1e3ce5113e95052c422472c1ea5a76fb00d9d47bf9e85123d0678bf7fa0a",
+      "bytes": 3644
+    },
+    "runtime_env.json": {
+      "sha256": "105b9fcd950a1f3f3aba74021783215bb3af89cfdb3d275ce55424d18f721100",
+      "bytes": 266
+    },
+    "threshold_config.json": {
+      "sha256": "5147cc92d9008795157ab39195127890a44ab99a040cc19d3cf95fae1c70b456",
+      "bytes": 3812
+    },
+    "training_config.json": {
+      "sha256": "7cc69d673d075b0849afd62d483066afae81bff59082f31fe9015f09baba3d8b",
+      "bytes": 366
+    }
+  }
+}

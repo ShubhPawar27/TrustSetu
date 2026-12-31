@@ -1,0 +1,68 @@
+{
+  "manifest_version": "15.4.0",
+  "phase": "15.4",
+  "module": "AskJANVISHWAS",
+  "generated_at": "2026-11-29T20:29:00+05:30",
+  "dataset": {
+    "path": "ml/datasets/evaluation/askjanvishwas_v2.json",
+    "case_count": 360,
+    "published_ngos": 24,
+    "excluded_non_published_ngos": 6,
+    "corpus_chunks": 262,
+    "corpus_sha256": "65a6eb6b0578a24f8b347518b8968e8e24b74713e49151804afb1f980e107088"
+  },
+  "models": {
+    "model_manifest": "ml/artifacts/askjanvishwas/model_manifest.json",
+    "embedding_candidates": [
+      {
+        "model_id": "BAAI/bge-small-en-v1.5",
+        "license": "MIT",
+        "dim": 384,
+        "english_mrr": 1.0,
+        "multilingual_mrr": 0.0,
+        "query_p50_ms": 15.28
+      },
+      {
+        "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "license": "Apache-2.0",
+        "dim": 384,
+        "english_mrr": 1.0,
+        "multilingual_mrr": 0.5,
+        "query_p50_ms": 16.22
+      }
+    ],
+    "llm_provider": {
+      "default": "DisabledProvider",
+      "experiment_e_status": "BLOCKED / NOT_RUN",
+      "blocking_decisions": ["D-19", "D-20"]
+    }
+  },
+  "experiments": {
+    "experiment_a_bm25_structured": {
+      "status_accuracy": 1.0,
+      "intent_accuracy": 1.0,
+      "recall_at_1": 0.9635,
+      "recall_at_5": 1.0,
+      "mrr": 0.9763,
+      "retraction_accuracy": 1.0,
+      "latency_p50_ms": 1.83,
+      "latency_p95_ms": 3.4
+    },
+    "experiment_c_hybrid_rrf": {
+      "status_accuracy": 1.0,
+      "intent_accuracy": 1.0,
+      "recall_at_1": 0.9635,
+      "recall_at_5": 1.0,
+      "mrr": 0.9763,
+      "retraction_accuracy": 1.0,
+      "latency_p50_ms": 19.61,
+      "latency_p95_ms": 37.75
+    },
+    "experiment_d_lifecycle_invalidation": {
+      "lifecycle_passed": true
+    },
+    "experiment_f_grounding_validator": {
+      "all_checks_passed": true
+    }
+  }
+}

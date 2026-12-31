@@ -7,27 +7,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand — from DESIGN.md §2
-        'brand-primary': '#16675B',
-        'brand-hover': '#125548',
-        'brand-soft': '#EAF3F0',
+        // Brand — TrustSetu civic palette (#064E1B, #FF9933, #FFFFFF, #000080)
+        'brand-primary': 'rgb(var(--rgb-brand-primary) / <alpha-value>)',
+        'brand-hover': 'rgb(var(--rgb-brand-hover) / <alpha-value>)',
+        'brand-soft': 'rgb(var(--rgb-brand-soft) / <alpha-value>)',
+        'brand-secondary': 'rgb(var(--rgb-brand-secondary) / <alpha-value>)',
+        'brand-accent': 'rgb(var(--rgb-brand-accent) / <alpha-value>)',
         // Text
-        'text-primary': '#1B2B34',
-        'text-secondary': '#4D5D64',
-        'text-muted': '#67767C',
+        'text-primary': 'rgb(var(--rgb-text-primary) / <alpha-value>)',
+        'text-secondary': 'rgb(var(--rgb-text-secondary) / <alpha-value>)',
+        'text-muted': 'rgb(var(--rgb-text-muted) / <alpha-value>)',
         // Surfaces
-        'surface-page': '#F7F8F7',
-        'surface-card': '#FFFFFF',
-        'surface-subtle': '#F0F3F2',
+        'surface-page': 'rgb(var(--rgb-surface-page) / <alpha-value>)',
+        'surface-card': 'rgb(var(--rgb-surface-card) / <alpha-value>)',
+        'surface-subtle': 'rgb(var(--rgb-surface-subtle) / <alpha-value>)',
         // Borders
-        'border-default': '#D9E1DF',
+        'border-default': 'rgb(var(--rgb-border-default) / <alpha-value>)',
         // Semantic
-        'link': '#125A91',
-        'focus': '#1467A7',
-        'success': '#19663C',
-        'warning': '#815500',
-        'danger': '#AA2C31',
-        'info': '#145A87',
+        'link': 'rgb(var(--rgb-link) / <alpha-value>)',
+        'focus': 'rgb(var(--rgb-focus) / <alpha-value>)',
+        'success': 'rgb(var(--rgb-success) / <alpha-value>)',
+        'warning': 'rgb(var(--rgb-warning) / <alpha-value>)',
+        'danger': 'rgb(var(--rgb-danger) / <alpha-value>)',
+        'info': 'rgb(var(--rgb-info) / <alpha-value>)',
+        'status-success': 'rgb(var(--rgb-success) / <alpha-value>)',
+        'status-danger': 'rgb(var(--rgb-danger) / <alpha-value>)',
+        'status-info': 'rgb(var(--rgb-info) / <alpha-value>)',
+        'status-warning': 'rgb(var(--rgb-warning) / <alpha-value>)',
         // Chart series (from DESIGN.md §4)
         'chart-teal': '#16675B',
         'chart-blue': '#315F86',
@@ -36,7 +42,8 @@ export default {
         'chart-gray': '#79878B',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Inter', 'Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+        brand: ['Poppins', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       fontSize: {
         'display': ['36px', { lineHeight: '44px' }],
@@ -44,7 +51,7 @@ export default {
         'h2': ['24px', { lineHeight: '32px' }],
         'h3': ['20px', { lineHeight: '28px' }],
         'h4': ['16px', { lineHeight: '24px' }],
-        'body': ['15px', { lineHeight: '24px' }],
+        'body': ['16px', { lineHeight: '24px' }],
       },
       spacing: {
         // 4px base spacing system from DESIGN.md

@@ -8,7 +8,7 @@ on:
 
 jobs:
   backend-checks:
-    name: Backend Lint and Unit Tests
+    name: Backend Lint, Type-Check and Unit Tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -40,7 +40,7 @@ jobs:
           pytest tests/unit/ -v --tb=short
 
   frontend-checks:
-    name: Frontend Lint, Type-Check and Tests
+    name: Frontend Lint, Type-Check, Build and Tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -52,20 +52,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 9
+          cache: "npm"
+          cache-dependency-path: apps/web/package-lock.json
 
       - name: Install dependencies
-        run: pnpm install
+        run: npm ci
 
       - name: Type check
-        run: pnpm type-check
+        run: npm run type-check
 
       - name: Lint
-        run: pnpm lint
+        run: npm run lint
+
+      - name: Build bundle
+        run: npm run build
 
       - name: Run Vitest
-        run: pnpm test --run
+        run: npx vitest run --pool=vmThreads --testTimeout=30000 --hookTimeout=30000

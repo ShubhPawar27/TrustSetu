@@ -1,0 +1,12 @@
+BEGIN
+0019
+iati_public_xml|committed|500|500
+ngo_darpan|rolled_back|2|1
+ngo_darpan|staged|2|0
+un_sdg_india|committed|200|196
+world_bank_india|committed|350|350
+organizations|343
+grants|1151
+projects|1101
+expenditures|3608
+COMMIT

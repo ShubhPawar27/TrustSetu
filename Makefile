@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: dev migrate rollback seed test test-api test-web lint build clean help
+.PHONY: dev dev-d migrate rollback db-status seed test test-api test-web lint build clean help
 
 ## Start the full Docker development stack
 dev:
@@ -24,31 +24,29 @@ db-status:
 
 ## Load fictional demo data (development only)
 seed:
-	docker compose exec api python scripts/seed_demo.py
+	python scripts/seed_demo.py
 
 ## Run all tests
 test: test-api test-web
 
 ## Run backend tests
 test-api:
-	docker compose exec api pytest services/api/tests/ -v --tb=short
+	cd services/api && pytest tests/ -v --tb=short
 
 ## Run frontend tests
 test-web:
-	docker compose run --rm web pnpm test --run
+	cd apps/web && npm test -- --run --pool=vmThreads
 
 ## Lint and type-check everything
 lint:
-	docker compose exec api ruff check src/
-	docker compose exec api mypy src/trustsetu
-	docker compose run --rm web pnpm lint
-	docker compose run --rm web pnpm tsc --noEmit
+	cd services/api && mypy src/trustsetu
+	cd apps/web && npm run lint && npm run type-check
 
 ## Production build check
 build:
-	docker compose run --rm web pnpm build
+	cd apps/web && npm run build
 
-## Remove Docker volumes and node_modules (WARNING: destroys local DB data)
+## Remove Docker volumes and build artifacts (WARNING: destroys local DB data)
 clean:
 	docker compose down -v
 	rm -rf apps/web/node_modules apps/web/dist

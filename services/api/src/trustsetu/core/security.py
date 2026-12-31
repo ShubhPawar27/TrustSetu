@@ -9,7 +9,7 @@ Security rules:
 """
 
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from passlib.context import CryptContext
@@ -51,7 +51,7 @@ def verify_password(plaintext: str, hashed: str) -> bool:
 
 def create_session_token(user_id: str) -> str:
     """Create a signed session token for the given user ID."""
-    return _session_serializer.dumps({"uid": user_id, "iat": datetime.now(tz=timezone.utc).isoformat()})
+    return _session_serializer.dumps({"uid": user_id, "iat": datetime.now(tz=UTC).isoformat()})
 
 
 def decode_session_token(token: str) -> str | None:
@@ -80,7 +80,7 @@ def verify_csrf_token(csrf_token: str, session_token: str) -> bool:
     """Verify a CSRF token matches the session."""
     try:
         data = _csrf_serializer.loads(csrf_token, max_age=settings.SESSION_TTL_SECONDS)
-        return data.get("session") == session_token[:16]
+        return bool(data.get("session") == session_token[:16])
     except (SignatureExpired, BadSignature, Exception):
         return False
 

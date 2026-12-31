@@ -1,0 +1,3 @@
+grant_reference,project_name,transaction_reference,invoice_reference,expense_date,description,category,amount,currency
+JJSC-MH-2026-019,Drinking Water Supply & Groundwater Recharge 2026-27,TXN-CSV-2026-101,INV-CSV-2026-101,2026-09-10,HDPE distribution pipe couplings (synthetic CSV fixture),Infrastructure,35000.00,INR
+JJSC-MH-2026-019,Drinking Water Supply & Groundwater Recharge 2026-27,TXN-CSV-2026-102,INV-CSV-2026-102,2026-09-12,Solar pump surge controller unit (synthetic CSV fixture),Equipment,28500.00,INR

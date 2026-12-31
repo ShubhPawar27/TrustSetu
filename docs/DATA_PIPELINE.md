@@ -1,6 +1,6 @@
 # DATA_PIPELINE.md — AI Data Quality, Preprocessing and Provenance
 
-**Project:** TrustSetu360 × JANVISHWAS · **Version:** 1.0 · **Status:** Design only; no dataset collected or processed by this task
+**Project:** TrustSetu360 × JANVISHWAS · **Version:** 1.2 · **Status:** Synthetic Phase 15.1–15.2 ProofExtract V2 (`500` docs) & Phase 15.3 ExplainMyAlert V2 (`140` synthetic cases, `dataset_sha256: e8f9425f...`) generated and SHA-256 verified; real NGO pilot dataset remains blocked pending `D-17`–`D-21`
 
 ## 1. Purpose and boundaries
 
@@ -161,3 +161,30 @@ Authorize source read before preprocessing; keep temporary files private and sho
 - **P2 prerequisite (not provided):** sufficient lawful de-identified history, reviewer-labelled assessment examples if evaluation metrics are desired, provenance and leakage audit.
 
 No dataset was acquired, cleaned, split or measured in this documentation task. Any future dataset must have an approved manifest before training or external transmission.
+
+---
+
+## 13. Phase 15.1 Synthetic Data Foundation Implemented (2026-11-27)
+
+- **Synthetic Datasets Generated & Validated (`ml/`):**
+  - `small` profile: `100` NGOs, `193` projects, `293` grants, `600` receipts, `1,036` allocations, `3,934` expenditures (`288` superseded).
+  - `large` profile: `1,000` NGOs, `5,000` projects, `10,000` grants, `20,000` receipts, `30,000` allocations, `108,064` expenditures (`8,064` superseded).
+  - Synthetic PDFs & annotations (`ml/datasets/raw/documents/`): `100` watermarked PDFs (`31` invoice, `27` grant_agreement, `22` project_report, `20` payment_voucher) + `100` enriched annotations + `100` normalized grayscale PNGs.
+  - Published-only public corpus: `25/40` published entries (`ml/datasets/processed/public_corpus/corpus.json`) + `200` Q&A cases (`askjanvishwas_qa.json`).
+  - Leakage-verified `org-grouped` splits (`train`/`val`/`test`) and `template-grouped` document splits, tracked via SHA-256 manifests (`ml/datasets/manifests/manifest_*.json`).
+- **Real-Data Gate:** Processing real NGO data remains **BLOCKED** pending `D-17`–`D-21`.
+
+---
+
+## 14. Phase 15.4 Public Knowledge Corpus & V2 Q&A Dataset (2026-11-29)
+
+- **Versioned Published-Only Corpus (`corpus_builder.py`, `PUBLIC_CORPUS_MANIFEST.json`):** Builds `262` provenance-bound chunks across `24` published synthetic NGOs while strictly excluding `6` non-published control profiles (`draft`, `submitted`, `returned`, `approved`, `superseded`, `retracted`), private fields, and raw vouchers.
+- **AskJANVISHWAS V2 Evaluation Dataset (`ml/datasets/evaluation/askjanvishwas_v2.json`):** `360` labeled queries covering `17` intents, Golden `12L/10L/7.6L` checks, EN/HI/MR queries, disambiguation pairs, explicit zero vs missing, private/SQLi/injection probes, and retraction consistency.
+
+---
+
+## 15. Phase 16 External Source Verification & Data Hygiene (2026-12-02)
+
+- **Zero Unauthorized Acquisition Policy Reinforced:** Official portal discovery confirms `ngo_darpan`, `fcra_online`, `pfms`, and `e_anudaan` expose no open public APIs; TrustSetu360 strictly prohibits automated scraping or credential stuffing.
+- **Ingestion & Scrubbing Controls (`modules/integrations/validation/external_validator.py`):** Synthetic/authorized external JSON payloads require strict schema validation, `Decimal(18,2)` quantization, magic-byte + SHA-256 verification before MinIO document ingestion, and automatic redaction of PAN, 12-digit Aadhaar-like IDs, IFSC, bank accounts, and secret tokens (`sanitize_external_summary_dict`, `scrub_text_pii`).
+- **Provenance Separation:** Automated integration observations persist strictly as `API_RETRIEVED` (`is_synthetic` flagged) and NEVER overwrite authoritative `grants`, `funding_receipts`, or `expenditures` or alter manually reviewed `REVIEWED_FOR_CONSISTENCY` records.

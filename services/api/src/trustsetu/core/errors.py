@@ -18,11 +18,13 @@ class AppError(HTTPException):
         code: str,
         message: str,
         details: list[dict[str, Any]] | None = None,
+        headers: dict[str, str] | None = None,
     ) -> None:
-        super().__init__(status_code=status_code, detail=message)
+        super().__init__(status_code=status_code, detail=message, headers=headers)
         self.code = code
         self.message = message
         self.details = details
+        self.app_headers = headers
 
 
 # ---------------------------------------------------------------------------
@@ -114,7 +116,9 @@ def import_already_committed() -> AppError:
 # FastAPI exception handler for AppError
 # ---------------------------------------------------------------------------
 
-async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
+async def app_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    if not isinstance(exc, AppError):
+        raise exc
     request_id = getattr(request.state, "request_id", "unknown")
     body: dict[str, Any] = {
         "error": {
@@ -125,4 +129,4 @@ async def app_error_handler(request: Request, exc: AppError) -> JSONResponse:
     }
     if exc.details:
         body["error"]["details"] = exc.details
-    return JSONResponse(status_code=exc.status_code, content=body)
+    return JSONResponse(status_code=exc.status_code, content=body, headers=exc.app_headers)

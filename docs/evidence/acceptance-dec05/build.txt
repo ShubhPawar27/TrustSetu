@@ -1,0 +1,73 @@
+
+> trustsetu-web@0.1.0 build
+> tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 829 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       1.18 kB │ gzip:   0.57 kB
+dist/assets/index-B7Ui8_T7.css                       53.57 kB │ gzip:  10.93 kB
+dist/assets/WorkspaceTools-BDaZ09BO.js                0.33 kB │ gzip:   0.26 kB
+dist/assets/EmptyState-C-93ny07.js                    0.42 kB │ gzip:   0.28 kB
+dist/assets/DisclosureStatusBadge-D2ZyuQwz.js         0.53 kB │ gzip:   0.29 kB
+dist/assets/Badge-CNMJrigC.js                         0.53 kB │ gzip:   0.34 kB
+dist/assets/ErrorPanel-DVmi2_n4.js                    0.66 kB │ gzip:   0.37 kB
+dist/assets/Card-D8DD8H-8.js                          0.69 kB │ gzip:   0.37 kB
+dist/assets/SourceBadge-D8X3oY9f.js                   0.74 kB │ gzip:   0.46 kB
+dist/assets/Alert-D_Y6Xg-Y.js                         0.82 kB │ gzip:   0.47 kB
+dist/assets/Button-42C4ytuF.js                        0.91 kB │ gzip:   0.50 kB
+dist/assets/FinancialMetricTile-BIMsu904.js           0.95 kB │ gzip:   0.50 kB
+dist/assets/Pagination-B8DkkSg0.js                    1.07 kB │ gzip:   0.51 kB
+dist/assets/ReviewCaseBadge-C73M0-K0.js               1.26 kB │ gzip:   0.45 kB
+dist/assets/AskJanvishwasPage-Dj19z2zf.js             1.41 kB │ gzip:   0.76 kB
+dist/assets/DataTable-DMJW9rGF.js                     1.87 kB │ gzip:   0.81 kB
+dist/assets/Modal-Cki3lys7.js                         1.92 kB │ gzip:   0.96 kB
+dist/assets/FormField-DCo3sXC1.js                     2.68 kB │ gzip:   0.76 kB
+dist/assets/FinancialChart-4M6VjWMj.js                2.94 kB │ gzip:   1.26 kB
+dist/assets/useMutation-CQelGg3D.js                   3.17 kB │ gzip:   1.28 kB
+dist/assets/FileUpload-BFZ3pmAF.js                    3.62 kB │ gzip:   1.58 kB
+dist/assets/LoginPage-6FQv9eKJ.js                     3.64 kB │ gzip:   1.41 kB
+dist/assets/DocumentViewerModal-Bg-QZQVu.js           3.66 kB │ gzip:   1.63 kB
+dist/assets/AdminShell-BMP_xSOV.js                    3.81 kB │ gzip:   1.34 kB
+dist/assets/ModeratorShell-BJJzz1zv.js                3.83 kB │ gzip:   1.41 kB
+dist/assets/PasswordResetPage-C3WW1kCM.js             4.77 kB │ gzip:   1.46 kB
+dist/assets/ModerationQueuePage-CaxX-c-y.js           4.96 kB │ gzip:   1.83 kB
+dist/assets/PublicSnapshotPreview-B4s4MX83.js         5.08 kB │ gzip:   1.44 kB
+dist/assets/ClarificationsPage-BGNcX7m1.js            5.21 kB │ gzip:   2.21 kB
+dist/assets/CaseQueue-D45S5w-g.js                     5.59 kB │ gzip:   2.18 kB
+dist/assets/NgoShell-BW0lzywi.js                      6.59 kB │ gzip:   2.10 kB
+dist/assets/MembersPage-BUNBake1.js                   6.69 kB │ gzip:   2.27 kB
+dist/assets/ReviewerDashboard-BwJ54Y82.js             7.67 kB │ gzip:   2.41 kB
+dist/assets/EntityEvidenceSection-C3n64vyJ.js         7.89 kB │ gzip:   2.80 kB
+dist/assets/DocumentsPage-BDehExFY.js                 7.93 kB │ gzip:   3.07 kB
+dist/assets/ReviewerShell-3ZaqmZnL.js                 8.22 kB │ gzip:   2.32 kB
+dist/assets/FindingDetailPage-BHrcsLJ1.js             8.39 kB │ gzip:   3.12 kB
+dist/assets/ProjectsPage-Ce99FDlu.js                  8.55 kB │ gzip:   3.02 kB
+dist/assets/GrantsPage-Jm-fvHVZ.js                   10.33 kB │ gzip:   3.57 kB
+dist/assets/AiOperationsPage-DBIYG9wP.js             10.42 kB │ gzip:   3.30 kB
+dist/assets/NgoDashboard-BpMPk_Ij.js                 10.47 kB │ gzip:   3.38 kB
+dist/assets/ClarificationDetailPage-Co5NUd-N.js      10.91 kB │ gzip:   3.70 kB
+dist/assets/AskAssistantPanel-B_yY59gp.js            10.95 kB │ gzip:   3.48 kB
+dist/assets/DisclosuresPage-DnEJ7NoR.js              11.13 kB │ gzip:   3.12 kB
+dist/assets/ModerationDetailPage-CfgCdRHZ.js         11.80 kB │ gzip:   3.40 kB
+dist/assets/ExplainMyAlertPanel-C0avIoLZ.js          11.99 kB │ gzip:   3.65 kB
+dist/assets/ProjectDetailPage-C3mJMYBu.js            12.24 kB │ gzip:   3.91 kB
+dist/assets/AdminIntegrationsPage-CWG85hJz.js        12.38 kB │ gzip:   3.89 kB
+dist/assets/DemoWorkspace-w0yejShQ.js                13.40 kB │ gzip:   4.45 kB
+dist/assets/ExpendituresPage-z_7sdMVp.js             14.59 kB │ gzip:   4.75 kB
+dist/assets/OrganizationProfile-B-fDv94y.js          17.43 kB │ gzip:   3.20 kB
+dist/assets/CaseDetailPage-TvNNXYQn.js               18.10 kB │ gzip:   5.69 kB
+dist/assets/ExpenditureDetailPage-DXooHUul.js        19.49 kB │ gzip:   5.22 kB
+dist/assets/DisclosureDetailPage-B62uYMT7.js         19.79 kB │ gzip:   4.85 kB
+dist/assets/ReconciliationPage-CcWb31w8.js           20.32 kB │ gzip:   5.93 kB
+dist/assets/SourcesPage-BeHCqu4U.js                  20.57 kB │ gzip:   6.06 kB
+dist/assets/NgoTransparencyProfilePage-Bb7IZpaW.js   21.29 kB │ gzip:   4.92 kB
+dist/assets/DocumentDetailPage-CT7LX3pU.js           24.82 kB │ gzip:   7.41 kB
+dist/assets/AdminDashboard-aq222xo-.js               25.26 kB │ gzip:   5.01 kB
+dist/assets/GrantDetailPage-B_YSOZJu.js              28.16 kB │ gzip:   7.51 kB
+dist/assets/ImportsPage-Dt76dxdp.js                  32.20 kB │ gzip:   9.19 kB
+dist/assets/index-Brr30JTs.js                       329.35 kB │ gzip: 103.88 kB
+dist/assets/BarChart-D6YHCvyD.js                    385.53 kB │ gzip: 106.22 kB
+✓ built in 1m 5s

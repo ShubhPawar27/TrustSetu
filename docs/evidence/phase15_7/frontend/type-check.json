@@ -1,0 +1,7 @@
+{
+  "command": "npm.cmd run type-check",
+  "start": "2026-12-01T13:17:51.1361549Z",
+  "end": "2026-12-01T13:19:30.6496663Z",
+  "exit_code": 0,
+  "duration_seconds": 99.5456315
+}

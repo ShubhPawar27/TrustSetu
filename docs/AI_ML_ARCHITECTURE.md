@@ -1,6 +1,6 @@
 # AI_ML_ARCHITECTURE.md — TrustSetu360 × JANVISHWAS
 
-**Version:** 1.0 · **Status:** Proposed, not implemented · **Date:** 23 November 2026  
+**Version:** 1.3 · **Status:** Phases 15.1–15.4 implemented (production/LLM gates `D-17`–`D-20` pending) + Phase 15.5 AnomalyLab offline synthetic research (`exp_15_5_001`, isolated in `ml/`, `D-21` pending) · **Date:** 30 November 2026  
 **Scope:** P1 assistance and optional P2 research. P0 remains fully operational without AI.  
 **Source of truth:** `PRD.md` for product scope; `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `DESIGN.md`, `AGENTS.md` for their respective domains.
 
@@ -160,3 +160,27 @@ Maintain reproducible offline model bundles with source revision, preprocessing 
 ## 14. Decisions requiring approval
 
 Authentication/session architecture; actual repository paths; OCR engine/license and execution location; legal basis for document processing; provider and third-party retention policy; permitted AI inputs; maximum upload pages/size; operating budget and latency SLOs; whether P1 needs persistent processing jobs; public Q&A question taxonomy; optional generative model; private assistant scope; P2 dataset rights/labels and research acceptance gate.
+
+---
+
+## 15. Phase 15.1 Reconciliation (2026-11-27)
+
+- **Core P0 Application:** `services/api/` and `apps/web/` operate with `AI_PROVIDER="disabled"` and `AI_API_KEY=""` (verified in Phase 14 & Phase 15.1).
+- **Offline ML Data Engineering Foundation (`ml/`):** Isolated Python 3.13 CPU environment (`ml/requirements.txt`, `ml/requirements.lock`) implementing Pydantic contracts (`ml/src/ml/contracts/schemas.py`), seeded synthetic generators, preprocessing pipelines, 12-feature `FeatureEngineer`, `OrgGroupedSplitter`/`DocumentTemplateSplitter`, validation gate, evaluation metric suites, and local manifest registry (`ml/registry/`).
+- **Model Training & Production Integration:** **Not implemented** in Phase 15.1; real NGO data processing remains **BLOCKED** pending `D-17`–`D-21`.
+
+---
+
+## 16. Phase 15.4 Reconciliation — AskJANVISHWAS (2026-11-29)
+
+- **PostgreSQL & Vector Index Boundary:** Verified `postgres:16-alpine` provides `pg_trgm` without `pgvector`. Implemented `ml/src/ml/retrieval/` using CPU-only `fastembed==0.9.1` + `onnxruntime==1.32.0` (`BAAI/bge-small-en-v1.5` and `paraphrase-multilingual-MiniLM-L12-v2` with explicit L2 unit normalization), `BM25KeywordRetriever`, `LocalCosineVectorIndex`, and Reciprocal Rank Fusion (`rrf_k=60`).
+- **Backend Boundary (`modules/askjanvishwas/`):** Exposes `POST /api/v1/public/ngos/{org_id}/questions`, `POST /api/v1/public/questions`, and `DELETE /api/v1/public/conversations/{id}` strictly over `PublicSnapshot WHERE status = 'published'` with synchronous invalidation hooks in `publication_service.py` and post-generation live snapshot DB verification before returning.
+- **Governance:** Deterministic/hybrid answers run offline without external keys; optional LLM stays `DisabledProvider` (`Experiment E: BLOCKED / NOT_RUN`), and `APP_ENV="production"` fails closed (`503`) pending `D-19`/`D-20`.
+
+
+---
+
+## Phase 15.7 Integrated AI/ML Control Plane (2026-12-02)
+
+- All four AI tracks (`ProofExtract`, `ExplainMyAlert`, `AskJANVISHWAS`, `AnomalyLab`) are unified under `ai_governance/policy.py` (`10` explicit `CapabilityId`s) and tracked in PostgreSQL `ml_model_versions` + immutable trigger-protected `ml_model_events` (`0013`) alongside reentrant `filelock` + SHA-256 hash-chained `ml/src/ml/mlops/io_utils.py`.
+- `AnomalyLab` (`anomalylab_iforest` `15.5.0`) remains strictly offline-only (`anomalylab_offline` fails closed `503` in API runtime). Optional LLM providers remain disabled (`AI_PROVIDER="disabled"`) pending `D-19`. See `../FULL_AI_INTEGRATION_REPORT.md` and `../MODEL_RUNTIME_INTEGRATION_REPORT.md`.

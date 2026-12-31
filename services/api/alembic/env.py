@@ -14,20 +14,8 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from trustsetu.core.config import get_settings
 
-# Import all models so Alembic can detect them for autogenerate
-from trustsetu.models.identity import (  # noqa: F401
-    User, PlatformRole, Organization, OrganizationMembership, ReviewerAssignment
-)
-from trustsetu.models.finance import (  # noqa: F401
-    Project, Grant, FundingReceipt, BudgetAllocation, ImportBatch, Expenditure
-)
-from trustsetu.models.evidence import (  # noqa: F401
-    Document, DocumentVersion, EvidenceLink, SourceRecord
-)
-from trustsetu.models.review_publication import (  # noqa: F401
-    RuleRun, Finding, FindingRecord, ReviewCase, ReviewEvent,
-    PublicSnapshot, PublicSnapshotItem, AuditEvent
-)
+# Import all models so Alembic can detect every domain table cleanly
+import trustsetu.models  # noqa: F401
 from trustsetu.core.database import Base
 
 config = context.config

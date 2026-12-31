@@ -130,3 +130,27 @@
 - **T08:** Donor with grant X access cannot access unrelated grant Y records.
 - **T09:** Snapshot FY mismatch is labelled unavailable rather than zero or fabricated.
 - **T10:** Synthetic anomaly fixture demonstrates both true flags and legitimate, reviewable false positives.
+
+
+---
+
+## Phase 15.7 Feature Status Matrix (2026-12-02)
+
+- **P0 Core Platform:** Verified complete (`235/235` backend pytest, Golden `₹12L / ₹10L / ₹7.6L / ₹4.4L / ₹2.4L / ₹2.0L` arithmetic intact).
+- **Approved P1 Features:** Project Milestones (`US-17`, migration `0014`) and CSV/JSON Reporting Exports (`REV-06`, formula-injection escaping) implemented and verified E2E.
+- **Gated P1 AI Features:** ProofExtract (`US-13`, `bbox` UI, draft-only prefill), ExplainMyAlert (`US-14`, deterministic + clarification assist), and AskJANVISHWAS (`US-15`, published-only, EN/HI/MR UI fallback notice) governed by `modules/ai_governance/` (`NO-GO` for production `D-17`–`D-20`).
+- **Deferred Features:** `US-16` Donor Portal (`PRD §25 D-05` Pending), `PUB-08`, and P2 `US-18` AnomalyLab production scoring (`D-21` offline-only).
+
+---
+
+## Phase 16 External Integration & Notification Extensions (2026-12-02)
+
+- **NGO-04 / OPS-04 / JAN-08 Strengthened:** Added policy-gated `integrations` catalog (`0015`–`0017`), `API_RETRIEVED` vs `EXTERNAL_SOURCE_OBSERVED` vs `NGO_SUBMITTED` provenance, external ID format advisories, consent tracking, read-only GrantTrace financial comparison, HMAC-SHA256 webhook verification, and local dev `notification_outbox` (`local_capture` email / disabled SMS gate). Real government APIs remain fail-closed pending `D-16`.
+
+---
+
+## Phase 17 Real-World Data Integration & Functional Completion (2026-12-04)
+
+- **Resolved Identity & Profile UX (`AUTH-03`, `NGO-01`, `NGO-02`):** Eliminated raw UUID placeholders in Reviewer & NGO shells (`organization_name`, `grant_name`, `project_name`), added Assigned Organization selector, live reviewer KPIs (`/review/workload`), and full DARPAN/FCRA/address/summary Organization Profile.
+- **Universal Multi-Format Ingestion & Permitted Real-World Sources (`FIN-03`, `OPS-04`):** Built `modules/ingestion/` (`CSV`, `XLSX`, `JSON`, `IATI XML`, `PDF`, `manual` + preview/commit/rollback/error CSV) and ingested live World Bank India (`350` projects), UNICEF/IATI India XML (`500` activities, `4,979` transactions), and UN SDG India indicators strictly into `environment_scope = 'real_world'`.
+- **Extended Reconciliation & Isolation (`REV-01`–`REV-06`, `JAN-01`–`JAN-09`, `OPS-01`):** Extended GrantTrace to `RULE-01`–`RULE-10` with `unspent_balance`/`disbursement_gap`/`evidence_coverage_pct`, added JANVISHWAS `/public/analytics` & `financial_year`/`funding_type` filters, and isolated `synthetic_demo` (`100` NGOs, `300` grants, `5,000` txns) completely from public production disclosures.

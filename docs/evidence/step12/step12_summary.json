@@ -1,0 +1,59 @@
+{
+  "step": "STEP_12",
+  "date": "2026-12-30",
+  "git_head": "eca3acf",
+  "uncommitted_paths_preserved": 524,
+  "safety_posture": {
+    "AI_PROVIDER": "disabled",
+    "auto_retrain_enabled": false,
+    "auto_promote_enabled": false,
+    "PROOFEXTRACT_ENABLED_prod": false,
+    "NYAYASETU_src_matches": 0
+  },
+  "release_package": {
+    "path": "D:\\Projects\\TrustSetu360\\releases\\trustsetu360-pre-pilot-v0.1.0.zip",
+    "size_bytes": 19346661,
+    "size_mb": 18.45,
+    "previous_size_mb": 254.02,
+    "sha256": "c395d248b36f9fa43ace48fa16df885e5f4a730e27dea679991157f3a16363c9",
+    "packaged_files": 1213,
+    "skipped_files": 16,
+    "extraction_verified": true,
+    "secret_env_excluded": true
+  },
+  "host_resources": {
+    "total_ram_gb": 7.75,
+    "free_ram_gb": 0.73,
+    "live_docker_build": "BLOCKED_RESOURCE",
+    "live_clamav_daemon": "BLOCKED_EXTERNAL"
+  },
+  "performance": {
+    "max_tested_safe_concurrency": 5,
+    "concurrency_5_rps": 11.0,
+    "concurrency_5_p95_ms": 37.31,
+    "concurrency_5_error_pct": 0.0,
+    "concurrency_10_error_pct": 46.25,
+    "public_search_rate_limit_per_min": 60
+  },
+  "verification": {
+    "start_local": 0,
+    "verify_installation": 0,
+    "stop_local": 0,
+    "db_dev": 0,
+    "db_test": 0,
+    "tenant_isolation": "8/8 PASS",
+    "security_check": "7/7 PASS (924 files, 0 secrets)",
+    "verify_models": "4/4 PASS",
+    "backend_pytest_sysmon": "305 passed, 72 warnings, 86% coverage (237.90s)",
+    "backend_mypy": "0 issues (146 files)",
+    "ruff_src_s608": 0,
+    "ruff_total_advisories": 1559,
+    "ml_pytest": "124 passed (113.96s)",
+    "frontend_tsc": 0,
+    "frontend_eslint": 0,
+    "frontend_vitest": "18/18 files (73/73 tests, 36.70s)",
+    "frontend_build": "17.51s",
+    "compose_configs": "DEV=0, CLAM=0, MLOPS=0, STG_WITH_PLACEHOLDER=0"
+  },
+  "production_verdict": "NO-GO"
+}

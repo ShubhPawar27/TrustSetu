@@ -12,24 +12,18 @@ from sqlalchemy import func, select
 
 from trustsetu.core.database import AsyncSessionLocal
 from trustsetu.main import app
-from trustsetu.models.evidence import Document, DocumentVersion, SourceRecord
 from trustsetu.models.finance import (
-    BudgetAllocation,
     Expenditure,
     FundingReceipt,
     Grant,
-    Project,
 )
 from trustsetu.models.identity import (
     Organization,
     OrganizationMembership,
-    PlatformRole,
-    ReviewerAssignment,
     User,
 )
 from trustsetu.models.review_publication import (
     PublicSnapshot,
-    PublicSnapshotItem,
 )
 
 
@@ -155,6 +149,7 @@ async def test_auth_session_lifecycle():
         )
         assert login_res.status_code == 200
         session_token = login_res.cookies["ts360_session"]
+        csrf_token = login_res.headers["x-csrf-token"]
 
         # 2. Get current identity with session cookie
         me_res = await client.get(
@@ -164,8 +159,11 @@ async def test_auth_session_lifecycle():
         assert me_res.status_code == 200
         assert me_res.json()["data"]["email"] == "finance@communitywater.org"
 
-        # 3. Logout
-        logout_res = await client.post("/api/v1/auth/logout")
+        # 3. Logout (CSRF-protected)
+        logout_res = await client.post(
+            "/api/v1/auth/logout",
+            headers={"X-CSRF-Token": csrf_token},
+        )
         assert logout_res.status_code == 204
 
         # 4. Request without cookie returns 401

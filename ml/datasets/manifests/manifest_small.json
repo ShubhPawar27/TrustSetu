@@ -1,0 +1,215 @@
+{
+  "financial_raw": {
+    "dataset": "financial_raw",
+    "profile": "small",
+    "dataset_version": "15.1.0",
+    "seed": 42,
+    "source_classification": "SYNTHETIC_ONLY",
+    "generated_at": "2026-11-27T12:09:31.314368+00:00",
+    "is_synthetic": true,
+    "data_use_restrictions": "Synthetic ML research & CI only. Real-data processing blocked (D-17..D-21).",
+    "known_limitations": "Generated distributions do not reflect empirical real-world NGO spending.",
+    "files": [
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\financial\\small\\allocations.json",
+        "sha256": "1cafe106cf8ffa015959f4c54e81b6113e459622065318406b8ea6e1d98d3da6",
+        "size_bytes": 539913
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\financial\\small\\expenditures.json",
+        "sha256": "fd71c6080923fa1243546c96ed4542476192c4574ea254e776fbe9129b71f627",
+        "size_bytes": 2888895
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\financial\\small\\grants.json",
+        "sha256": "689f9b18d09e0f339c09510767009693e01cb9e1279d5146c17a7bac799d4439",
+        "size_bytes": 156947
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\financial\\small\\organizations.json",
+        "sha256": "67599d5e5f5e4cff57a3987b5b5ad52a7d32aab157e1b9d8445eec1c3bbb1fe1",
+        "size_bytes": 44256
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\financial\\small\\projects.json",
+        "sha256": "c77600877dd007f5aef0b0e072ff44fe236d418a49a23e4e88a8b3160fe6e653",
+        "size_bytes": 97083
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\raw\\financial\\small\\receipts.json",
+        "sha256": "57f6a23c29586fac4d198bd153b6c81af40dccf7cf616812e49785dd1a7bae7b",
+        "size_bytes": 283950
+      }
+    ]
+  },
+  "financial_processed": {
+    "dataset": "financial_processed",
+    "profile": "small",
+    "dataset_version": "15.1.0",
+    "seed": 42,
+    "source_classification": "SYNTHETIC_ONLY",
+    "generated_at": "2026-11-27T12:09:31.320721+00:00",
+    "is_synthetic": true,
+    "data_use_restrictions": "Synthetic ML research & CI only. Real-data processing blocked (D-17..D-21).",
+    "known_limitations": "Generated distributions do not reflect empirical real-world NGO spending.",
+    "files": [
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\financial\\small\\allocations.json",
+        "sha256": "1cafe106cf8ffa015959f4c54e81b6113e459622065318406b8ea6e1d98d3da6",
+        "size_bytes": 539913
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\financial\\small\\expenditures.json",
+        "sha256": "0a83ec0f4beaed8c5f46676fe5e3b49b478d7137d0657e756c033c06a4e46f59",
+        "size_bytes": 2672836
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\financial\\small\\grant_totals.json",
+        "sha256": "fd2c44da27d3ab5049d4dd4203c88dc6e33a9ba9b8f5051a4baa8f7bd6a3ae0d",
+        "size_bytes": 94602
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\financial\\small\\grants.json",
+        "sha256": "689f9b18d09e0f339c09510767009693e01cb9e1279d5146c17a7bac799d4439",
+        "size_bytes": 156947
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\financial\\small\\organizations.json",
+        "sha256": "67599d5e5f5e4cff57a3987b5b5ad52a7d32aab157e1b9d8445eec1c3bbb1fe1",
+        "size_bytes": 44256
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\financial\\small\\receipts.json",
+        "sha256": "57f6a23c29586fac4d198bd153b6c81af40dccf7cf616812e49785dd1a7bae7b",
+        "size_bytes": 283950
+      }
+    ]
+  },
+  "features": {
+    "dataset": "features",
+    "profile": "small",
+    "dataset_version": "15.1.0",
+    "seed": 42,
+    "source_classification": "SYNTHETIC_ONLY",
+    "generated_at": "2026-11-27T12:09:31.331906+00:00",
+    "is_synthetic": true,
+    "data_use_restrictions": "Synthetic ML research & CI only. Real-data processing blocked (D-17..D-21).",
+    "known_limitations": "Generated distributions do not reflect empirical real-world NGO spending.",
+    "files": [
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\features\\small\\category_vocab.json",
+        "sha256": "762b8f60abbebfde10d293e203194c2147430ac61ed83ce073116ed59e152ff0",
+        "size_bytes": 177
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\features\\small\\features.json",
+        "sha256": "a6dfee2bee70e4ec711ef36d1667575921c71e3536f8f261329267d052efe465",
+        "size_bytes": 3056336
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\features\\small\\splits\\expenditures_test.json",
+        "sha256": "96a899094e7a8364a2cfdd709a8a948f767912d30b70e5fabc514f6f71fedb50",
+        "size_bytes": 444684
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\features\\small\\splits\\expenditures_train.json",
+        "sha256": "482292032d981353f150d4f24c1ada7f4fdf71b35d7ad0d33134680d0348cccb",
+        "size_bytes": 1799293
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\features\\small\\splits\\expenditures_val.json",
+        "sha256": "3901c4557cd081fccd5e6f48a2592b17b63f40f3f8285de76daa551a2de78e7a",
+        "size_bytes": 428865
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\features\\small\\splits\\split_manifest.json",
+        "sha256": "2a31318f130e38fd4b614885cf0ccaf57e4d580454ac082fed4885d533fe8d2a",
+        "size_bytes": 555
+      }
+    ]
+  },
+  "public_corpus": {
+    "dataset": "public_corpus",
+    "profile": "small",
+    "dataset_version": "15.1.0",
+    "seed": 42,
+    "source_classification": "SYNTHETIC_ONLY",
+    "generated_at": "2026-11-27T12:09:31.332856+00:00",
+    "is_synthetic": true,
+    "data_use_restrictions": "Synthetic ML research & CI only. Real-data processing blocked (D-17..D-21).",
+    "known_limitations": "Generated distributions do not reflect empirical real-world NGO spending.",
+    "files": [
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\processed\\public_corpus\\corpus.json",
+        "sha256": "bbd2ae7b7d854cb3c21500ba5dab98bf2dc2e046b9916ceb5e5688844d4995dd",
+        "size_bytes": 16319
+      }
+    ]
+  },
+  "golden": {
+    "dataset": "golden",
+    "profile": "small",
+    "dataset_version": "15.1.0",
+    "seed": 42,
+    "source_classification": "SYNTHETIC_ONLY",
+    "generated_at": "2026-11-27T12:09:31.333921+00:00",
+    "is_synthetic": true,
+    "data_use_restrictions": "Synthetic ML research & CI only. Real-data processing blocked (D-17..D-21).",
+    "known_limitations": "Generated distributions do not reflect empirical real-world NGO spending.",
+    "files": [
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\golden\\golden_fixture.json",
+        "sha256": "2004598d2b6f09af2be50b85a357a4267deab5016b1d8d7f278d2960af20afc1",
+        "size_bytes": 13514
+      }
+    ]
+  },
+  "evaluation": {
+    "dataset": "evaluation",
+    "profile": "small",
+    "dataset_version": "15.1.0",
+    "seed": 42,
+    "source_classification": "SYNTHETIC_ONLY",
+    "generated_at": "2026-11-27T12:09:31.341640+00:00",
+    "is_synthetic": true,
+    "data_use_restrictions": "Synthetic ML research & CI only. Real-data processing blocked (D-17..D-21).",
+    "known_limitations": "Generated distributions do not reflect empirical real-world NGO spending.",
+    "files": [
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\evaluation\\anomaly_lab\\anomaly_research_metadata.json",
+        "sha256": "911ef85183ff7c08e77f5c199e5bcae1a96cf7c0facc3945479bcab2cb0ae490",
+        "size_bytes": 756
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\evaluation\\anomaly_lab\\anomaly_research_test.json",
+        "sha256": "632613173e8a226ed4a8345320737d5b2ce0471cda5f74ae6981cb3b8acaa2b8",
+        "size_bytes": 431091
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\evaluation\\anomaly_lab\\anomaly_research_train.json",
+        "sha256": "8caaf471cd53219bfb024d7b960e233f49592ed2024d37aa74b95bde3a5b5b94",
+        "size_bytes": 2416988
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\evaluation\\anomaly_lab\\anomaly_research_val.json",
+        "sha256": "27ef842c47d090ec9f7598ff5e05d396be397292c4e2e164d3d45632bd427bf7",
+        "size_bytes": 486062
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\evaluation\\askjanvishwas_qa.json",
+        "sha256": "9d53ad664d25e5ca14c939bbaf1f9547cf71f589a11f073baf9f655afb1e96cd",
+        "size_bytes": 137413
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\evaluation\\explain_my_alert_cases.json",
+        "sha256": "c5fddc407c738c16bf29a6a04478602bd20671aa0fca36340509d8dc1d4acd48",
+        "size_bytes": 30279
+      },
+      {
+        "path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\evaluation\\proofextract_cases.json",
+        "sha256": "43b5d8aa920e7f468ecffe9c510543d518375c2c71372e9a3cc79a98d988b3c4",
+        "size_bytes": 639
+      }
+    ]
+  }
+}

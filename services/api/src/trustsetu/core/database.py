@@ -55,15 +55,28 @@ async def get_db() -> AsyncIterator[AsyncSession]:
 async def set_rls_context(session: AsyncSession, user_id: str, org_id: str | None = None) -> None:
     """
     Set transaction-local variables used by PostgreSQL RLS policies.
-    Called after authentication, before any data access.
-    This avoids relying on a privileged session that bypasses RLS.
+    Uses set_config(..., is_local=true) because PostgreSQL SET LOCAL does not support bind parameters.
     """
     await session.execute(
-        text("SET LOCAL app.current_user_id = :uid"),
+        text("SELECT set_config('app.current_user_id', :uid, true)"),
         {"uid": user_id},
     )
     if org_id:
         await session.execute(
-            text("SET LOCAL app.current_org_id = :oid"),
+            text("SELECT set_config('app.current_org_id', :oid, true)"),
             {"oid": org_id},
         )
+
+
+async def set_integration_admin_rls_context(session: AsyncSession, user_id: str) -> None:
+    """
+    Set transaction-local RLS context for restricted Platform Admin integration metadata.
+    Never sets app.current_org_id, keeping tenant financial tables strictly inaccessible.
+    """
+    await session.execute(
+        text("SELECT set_config('app.current_user_id', :uid, true)"),
+        {"uid": user_id},
+    )
+    await session.execute(
+        text("SELECT set_config('app.integration_admin_mode', 'true', true)"),
+    )

@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Projects\TrustSetu360\services\api
+configfile: pyproject.toml
+plugins: anyio-4.16.0, Faker-40.63.0, asyncio-1.5.0, cov-7.1.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 166 items
+
+services\api\tests\unit\test_ai_governance.py .......                    [  4%]
+services\api\tests\unit\test_app.py ....                                 [  6%]
+services\api\tests\unit\test_calculations.py ....                        [  9%]
+services\api\tests\unit\test_csv_import.py .....                         [ 12%]
+services\api\tests\unit\test_disclosure_policy_and_state.py ............ [ 19%]
+.......................                                                  [ 33%]
+services\api\tests\unit\test_errors.py ......                            [ 36%]
+services\api\tests\unit\test_file_validation.py .................        [ 46%]
+services\api\tests\unit\test_fingerprints.py ...                         [ 48%]
+services\api\tests\unit\test_granttrace_engine.py .......                [ 53%]
+services\api\tests\unit\test_janvishwas_portal_unit.py ...........       [ 59%]
+services\api\tests\unit\test_models.py ..                                [ 60%]
+services\api\tests\unit\test_phase16_integrations_unit.py .......        [ 65%]
+services\api\tests\unit\test_proofextract_worker_adapter.py ..           [ 66%]
+services\api\tests\unit\test_public_sync_staging.py .                    [ 66%]
+services\api\tests\unit\test_review_state_machine.py ................... [ 78%]
+...............................                                          [ 96%]
+services\api\tests\unit\test_security.py .....                           [100%]
+
+======================= 166 passed in 114.91s (0:01:54) =======================

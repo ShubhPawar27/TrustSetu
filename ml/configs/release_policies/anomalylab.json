@@ -1,0 +1,20 @@
+{
+  "capability": "anomalylab",
+  "policy_version": "15.6.0",
+  "required_decisions": ["D-17", "D-21"],
+  "require_synthetic_only_in_dev": true,
+  "technical_gates": {
+    "min_pr_auc": 0.70,
+    "min_recall_at_k": 0.65,
+    "max_false_positive_rate": 0.05,
+    "require_reproducibility": true,
+    "max_latency_p95_ms": 250.0,
+    "require_checksum_verification": true
+  },
+  "governance_gates": {
+    "production_allowed_without_decisions": false,
+    "require_model_card": true,
+    "require_deterministic_fallback": true,
+    "offline_research_only": true
+  }
+}

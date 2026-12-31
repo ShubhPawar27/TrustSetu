@@ -1,6 +1,6 @@
 # MODEL.md — Model and Baseline Specifications
 
-**Project:** TrustSetu360 × JANVISHWAS · **Version:** 1.0 · **Status:** Proposed, no models trained or benchmarked
+**Project:** TrustSetu360 × JANVISHWAS · **Version:** 1.3 · **Status:** Phase 15.2 ProofExtract, Phase 15.3 ExplainMyAlert, Phase 15.4 AskJANVISHWAS (`D-19`/`D-20` gated), and Phase 15.5 AnomalyLab offline synthetic research (`exp_15_5_001`, `D-17`/`D-21` gated; Prod NO-GO) verified on synthetic fixtures
 
 ## 1. Decision summary
 
@@ -173,3 +173,19 @@ Each deployed/experimental artifact must record `model_or_engine_id`, version, i
 ## 9. Unresolved decisions
 
 OCR provider/license and language support; document annotation ownership; real dataset availability and consent; optional LLM provider and data-retention terms; acceptable response time/cost; gold test-set and quality threshold; P2 subgroup/label adequacy; public-vs-private Q&A scope; model artifact format and sign-off. No model selection beyond the baselines is final until these decisions are approved.
+
+---
+
+## 10. Phase 15.1 Status (2026-11-27)
+
+- **No models trained or deployed.**
+- **Metric Suites Implemented & Tested (`ml/src/ml/evaluation/`):** `proofextract_metrics.py`, `explanation_metrics.py`, `retrieval_metrics.py`, `anomaly_metrics.py`, and `mlops_metrics.py` (`79/79` unit/pipeline tests passing).
+- **Synthetic Evaluation Suites Ready:** `ml/datasets/golden/golden_fixture.json`, `ml/datasets/evaluation/explain_my_alert_cases.json` (`27` cases), `askjanvishwas_qa.json` (`200` cases), `proofextract_cases.json` (`4` cases + `100` annotated PDFs), and `anomaly_lab/` (`3,646` org-grouped records).
+
+---
+
+## 11. Phase 15.4 Evaluation & Embedding Models — AskJANVISHWAS (2026-11-29)
+
+- **CPU ONNX Retrieval Models Verified (`ml/artifacts/askjanvishwas/model_manifest.json`):** `BAAI/bge-small-en-v1.5` (384d, MIT, unit-normalized, English MRR `1.0000`, query p50 `15.28 ms`) and `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384d, Apache-2.0, L2 normalized in `ONNXEmbeddingEngine`, English MRR `1.0000`, Multilingual HI/MR MRR `0.5000`, query p50 `16.22 ms`).
+- **Benchmark Results (`ml/datasets/evaluation/askjanvishwas_v2.json`, `360` cases):** Hybrid RRF + deterministic grounded engine achieved Status accuracy `1.0`, Intent accuracy `1.0`, Recall@5 `1.0`, MRR `0.9763`, Answerability F1 `1.0`, Retraction accuracy `1.0` (`p50=19.61 ms`, `p95=37.75 ms`).
+- **Live LLM Status:** `Experiment E` (`live LLM RAG`) remains `BLOCKED / NOT_RUN` (`D-19`/`D-20` pending; `DisabledProvider` default). `Experiment F` verified `5/5` grounding/anti-hallucination/race-guard checks. `AnomalyLab` (`§6.4`) remains unstarted (Phase 15.5).

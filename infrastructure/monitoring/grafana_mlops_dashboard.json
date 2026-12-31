@@ -1,0 +1,59 @@
+{
+  "title": "TrustSetu360 x JANVISHWAS - MLOps Observability",
+  "uid": "trustsetu360-mlops-v1",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["trustsetu360", "mlops", "janvishwas"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "AI Requests by Capability & Status",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (capability, status) (rate(trustsetu_ai_requests_total[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Deterministic Fallback Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "sum by (capability, reason) (rate(trustsetu_ai_fallbacks_total[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Inference Latency p95 (ms)",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, capability) (rate(trustsetu_ai_inference_latency_ms_bucket[5m])))"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Feature & Score Drift (PSI)",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "trustsetu_ai_drift_psi"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Artifact Checksum Verification Failures",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(trustsetu_ai_checksum_failures_total)"
+        }
+      ]
+    }
+  ]
+}

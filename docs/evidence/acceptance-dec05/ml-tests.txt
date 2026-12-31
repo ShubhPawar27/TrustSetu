@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Projects\TrustSetu360\ml
+configfile: pyproject.toml
+plugins: anyio-4.16.0, Faker-40.63.0, cov-7.1.0
+collected 121 items
+
+tests\test_anomalylab_phase15_5.py .....                                 [  4%]
+tests\test_askjanvishwas.py .......                                      [  9%]
+tests\test_contracts.py ...........                                      [ 19%]
+tests\test_documents_and_validation.py .....                             [ 23%]
+tests\test_eval_datasets_and_mlops.py .....                              [ 27%]
+tests\test_evaluation_metrics.py .............................           [ 51%]
+tests\test_explainmyalert.py ..........                                  [ 59%]
+tests\test_features_and_splitting.py .....                               [ 63%]
+tests\test_generators.py ................                                [ 76%]
+tests\test_governance_configuration.py ..                                [ 78%]
+tests\test_mlops_phase15_6.py .......                                    [ 84%]
+tests\test_mlops_phase15_7_concurrency.py ..                             [ 85%]
+tests\test_preprocessing.py ........                                     [ 92%]
+tests\test_proofextract_pipeline.py .........                            [100%]
+
+======================= 121 passed in 671.15s (0:11:11) =======================

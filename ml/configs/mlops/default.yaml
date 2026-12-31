@@ -1,0 +1,64 @@
+# TrustSetu360 x JANVISHWAS — Phase 15.6 MLOps Default Configuration
+mlops_version: "15.6.0"
+environment: "development"
+allow_real_ngo_data: false
+auto_retrain_enabled: false
+auto_promote_enabled: false
+
+governance:
+  pending_decisions:
+    - "D-17"
+    - "D-18"
+    - "D-19"
+    - "D-20"
+    - "D-21"
+    - "D-22"
+  production_rollout_enabled: false
+  require_human_signoff_for_promotion: true
+
+storage:
+  backend: "local_private"
+  local_root: "ml/artifact_store"
+  minio_bucket: "ml-artifacts-private"
+  minio_prefix: "models"
+  allowed_extensions:
+    - ".onnx"
+    - ".json"
+    - ".parquet"
+    - ".csv"
+    - ".txt"
+    - ".md"
+    - ".joblib"
+  forbidden_extensions:
+    - ".pkl"
+    - ".pickle"
+    - ".pt"
+    - ".pth"
+    - ".bin"
+    - ".ckpt"
+
+registry:
+  root_dir: "ml/registry"
+  experiments_dir: "ml/experiments"
+  monitoring_dir: "ml/monitoring"
+  backups_dir: "ml/backups"
+
+serving:
+  ai_provider: "disabled"
+  max_payload_bytes: 1048576
+  inference_timeout_ms: 2000
+  circuit_breaker_failure_threshold: 5
+  circuit_breaker_cooldown_seconds: 60
+
+monitoring:
+  psi_warning_threshold: 0.15
+  psi_critical_threshold: 0.25
+  ks_pvalue_threshold: 0.01
+  fallback_rate_warning: 0.15
+  latency_p95_warning_ms: 500.0
+
+retention:
+  experiment_runs_days: 365
+  monitoring_alerts_days: 90
+  transient_predictions_days: 30
+  preserve_active_and_audit: true

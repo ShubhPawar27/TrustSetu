@@ -404,3 +404,9 @@ flowchart LR
 ## 6. First recommended task
 
 **Task 0.1 — Read-only audit of actual Git repository and all source-of-truth documents.** Inspect code, dependencies, Git status, tests, migrations and existing UI. Confirm whether approved `ARCHITECTURE.md` exists, compare it to the explicitly proposed architecture in this package, map already implemented P0 modules and report unresolved decisions. **Do not write application code or train models during this audit.**
+
+---
+
+## 7. Phase 16 Delivery Alignment (2026-12-02)
+
+- Implemented official government API discovery & classification, fail-closed `integrations` subsystem (`0015`–`0017`), SSRF/DNS-rebinding & secret-ref enforcement, bounded HTTP + circuit breaker, synthetic contract testing (`synthetic_gov_sandbox` non-prod only), read-only financial comparison, signed webhooks, `local_capture` notification outbox, Admin Integration Ops (`/admin/integrations`), and NGO/Reviewer source verification UI while holding `D-16` and `D-17`–`D-22` strictly Pending (`Phase 17` pre-deployment hardening prepared).

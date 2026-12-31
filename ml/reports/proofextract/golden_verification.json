@@ -1,0 +1,62 @@
+{
+  "native_pdf": {
+    "status": "suggested",
+    "committed": false,
+    "duration_ms": 15119.5,
+    "extracted": {
+      "invoice_number": "SYN-INV-2026-001",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Example Water Equipment Supplier",
+      "currency": "INR",
+      "total_amount": "45000.00"
+    },
+    "exact_matches": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "vendor_name": true,
+      "currency": true,
+      "total_amount": true
+    },
+    "core_financial_ok": true
+  },
+  "scanned_pdf": {
+    "status": "suggested",
+    "committed": false,
+    "duration_ms": 33054.23,
+    "extracted": {
+      "invoice_number": "SYN-INV-2026-001",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "ExampleWaterEquipmentSupplier",
+      "currency": "INR",
+      "total_amount": "45000.00"
+    },
+    "exact_matches": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "vendor_name": false,
+      "currency": true,
+      "total_amount": true
+    },
+    "core_financial_ok": true
+  },
+  "scanned_png": {
+    "status": "suggested",
+    "committed": false,
+    "duration_ms": 11410.08,
+    "extracted": {
+      "invoice_number": "SYN-INV-2026-001",
+      "invoice_date": "2026-11-20",
+      "vendor_name": "Example Water Equipment Supplier",
+      "currency": "INR",
+      "total_amount": "45000.00"
+    },
+    "exact_matches": {
+      "invoice_number": true,
+      "invoice_date": true,
+      "vendor_name": true,
+      "currency": true,
+      "total_amount": true
+    },
+    "core_financial_ok": true
+  }
+}

@@ -1,0 +1,103 @@
+# TrustSetu360 x JANVISHWAS — India-Region Staging Blueprint (Step 10)
+# Gated on Decision D-22 (hosting, TLS, KMS, WAF) before live deployment.
+# Security defaults: non-root app posture, private networks, ClamAV required,
+# AI_PROVIDER=disabled, auto_retrain=false, auto_promote=false.
+
+name: trustsetu360-staging
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-trustsetu_staging}
+      POSTGRES_USER: ${POSTGRES_USER:-trustsetu}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.staging}
+    volumes:
+      - staging_pgdata:/var/lib/postgresql/data
+    networks:
+      - internal_data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trustsetu} -d ${POSTGRES_DB:-trustsetu_staging}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  clamav:
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    mem_limit: 1600m
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - staging_clamav_db:/var/lib/clamav
+    networks:
+      - internal_data
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  api:
+    build:
+      context: ../../services/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 1024m
+    env_file:
+      - path: .env.staging
+        required: false
+    environment:
+      APP_ENV: production
+      MALWARE_SCAN_POLICY: clamav_required
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: "3310"
+      AI_PROVIDER: disabled
+      PROOFEXTRACT_ENABLED: "false"
+      EXPLAINMYALERT_LLM_ENABLED: "false"
+      ASKJANVISHWAS_LLM_ENABLED: "false"
+      EXTERNAL_INTEGRATIONS_ENABLED: "false"
+      SYNTHETIC_INTEGRATIONS_ENABLED: "false"
+      NOTIFICATION_SMS_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      clamav:
+        condition: service_healthy
+    networks:
+      - edge
+      - internal_data
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,noexec,nosuid
+
+  web:
+    build:
+      context: ../../apps/web
+      dockerfile: Dockerfile
+      target: prod
+    restart: unless-stopped
+    mem_limit: 256m
+    depends_on:
+      - api
+    networks:
+      - edge
+    ports:
+      - "127.0.0.1:8080:80"
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  edge:
+    driver: bridge
+  internal_data:
+    driver: bridge
+    internal: true
+
+volumes:
+  staging_pgdata:
+  staging_clamav_db:

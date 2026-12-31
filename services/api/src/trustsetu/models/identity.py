@@ -10,12 +10,11 @@ Design rules:
 """
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
-    CHAR,
-    Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     ForeignKey,
     String,
@@ -23,7 +22,7 @@ from sqlalchemy import (
     UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column
 
 from trustsetu.core.database import Base
 
@@ -41,6 +40,16 @@ class User(Base):
         default="active",
         server_default="active",
     )
+    # Phase 2: brute-force protection
+    failed_login_attempts: Mapped[int] = mapped_column(
+        nullable=False, default=0, server_default="0"
+    )
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Phase 2: password reset
+    password_reset_token: Mapped[str | None] = mapped_column(Text, nullable=True, unique=True)
+    password_reset_expires: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
@@ -82,6 +91,18 @@ class Organization(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     organization_type: Mapped[str] = mapped_column(String(100), nullable=False)
     registration_reference: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    darpan_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    registration_number: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    registration_type: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    registration_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    fcra_status: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    fcra_registration_number: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    address_line: Mapped[str | None] = mapped_column(Text, nullable=True)
+    pincode: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    environment_scope: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="real_world", server_default="real_world"
+    )
+    last_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     state: Mapped[str] = mapped_column(String(100), nullable=False)
     district: Mapped[str] = mapped_column(String(100), nullable=False)
     sector: Mapped[str] = mapped_column(String(100), nullable=False)
@@ -100,6 +121,14 @@ class Organization(Base):
         CheckConstraint("profile_status IN ('draft', 'submitted')", name="org_profile_status_check"),
         CheckConstraint("length(trim(name)) > 0", name="org_name_nonblank"),
         CheckConstraint("length(trim(state)) > 0", name="org_state_nonblank"),
+        CheckConstraint(
+            "environment_scope IN ('real_world', 'synthetic_demo')",
+            name="org_environment_scope_check",
+        ),
+        CheckConstraint(
+            "fcra_status IS NULL OR fcra_status IN ('active', 'expired', 'prior_permission', 'cancelled', 'not_applicable', 'verification_pending')",
+            name="org_fcra_status_check",
+        ),
     )
 
 
@@ -117,6 +146,15 @@ class OrganizationMembership(Base):
     assigned_by: Mapped[uuid.UUID | None] = mapped_column(
         PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=True
     )
+    # Phase 2: invitation flow
+    invited_by: Mapped[uuid.UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=True
+    )
+    invitation_token: Mapped[str | None] = mapped_column(Text, nullable=True, unique=True)
+    invitation_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    invitation_status: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="active", server_default="active"
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
@@ -124,6 +162,10 @@ class OrganizationMembership(Base):
         CheckConstraint(
             "role IN ('NGO_ADMIN', 'NGO_FINANCE')",
             name="org_membership_role_check",
+        ),
+        CheckConstraint(
+            "invitation_status IN ('pending', 'active', 'expired', 'revoked')",
+            name="org_membership_invitation_status_check",
         ),
     )
 

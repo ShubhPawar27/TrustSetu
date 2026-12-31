@@ -71,7 +71,7 @@ async def run_live_verification():
         print(f"[PASS] 5. POST /api/v1/auth/login (bad password) -> 401 Unauthorized ({err['code']})")
 
         # 6. Logout lifecycle
-        res = await client.post("/api/v1/auth/logout")
+        res = await client.post("/api/v1/auth/logout", headers={"X-CSRF-Token": csrf_token})
         assert res.status_code == 204
         client.cookies.clear()
         print("[PASS] 6. POST /api/v1/auth/logout -> 204 No Content")

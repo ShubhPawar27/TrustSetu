@@ -1,0 +1,336 @@
+
+> trustsetu-web@0.1.0 test
+> vitest --run --maxWorkers=2 --minWorkers=1
+
+
+ RUN  v2.1.9 D:/Projects/TrustSetu360/apps/web
+
+stderr | src/test/phase11.test.tsx > Phase 11 Reviewer Cases & Clarification UI > renders ReviewerDashboard workload KPIs, scopes, and disclaimer
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/test/phase11.test.tsx > Phase 11 Reviewer Cases & Clarification UI > renders NGO Clarification inbox & detail without reviewer controls and submits response
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+stderr | src/test/phase11.test.tsx > Phase 11 Reviewer Cases & Clarification UI > supports opening review case from FindingDetailPage and assigning reviewer in AdminDashboard
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+ ✓ src/test/phase11.test.tsx (4 tests) 9121ms
+   ✓ Phase 11 Reviewer Cases & Clarification UI > renders ReviewerDashboard workload KPIs, scopes, and disclaimer 1456ms
+   ✓ Phase 11 Reviewer Cases & Clarification UI > renders CaseQueue and CaseDetailPage and submits Resolve decision cleanly 4967ms
+   ✓ Phase 11 Reviewer Cases & Clarification UI > renders NGO Clarification inbox & detail without reviewer controls and submits response 2292ms
+   ✓ Phase 11 Reviewer Cases & Clarification UI > supports opening review case from FindingDetailPage and assigning reviewer in AdminDashboard 401ms
+ ✓ src/test/phase12.test.tsx (5 tests) 602ms
+stderr | src/test/phase9.test.tsx > Phase 9 CSV Import 5-Step UI & Expenditure Source Provenance > ImportsPage runs full 5-step upload -> preview -> validate -> confirm -> commit flow
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+stderr | src/test/phase9.test.tsx > Phase 9 CSV Import 5-Step UI & Expenditure Source Provenance > ExpenditureDetailPage displays preserved CSV source provenance across corrections
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+ ✓ src/test/phase9.test.tsx (3 tests) 1811ms
+   ✓ Phase 9 CSV Import 5-Step UI & Expenditure Source Provenance > ImportsPage runs full 5-step upload -> preview -> validate -> confirm -> commit flow 1033ms
+   ✓ Phase 9 CSV Import 5-Step UI & Expenditure Source Provenance > ImportsPage blocks commit when validation reports row errors and hides write UI for reviewer 594ms
+stderr | src/test/phase9.test.tsx
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+stderr | VirtualConsole.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\virtual-console.js:29:45)
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+stderr | src/test/phase13.test.tsx > Phase 13 JANVISHWAS Public Portal UI & Accessibility > PUB-01 JanvishwasHomePage renders live facets, skip link, source explanations, and forwards search
+Error: Not implemented: window.scrollTo
+    at module.exports (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\browser\Window.js:960:7
+    at D:\Projects\TrustSetu360\apps\web\src\app\shells\PublicShell.tsx:11:12
+    at commitHookEffectListMount (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:23189:26)
+    at commitPassiveMountOnFiber (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24970:11)
+    at commitPassiveMountEffects_complete (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24930:9)
+    at commitPassiveMountEffects_begin (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24917:7)
+    at commitPassiveMountEffects (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24905:3)
+    at flushPassiveEffectsImpl (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:27078:3)
+    at flushPassiveEffects (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:27023:14) undefined
+
+stderr | src/test/phase13.test.tsx > Phase 13 JANVISHWAS Public Portal UI & Accessibility > PUB-01 JanvishwasHomePage renders live facets, skip link, source explanations, and forwards search
+Error: Not implemented: window.scrollTo
+    at module.exports (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\browser\Window.js:960:7
+    at D:\Projects\TrustSetu360\apps\web\src\app\shells\PublicShell.tsx:11:12
+    at commitHookEffectListMount (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:23189:26)
+    at commitPassiveMountOnFiber (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24970:11)
+    at commitPassiveMountEffects_complete (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24930:9)
+    at commitPassiveMountEffects_begin (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24917:7)
+    at commitPassiveMountEffects (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24905:3)
+    at flushPassiveEffectsImpl (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:27078:3)
+    at flushPassiveEffects (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:27023:14) undefined
+
+stderr | src/test/phase13.test.tsx > Phase 13 JANVISHWAS Public Portal UI & Accessibility > distinguishes an unavailable public directory from a confirmed empty publication list
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+stderr | src/test/phase13.test.tsx > Phase 13 JANVISHWAS Public Portal UI & Accessibility > distinguishes an unavailable public directory from a confirmed empty publication list
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+stderr | src/test/phase13.test.tsx > Phase 13 JANVISHWAS Public Portal UI & Accessibility > PUB-03..07 NgoTransparencyProfilePage renders Golden INR amounts, accessible chart table, missing vs 0, and FCRA neutrality
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+stderr | src/test/phase13.test.tsx > Phase 13 JANVISHWAS Public Portal UI & Accessibility > AT-15 & AT-14 Missing fields show Not available (never 0) and unpublished/retracted 404 renders safe message
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+ ✓ src/test/phase13.test.tsx (5 tests) 8451ms
+   ✓ Phase 13 JANVISHWAS Public Portal UI & Accessibility > PUB-01 JanvishwasHomePage renders live facets, skip link, source explanations, and forwards search 4601ms
+   ✓ Phase 13 JANVISHWAS Public Portal UI & Accessibility > distinguishes an unavailable public directory from a confirmed empty publication list 843ms
+   ✓ Phase 13 JANVISHWAS Public Portal UI & Accessibility > PUB-02 NgoDirectoryPage filters by state/district/sector, handles 429 rate limit and empty states 862ms
+   ✓ Phase 13 JANVISHWAS Public Portal UI & Accessibility > PUB-03..07 NgoTransparencyProfilePage renders Golden INR amounts, accessible chart table, missing vs 0, and FCRA neutrality 1707ms
+   ✓ Phase 13 JANVISHWAS Public Portal UI & Accessibility > AT-15 & AT-14 Missing fields show Not available (never 0) and unpublished/retracted 404 renders safe message 425ms
+ ✓ src/test/phase10.test.tsx (3 tests) 783ms
+   ✓ Phase 10 GrantTrace Deterministic Reconciliation UI > renders ReconciliationPage with golden financials, stale badge, and findings list for NGO Finance 417ms
+stderr | VirtualConsole.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\virtual-console.js:29:45)
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+stderr | src/test/phase8.test.tsx > Phase 8 Expenditure Ledger, Historical Corrections & Dashboard UI > NgoDashboard renders golden recognized expenditure and remaining balances from database summary
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+ ✓ src/test/phase8.test.tsx (3 tests) 1567ms
+   ✓ Phase 8 Expenditure Ledger, Historical Corrections & Dashboard UI > ExpendituresPage renders recognized vs excluded tiles and hides write controls on reviewer route 896ms
+   ✓ Phase 8 Expenditure Ledger, Historical Corrections & Dashboard UI > ExpenditureDetailPage blocks in-place edits on posted entry and supports correction confirmation flow 466ms
+stderr | src/__tests__/Phase16Integrations.test.tsx > Phase 16 External Integrations UI > renders AdminIntegrationsPage with D-16 fail-closed governance posture and provider catalog
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+ ✓ src/__tests__/Phase16Integrations.test.tsx (3 tests) 276ms
+ ✓ src/test/phase15_7.test.tsx (3 tests) 700ms
+   ✓ Phase 15.7 Full-Stack AI Operations & Integrated Controls > renders AiOperationsPage with NO-GO posture and executes SHA-256 verification and rollback modal 562ms
+ ✓ src/test/phase7.test.tsx (5 tests) 2526ms
+   ✓ Phase 7 Document, Evidence, and Provenance UI > DocumentViewerModal fetches authorized blob and revokes object URL on unmount 2127ms
+stderr | VirtualConsole.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\virtual-console.js:29:45)
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+Error: AggregateError
+    at Object.dispatchError (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\xhr-utils.js:63:19)
+    at Request.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\xhr\XMLHttpRequest-impl.js:655:18)
+    at Request.emit (node:events:536:35)
+    at ClientRequest.<anonymous> (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\living\helpers\http-request.js:127:14)
+    at ClientRequest.emit (node:events:524:28)
+    at emitErrorEvent (node:_http_client:104:11)
+    at Socket.socketErrorListener (node:_http_client:518:5)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3) undefined
+
+ ✓ src/test/phase15_4.test.tsx (3 tests) 285ms
+ ✓ src/test/phase17.test.tsx (3 tests) 395ms
+   ✓ Phase 17 Real-World UI, Org Resolution & Universal Ingestion > UniversalIngestionPanel renders multi-format options and triggers dry-run preview & commit 329ms
+ ✓ src/test/phase15_2.test.tsx (2 tests) 442ms
+   ✓ Phase 15.2 ProofExtractPanel UI > runs extraction, allows editing/confirming suggestions, and creates an unposted expenditure draft 396ms
+ ✓ src/test/phase15_3.test.tsx (2 tests) 132ms
+stderr | src/test/components.test.tsx > Phase 4 & Phase 6 Shared UI Components > FinancialChart provides accessible equivalent data table toggle
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+ ✓ src/test/components.test.tsx (9 tests) 383ms
+ ✓ src/test/lib.test.ts (8 tests) 8ms
+stderr | src/test/branding.test.tsx > TrustSetu Official Branding & Logo Integration > PublicShell header and footer render TrustSetu branding without TrustSetu360
+Error: Not implemented: window.scrollTo
+    at module.exports (D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at D:\Projects\TrustSetu360\apps\web\node_modules\jsdom\lib\jsdom\browser\Window.js:960:7
+    at D:\Projects\TrustSetu360\apps\web\src\app\shells\PublicShell.tsx:11:12
+    at commitHookEffectListMount (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:23189:26)
+    at commitPassiveMountOnFiber (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24970:11)
+    at commitPassiveMountEffects_complete (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24930:9)
+    at commitPassiveMountEffects_begin (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24917:7)
+    at commitPassiveMountEffects (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:24905:3)
+    at flushPassiveEffectsImpl (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:27078:3)
+    at flushPassiveEffects (D:\Projects\TrustSetu360\apps\web\node_modules\react-dom\cjs\react-dom.development.js:27023:14) undefined
+
+ ✓ src/test/branding.test.tsx (4 tests) 204ms
+stderr | src/test/workspace-redesign.test.tsx > distinguishes an unknown expenditure from a reported zero in the chart table
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+ ✓ src/test/workspace-redesign.test.tsx (3 tests) 1482ms
+   ✓ creates a session record and links it to the activity history 1009ms
+   ✓ synchronizes both navigation theme controls 364ms
+
+ Test Files  17 passed (17)
+      Tests  68 passed (68)
+   Start at  19:46:14
+   Duration  371.23s (transform 38.60s, setup 80.22s, collect 61.13s, tests 29.17s, environment 137.27s, prepare 2.53s)
+

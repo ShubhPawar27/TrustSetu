@@ -63,3 +63,4 @@ They are supplementary references, **not alternative authorities** if they confl
 - The original `PRD.md` and project-kit `feature.md` are copied without editing; the feature kit may include broader ideas that are out of P0 scope.
 - No real NGO data, model-training results, model scores, production security audit or deployment evidence is claimed.
 - Resolve decisions in `DECISIONS.md`, inspect actual Git repository and run tests before implementation/release.
+- For Phase 16 External Government & Third-Party Integration documentation (`GOVERNMENT_API_DISCOVERY_REPORT.md`, `INTEGRATION_ARCHITECTURE.md`, `PHASE_16_COMPLETION_REPORT.md`, `PHASE_17_READINESS.md`, etc.), see the root documentation table in [`../README.md`](../README.md).

@@ -1,6 +1,5 @@
 """Unit test suite for core security primitives."""
 
-import pytest
 from trustsetu.core.security import (
     create_csrf_token,
     create_session_token,

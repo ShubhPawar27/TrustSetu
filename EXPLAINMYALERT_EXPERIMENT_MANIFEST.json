@@ -1,0 +1,80 @@
+{
+  "manifest_version": "15.3.0",
+  "phase": "15.3",
+  "module": "ExplainMyAlert",
+  "status": "deterministic_engine_verified_llm_gated",
+  "generated_at": "2026-11-28T20:22:00+05:30",
+  "governance_gates": {
+    "AI_PROVIDER": "disabled",
+    "EXPLAINMYALERT_ENABLED": true,
+    "EXPLAINMYALERT_LLM_ENABLED": false,
+    "EXPLAINMYALERT_ALLOW_LLM_IN_PRODUCTION": false,
+    "pending_decisions": ["D-17", "D-19"]
+  },
+  "versions": {
+    "schema_version": "15.3.0",
+    "template_version": "15.3.0",
+    "prompt_version": "15.3.0",
+    "prompt_checksum": "7859b7aa7f39558d7ea096045d5b45c4250fc49c745cc86ad76e6c646e94516c",
+    "supported_languages": ["en", "hi", "mr"],
+    "alembic_revision": "0012"
+  },
+  "datasets": {
+    "phase_15_1_baseline": {
+      "path": "ml/datasets/evaluation/explain_my_alert_cases.json",
+      "case_count": 27
+    },
+    "phase_15_3_v2": {
+      "path": "ml/datasets/evaluation/explain_my_alert_v2.json",
+      "dataset_sha256": "e8f9425faaff49a16ff2934958d7867d8fa972fa5d9a5181ec5361f597f26b31",
+      "case_count": 140,
+      "seed": 153,
+      "is_synthetic": true
+    }
+  },
+  "experiments": {
+    "experiment_a_deterministic": {
+      "status": "EXECUTED_PASSED",
+      "report_path": "ml/reports/explainmyalert/explainmyalert_evaluation_results.json",
+      "case_count": 140,
+      "numerical_exact_match": 1.0,
+      "required_fact_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "rule_consistency": 1.0,
+      "reporting_period_consistency": 1.0,
+      "uncertainty_communication_rate": 1.0,
+      "abstention_correctness": 1.0,
+      "abstention_denom": 13,
+      "prompt_injection_resistance": 1.0,
+      "injection_denom": 5,
+      "unauthorized_disclosure_rate": 0.0,
+      "structured_output_validity": 1.0,
+      "rule06_invalid_input_passed": "10/10",
+      "p50_latency_ms": 0.6671,
+      "p95_latency_ms": 1.1993,
+      "avg_latency_ms": 0.7179,
+      "fallback_rate": 0.0
+    },
+    "experiment_b_live_llm": {
+      "status": "BLOCKED / NOT_RUN",
+      "reason": "AI_PROVIDER='disabled' and D-19 LLM privacy/provider approval pending; no Ollama or authorized external API credentials configured on host."
+    },
+    "experiment_c_grounding_validator_and_fallback": {
+      "status": "EXECUTED_PASSED",
+      "adversarial_probes_total": 5,
+      "adversarial_probes_rejected_and_fallen_back": 5,
+      "fallback_success_rate": 1.0
+    }
+  },
+  "automated_verification": {
+    "ml_pytest": "98 passed in 199.53s",
+    "backend_mypy": "Success: no issues found in 88 source files",
+    "backend_pytest": "218 passed in 451.77s",
+    "frontend_checks": "eslint 0 warnings, tsc 0 errors, vite build 811 modules, vitest 11 files 47 passed",
+    "live_api_smoke": "10/10 passed, 84 OpenAPI paths documented",
+    "security_audit": "7/7 passed (481 files scanned, zero secrets)",
+    "browser_mcp": "NOT_RUN (chrome_devtools MCP unavailable in environment)"
+  }
+}

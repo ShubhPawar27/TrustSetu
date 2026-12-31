@@ -1,0 +1,17 @@
+{
+  "capability": "proofextract",
+  "policy_version": "15.6.0",
+  "required_decisions": ["D-17", "D-18"],
+  "require_synthetic_only_in_dev": true,
+  "technical_gates": {
+    "min_field_f1": 0.90,
+    "min_numeric_exact_match": 1.0,
+    "max_latency_p95_ms": 2000.0,
+    "require_checksum_verification": true
+  },
+  "governance_gates": {
+    "production_allowed_without_decisions": false,
+    "require_model_card": true,
+    "require_deterministic_fallback": true
+  }
+}

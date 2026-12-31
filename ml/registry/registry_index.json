@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "artifact_id": "dataset_bundle_small",
+      "version": "15.1.0",
+      "task": "phase_15_1_data_foundation",
+      "artifact_path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\manifests\\manifest_small.json",
+      "artifact_checksum": "e097dbdb7b80936362cf4bb0bc8fb8606fc91f6f10d2e97b25b971997fdd9373",
+      "preprocessing_version": "15.1.0",
+      "approver": "SYNTHETIC_DEV_ONLY",
+      "rollback_target": "none",
+      "registered_at": "2026-11-27T12:09:31.343830+00:00"
+    },
+    {
+      "artifact_id": "dataset_bundle_large",
+      "version": "15.1.0",
+      "task": "phase_15_1_data_foundation",
+      "artifact_path": "D:\\Projects\\TrustSetu360\\ml\\datasets\\manifests\\manifest_large.json",
+      "artifact_checksum": "5c63d4d7b6eef5c71346cd75cb0cedf0ecfb3e27bae4fba5ebced5f1ff30343d",
+      "preprocessing_version": "15.1.0",
+      "approver": "SYNTHETIC_DEV_ONLY",
+      "rollback_target": "none",
+      "registered_at": "2026-11-27T12:10:01.661130+00:00"
+    }
+  ]
+}

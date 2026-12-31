@@ -1,0 +1,44 @@
+{
+  "phase": "15.6",
+  "mlops_version": "15.6.0",
+  "generated_at": "2026-11-30T06:12:00Z",
+  "production_rollout_enabled": false,
+  "pending_decisions": ["D-17", "D-18", "D-19", "D-20", "D-21", "D-22"],
+  "auto_retrain_enabled": false,
+  "auto_promote_enabled": false,
+  "capabilities_verified": [
+    "proofextract",
+    "explainmyalert",
+    "askjanvishwas",
+    "anomalylab"
+  ],
+  "golden_e2e_summary": {
+    "golden_e2e_passed": true,
+    "production_promotion_denied_as_expected": true,
+    "champion_version": "15.5.0",
+    "challenger_version": "15.6.0",
+    "champion_pr_auc": 0.78,
+    "challenger_pr_auc": 0.81,
+    "rollback_verified": true,
+    "backup_restore_verified_files": 24
+  },
+  "performance_benchmarks": {
+    "dataset_registration_ms": 34.032,
+    "artifact_store_ms": 36.632,
+    "cold_model_load_ms": 19932.524,
+    "experiment_tracking_p50_ms": 5.468,
+    "experiment_tracking_p95_ms": 2247.161,
+    "warm_inference_p50_ms": 145.814,
+    "warm_inference_p95_ms": 231.494,
+    "registry_query_p50_ms": 1.164,
+    "registry_query_p95_ms": 1.434,
+    "peak_traced_memory_mb": 66.291
+  },
+  "regression_counts": {
+    "ml_tests_passed": 117,
+    "backend_tests_passed": 221,
+    "frontend_vitest_passed": 50,
+    "security_check_files_scanned": 614,
+    "mypy_mlops_errors": 0
+  }
+}

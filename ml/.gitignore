@@ -1,0 +1,49 @@
+# ml/.gitignore — TrustSetu360 ML directory
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Generated datasets (large; regenerate from pipeline)
+datasets/raw/
+datasets/interim/
+datasets/processed/
+datasets/proofextract_v2/
+datasets/golden/*.json
+datasets/golden/*.pdf
+datasets/golden/*.png
+datasets/golden/*.parquet
+datasets/golden/*.csv
+datasets/evaluation/*.json
+datasets/evaluation/*.parquet
+
+# Keep manifests and reports in version control
+!datasets/manifests/*.json
+!reports/*.md
+!reports/*.json
+!reports/proofextract/*.json
+!reports/askjanvishwas/*.json
+
+# Model artifacts
+artifacts/
+!artifacts/proofextract/model_manifest.json
+!artifacts/askjanvishwas/model_manifest.json
+registry/artifacts/
+
+# Notebooks checkpoints
+notebooks/.ipynb_checkpoints/
+notebooks/**/.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/

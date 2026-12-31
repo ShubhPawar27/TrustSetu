@@ -1,6 +1,6 @@
 # MLOPS.md — AI Deployment, Quality Monitoring and Rollback
 
-**Project:** TrustSetu360 × JANVISHWAS · **Version:** 1.0 · **Status:** Post-MVP operational design only; no model has been deployed
+**Project:** TrustSetu360 × JANVISHWAS · **Version:** 1.2 · **Status:** Phase 15.2 ProofExtract (`PROOFEXTRACT_EXPERIMENT_MANIFEST.json`) & Phase 15.3 ExplainMyAlert (`EXPLAINMYALERT_EXPERIMENT_MANIFEST.json`, `PROMPT_CHECKSUM=7859b7aa...`) recorded; ProofExtract & live LLM inference remain disabled/gated pending `D-17`–`D-19`
 
 ## 1. Operating principle
 
@@ -143,3 +143,41 @@ Before P1 release, verify: startup with AI disabled; startup with approved parse
 ## 13. Cost and capacity decisions awaiting approval
 
 Supported file/page sizes; predicted traffic; CPU allocation; OCR concurrency; provider choice and data jurisdiction; per-day/per-month token/spend cap; latency SLO; retention periods; allowed languages; drift escalation owner; training-data license and dataset rights; maintenance budget and rollback authority. Avoid selecting hard numeric thresholds without representative workload measurements.
+
+---
+
+## 14. Phase 15.1 Implementation Alignment (2026-11-27)
+
+- **Lightweight Manifest Registry & Tracker:** Implemented without MLflow/Airflow in `ml/src/ml/registry/manifest_registry.py` (`ml/registry/registry_index.json`), `ml/src/ml/experiments/tracker.py`, and `ml/src/ml/evaluation/mlops_metrics.py`.
+- **CI Security Scanning Approach:** Added `.github/workflows/security_scan.yml` (Ubuntu runner for `gitleaks`, `semgrep`, `pip-audit`, `npm audit`, and `trivy`) to cover scanners unavailable on local Windows host.
+
+---
+
+## 15. Phase 15.4 AskJANVISHWAS Model & Index Lifecycle Governance (2026-11-29)
+
+- **ONNX Artifact Integrity & Zero PyTorch Footprint:** `ml/requirements.txt` & `ml/requirements.lock` pin `fastembed==0.9.1` reusing CPU `onnxruntime==1.32.0`. Cached ONNX weights are tracked by SHA-256 in `ml/artifacts/askjanvishwas/model_manifest.json` (`verify_model_manifest_checksums()`) and vector index dumps verify SHA-256 (`LocalCosineVectorIndex.load`).
+- **Cache/Index Invalidation & Rollback:** `disclosures/publication_service.py` invalidates `AskJanvishwasIndexManager` synchronously on snapshot publish and retract; optional LLM RAG falls back to deterministic answers (`ASKJANVISHWAS_LLM_ENABLED=False` default) and production rollout is fail-closed (`503` when `ASKJANVISHWAS_ALLOW_IN_PRODUCTION=False`).
+
+---
+
+## 16. Phase 15.6 Complete MLOps Engineering Alignment (2026-11-30)
+
+- **Modular MLOps Package (`ml/src/ml/mlops/`):** Implements `ExperimentTrackerV2`, `DatasetRegistry`, `LocalPrivateArtifactStore` / `MinIOArtifactStore`, `ModelRegistry` (9-state lifecycle + append-only `lifecycle_events.jsonl`), `evaluation_gates.py` (`ml/configs/release_policies/*.json`), `PromotionManager`, `ControlledModelServer` (circuit breaker + deterministic fallback), `RollbackManager`, bounded-cardinality Prometheus `MlopsMetricsCollector`, `DriftDetector` (PSI/KS/JSD/Wasserstein), `AlertManager`, `RetrainingPipeline` (`auto_retrain_enabled=False`, `auto_promote_enabled=False`), `RetentionManager`, and `BackupRestoreManager`.
+- **Governance & CI/CD:** `.github/workflows/ai_mlops_ci.yml` runs ML/MLOps tests, `mlops_cli verify-registry`, and `scripts/security_check.py`. `D-17`–`D-22` remain Pending; production promotion is fail-closed (`PromotionDeniedError`).
+
+
+## Phase 15.7 configuration correction, verification pending
+
+## Phase 15.7 MLOps Concurrency, Hash Chaining & PostgreSQL Registry (2026-12-02)
+
+- **Dependency & Lockfile Repair:** Added `PyYAML>=6.0,<7.0`, `scipy>=1.13.0`, `filelock>=3.16.0`, `psycopg[binary]>=3.2.0`, and `prometheus-client==0.26.0` to `ml/requirements.txt` and `ml/requirements.lock`.
+- **Reentrant Cross-Process Locking & Hash Chaining (`ml/src/ml/mlops/io_utils.py`):** Replaced naive JSON writes with `atomic_write_text()`, cross-thread/cross-process `lock_for()` (`threading.RLock()` depth counter + `FileLock` preventing self-deadlocks across `RollbackManager` -> `ModelRegistry.transition_state`), and `prev_event_sha256` -> `event_sha256` chaining on `lifecycle_events.jsonl` (`verify_event_chain()`).
+- **PostgreSQL Transactional Model Registry (`0013_model_registry.py` & `ai_governance/registry_repo.py`):** Pessimistic `SELECT ... FOR UPDATE` rollbacks, pre-rollback SHA-256 verification, immutable trigger `ml_events_immutable`, and automatic `AskJanvishwasIndexManager.invalidate_all()` on `askjanvishwas*` rollback.
+- **Verification:** `ml/tests` **121/121 passed** (`test_mlops_phase15_7_concurrency.py` `2/2`, `test_mlops_phase15_6.py` `7/7`), `mypy ml/src/ml/mlops` **0 issues in 21 files**, live `MinIOArtifactStore` test `PASSED`. `D-17`–`D-22` remain Pending (`auto_retrain_enabled=false`, `auto_promote_enabled=false`, `Production AI: NO-GO`). See `../PHASE_15_7_COMPLETION_REPORT.md`.
+
+---
+
+## Phase 16 External Integration Operational Telemetry & Governance Boundary (2026-12-02)
+
+- **Separate Bounded Monitoring Channel:** External provider sync counts, average latencies, webhook verification counts, and notification outbox statuses expose cleanly via `/api/v1/admin/integrations/metrics` (`IntegrationTelemetry`) without polluting MLOps model-serving metrics or adding high-cardinality org labels.
+- **No Unapproved AI Coupling:** Phase 16 integration flows remain strictly deterministic (`Decimal` comparisons & schema contracts) and preserve `D-17`–`D-22` `NO-GO` posture.

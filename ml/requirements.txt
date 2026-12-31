@@ -1,0 +1,53 @@
+# ml/requirements.txt — TrustSetu360 ML/AI isolated dependencies (Python 3.13 compatible)
+# Phase 15.1: Data Engineering, Synthetic Dataset Generation, Evaluation Infrastructure
+# CPU-only execution. No GPU/CUDA dependencies.
+# DO NOT install: tensorflow, pytorch, transformers, openai, anthropic
+# Phase 15.4 CPU embeddings run cleanly via fastembed + onnxruntime without PyTorch.
+
+# Core data
+numpy>=2.1.0,<3.0
+pandas>=2.2.3,<4.0
+pyarrow>=17.0.0
+pydantic>=2.9.2,<3.0
+pydantic-settings>=2.5.2,<3.0
+
+# Machine learning (P2 offline research only)
+scikit-learn>=1.5.2,<2.0
+
+# Document generation and processing
+fpdf2>=2.8.1
+Pillow>=10.4.0
+pypdf>=5.1.0
+pypdfium2>=5.0.0
+pdfplumber>=0.11.0
+opencv-python>=4.10.0
+
+# CPU OCR & ONNX Embeddings (Apache-2.0, offline ONNX Runtime)
+rapidocr-onnxruntime>=1.2.3
+onnxruntime>=1.20.0
+fastembed>=0.9.1
+
+# Data generation (synthetic)
+Faker>=30.8.1
+
+# CLI
+click>=8.1.7
+colorama>=0.4.6
+
+# Visualization / reporting
+matplotlib>=3.9.2
+
+# Testing
+pytest>=8.3.3
+pytest-cov>=5.0.0
+
+# Utilities
+python-dateutil>=2.9.0.post0
+tqdm>=4.66.5
+
+# MLOps monitoring & configuration
+prometheus-client==0.26.0
+PyYAML>=6.0,<7.0
+scipy>=1.13.0
+filelock>=3.16.0
+psycopg[binary]>=3.2.0

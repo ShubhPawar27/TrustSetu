@@ -1,0 +1,18 @@
+{
+  "capability": "askjanvishwas",
+  "policy_version": "15.6.0",
+  "required_decisions": ["D-19", "D-20"],
+  "require_synthetic_only_in_dev": false,
+  "technical_gates": {
+    "min_citation_precision": 0.95,
+    "max_private_leak_rate": 0.0,
+    "min_abstain_accuracy": 0.90,
+    "max_latency_p95_ms": 750.0,
+    "require_checksum_verification": true
+  },
+  "governance_gates": {
+    "production_allowed_without_decisions": false,
+    "require_model_card": true,
+    "require_deterministic_fallback": true
+  }
+}

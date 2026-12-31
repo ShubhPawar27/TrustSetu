@@ -1,6 +1,6 @@
 # AI_IMPLEMENTATION_PLAN.md — TrustSetu360 × JANVISHWAS
 
-**Version:** 1.0 · **Status:** Plan for approval; no application implementation has begun  
+**Version:** 1.2 · **Status:** Phase 15.1–15.2 synthetic ProofExtract (`PROOFEXTRACT_ENABLED=False`) + Phase 15.3 deterministic ExplainMyAlert (`EXPLAINMYALERT_LLM_ENABLED=False`, `0012`) implemented; AskJANVISHWAS & AnomalyLab remain pending  
 **Scope:** PRD P1 ProofExtract, ExplainMyAlert and AskJANVISHWAS; optional offline P2 AnomalyLab.  
 **Execution rule:** Inspect actual source tree and all approved project docs before changing code. Implement in small, testable slices; no training or code changes until plan and data-use decisions are approved.
 
@@ -213,3 +213,25 @@ P0 authentication, private evidence, finance/reconciliation, reviewer scope, and
 ## 8. Recommended first task
 
 **Task A1 — Read-only repository and document audit.** Inspect the actual Git state, `PRD.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `AGENTS.md`, any `FEATURE.md` and implementation plan; list already-implemented P0 services, source-authorization paths, tests, available real/synthetic datasets and unresolved choices. **Do not modify code, download model weights, send data to an external AI provider or train models.** Deliver an evidence-backed inventory and recommend the smallest independently testable next task.
+
+---
+
+## 9. Phase 15.1 Execution Update (2026-11-27)
+
+- **Tasks A1–A3 & B4 Completed (Offline Synthetic Foundation):** Created isolated `ml/` Python 3.13 package (`ml/pyproject.toml`, `ml/requirements.lock`), canonical Pydantic contracts, seeded synthetic financial & PDF generators (`1,000` NGOs / `108,064` expenditures in `large`, `3,934` in `small`, `100` watermarked PDFs + annotations), financial/document preprocessors, 12-feature `FeatureEngineer`, `OrgGroupedSplitter`/`DocumentTemplateSplitter` (zero leakage), evaluation datasets & metric suites, and CLI pipeline (`python -m ml.scripts.pipeline`).
+- **Remaining Gates:** Production `services/api/modules/ai_assistant/` endpoints (`B1`–`F4`), real NGO data processing, model training, and OCR/LLM provider configuration remain **NOT IMPLEMENTED / BLOCKED** pending Phase 15.2+ and `D-17`–`D-21` governance sign-offs.
+
+---
+
+## 10. Phase 15.4 Execution Update — AskJANVISHWAS (2026-11-29)
+
+- **Tasks `E1`–`E6` / `F2`–`F4` Completed (Deterministic + Hybrid CPU ONNX Baseline; Optional LLM `BLOCKED / NOT_RUN`):** Built `ml/src/ml/retrieval/` (`360`-case eval dataset, `BAAI/bge-small-en-v1.5` & `paraphrase-multilingual-MiniLM-L12-v2` ONNX CPU benchmarks, BM25 + RRF hybrid retrieval, grounding/retraction validators), `services/api/src/trustsetu/modules/askjanvishwas/`, publication/retraction invalidation hooks, and `apps/web/src/features/askjanvishwas/` citizen UI (`/ask` and NGO profile Q&A).
+- **Deferred / Blocked:** Optional Live LLM phrasing benchmark (`Experiment E`) stays `BLOCKED / NOT_RUN` pending `D-19`/`D-20`; Phase `G` (`AnomalyLab`, Phase 15.5) remains unstarted.
+
+
+---
+
+## Phase 15.7 Execution Record (2026-12-02)
+
+- **Completed:** Full-stack integration across `ai_governance`, `proofextract`, `explainmyalert`, `askjanvishwas`, `mlops`, approved P1 milestones (`0014`) + CSV/JSON exports (`modules/reporting`), `/admin/ai-ops` UI, concurrency & hash-chain hardening, Windows `SelectorEventLoop` Uvicorn fix, and full E2E / DR / clean-install / Edge CDP testing (`121/121` ML, `235/235` backend, `53/53` Vitest, `10/10` live API, `7/7` security).
+- **Production Gate:** `D-17` through `D-22` remain **Pending (`NO-GO`)**. Phase 16 has not been started. See `../PHASE_15_7_COMPLETION_REPORT.md`.
